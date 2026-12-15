@@ -23,7 +23,10 @@ def config():
             "StartCalendarInterval": [{"Hour": h, "Minute": m} for h, m in TIMES]}
 
 def ctl(*args):
-    return subprocess.run(["launchctl", *args], capture_output=True, text=True)
+    try:
+        return subprocess.run(["launchctl", *args], capture_output=True, text=True)
+    except FileNotFoundError:   # not macOS: no launchd; callers treat a non-zero return as "not loaded"
+        return subprocess.CompletedProcess(["launchctl", *args], 127, "", "launchctl not found (not macOS)")
 
 def main(cmd):
     domain = f"gui/{os.getuid()}"
