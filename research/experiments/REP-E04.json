@@ -1,0 +1,55 @@
+{
+ "id": "REP-E04",
+ "agent": "replication-a",
+ "phase": 2,
+ "sport": "nfl",
+ "title": "NFL rest categories (MNF, mini-bye, bye) as a margin-forecast increment",
+ "hypothesis_ids": [
+  "REP-H04"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "nflverse games.csv (CC-BY-4.0)"
+  ],
+  "n_train": 2011,
+  "n_val": 2048,
+  "n_test": 1567,
+  "train_period": "seasons before 2012-2019",
+  "val_period": "2012-2019",
+  "test_period": "2020-2025"
+ },
+ "models": {
+  "decay": {
+   "description": "walk-forward decay ridge + intercept",
+   "params": [
+    240.0,
+    0.6,
+    3.0
+   ],
+   "complexity": 33
+  },
+  "rest": {
+   "description": "decay + MNF/mini/bye indicators",
+   "params": "OLS prior seasons",
+   "complexity": 36
+  },
+  "bye_only": {
+   "description": "decay + bye indicator",
+   "params": "OLS prior seasons",
+   "complexity": 34
+  }
+ },
+ "baseline": "decay",
+ "primary": "rest",
+ "status": "Inconclusive",
+ "interpretation": "Test MSE change +0.056 pts^2 (95% CI -0.490 to +0.575); pre-registered minimum -0.3.",
+ "weaknesses": [
+  "Recent NFL seasons were seen by Phase I labs.",
+  "Baseline has no quarterback or injury information.",
+  "Coefficients pool pre- and post-2011 seasons although the paper reports a break in 2011."
+ ],
+ "next_action": "Do not add NFL rest terms.",
+ "run_command": "uv run python -m labs.replication.a.nfl",
+ "saved_at": "2026-12-14T22:38:55.147476+00:00"
+}

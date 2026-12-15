@@ -1,0 +1,79 @@
+{
+ "id": "MLB-E19",
+ "phase": 2,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "Team hits: correlated game simulation vs independent player distributions (actual lineup)",
+ "hypothesis_ids": [
+  "MLB-H21"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)",
+   "sportsdataverse-data mlb_statcast 2015-2026 (Baseball Savant)",
+   "Chadwick Bureau register (ids)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 0,
+  "n_val": 9719,
+  "n_test": 14574,
+  "train_period": "2016-2021 (transitions)",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026",
+  "conditioning": "actual lineup"
+ },
+ "models": {
+  "independent": {
+   "description": "convolution of nine independent lineup slots (baseline)",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.0,
+    "simulations": 2000,
+    "home_8_innings_share": 0.47236065322395154
+   }
+  },
+  "independent_shared_effect": {
+   "description": "same with a shared game effect",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.3,
+    "simulations": 2000,
+    "home_8_innings_share": 0.47236065322395154
+   }
+  },
+  "simulation": {
+   "description": "base-out game simulation with shared game effect",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.1,
+    "simulations": 2000,
+    "home_8_innings_share": 0.47236065322395154
+   }
+  },
+  "simulation_no_effect": {
+   "description": "base-out game simulation, no game effect",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.0,
+    "simulations": 2000,
+    "home_8_innings_share": 0.47236065322395154
+   }
+  }
+ },
+ "baseline": "independent",
+ "primary": "simulation",
+ "ablations": [
+  {
+   "removed": "shared game effect",
+   "model": "simulation_no_effect",
+   "note": ""
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "Does base-out dependence improve the team total? || Test crps simulation minus independent: -0.02892 [-0.03277, -0.02517]; pre-registered minimum effect -0.01.",
+ "weaknesses": "Conditional on the actual lineup. Extra innings, walk-offs, steals and pinch hitters are not simulated explicitly. Test seasons seen in Phase I. Known defect: suspended games are keyed to their original date in workload, participation and team history, so statistics from the later resumption enter as-of features early (36 of 27,619 games; 7 in validation, 8 in test). The workload leakage check fails on this.",
+ "next_action": "Joint two-team simulation with score-dependent innings.",
+ "run_command": "uv run python -m labs.baseball.phase2.pamodel && uv run python -m labs.baseball.phase2.players",
+ "saved_at": "2026-12-15T05:20:53.435113+00:00"
+}

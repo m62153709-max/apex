@@ -1,0 +1,982 @@
+[
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "audit": {
+   "audited_at": "2026-12-01",
+   "checks": [
+    "Synthetic placeholder check 1",
+    "Synthetic placeholder check 2"
+   ],
+   "id": "DEMO-E01",
+   "issues": [
+    "Synthetic data."
+   ],
+   "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+   "note": "Demonstration audit record.",
+   "replicated": true,
+   "status": "Replicated"
+  },
+  "baseline": "elo_baseline",
+  "baseline_test": {
+   "log_loss": 0.6252125809440141,
+   "n": 5271
+  },
+  "dataset": {
+   "n_test": 5271,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.0084,
+    -0.0011999999999999997
+   ],
+   "ci95_week": [
+    -0.009479999999999999,
+    -0.00011999999999999945
+   ],
+   "mean": -0.0048,
+   "n": 5271,
+   "n_clusters": 878,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H02"
+  ],
+  "id": "DEMO-E01",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "elo_baseline": {
+    "complexity": 3,
+    "description": "synthetic model elo_baseline",
+    "params": {}
+   },
+   "logit_full": {
+    "complexity": 3,
+    "description": "synthetic model logit_full",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 1,
+  "primary": "logit_full",
+  "primary_test": {
+   "log_loss": 0.6204125809440141,
+   "n": 5271
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "elo_baseline": {
+      "accuracy": 0.64,
+      "brier": 0.2125722775209648,
+      "ece": 0.031,
+      "log_loss": 0.6252125809440141,
+      "n": 5271
+     },
+     "logit_full": {
+      "accuracy": 0.65,
+      "brier": 0.2109402775209648,
+      "ece": 0.02,
+      "log_loss": 0.6204125809440141,
+      "n": 5271
+     }
+    },
+    "vs_baseline": {
+     "logit_full": {
+      "ci95": [
+       -0.0084,
+       -0.0011999999999999997
+      ],
+      "mean": -0.0048
+     }
+    }
+   }
+  },
+  "sport": "nba",
+  "status": "Replicated",
+  "task": "binary",
+  "title": "Synthetic NBA win probability: ratings and rest",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "audit": {
+   "audited_at": "2026-12-01",
+   "checks": [
+    "Synthetic placeholder check 1",
+    "Synthetic placeholder check 2"
+   ],
+   "id": "DEMO-E02",
+   "issues": [
+    "Synthetic data."
+   ],
+   "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+   "note": "Demonstration audit record.",
+   "replicated": false,
+   "status": "Inconclusive"
+  },
+  "baseline": "logit_full",
+  "baseline_test": {
+   "log_loss": 0.6546737811480556,
+   "n": 1378
+  },
+  "dataset": {
+   "n_test": 1378,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.0044,
+    0.0021999999999999997
+   ],
+   "ci95_week": [
+    -0.005390000000000001,
+    0.00319
+   ],
+   "mean": -0.0011,
+   "n": 1378,
+   "n_clusters": 229,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H03"
+  ],
+  "id": "DEMO-E02",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "logit_full": {
+    "complexity": 3,
+    "description": "synthetic model logit_full",
+    "params": {}
+   },
+   "logit_injury": {
+    "complexity": 3,
+    "description": "synthetic model logit_injury",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 2,
+  "primary": "logit_injury",
+  "primary_test": {
+   "log_loss": 0.6535737811480556,
+   "n": 1378
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "logit_full": {
+      "accuracy": 0.64,
+      "brier": 0.22258908559033894,
+      "ece": 0.031,
+      "log_loss": 0.6546737811480556,
+      "n": 1378
+     },
+     "logit_injury": {
+      "accuracy": 0.65,
+      "brier": 0.22221508559033892,
+      "ece": 0.02,
+      "log_loss": 0.6535737811480556,
+      "n": 1378
+     }
+    },
+    "vs_baseline": {
+     "logit_injury": {
+      "ci95": [
+       -0.0044,
+       0.0021999999999999997
+      ],
+      "mean": -0.0011
+     }
+    }
+   }
+  },
+  "sport": "nba",
+  "status": "Inconclusive",
+  "task": "binary",
+  "title": "Synthetic NBA win probability: injury report features",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "audit": {
+   "audited_at": "2026-12-01",
+   "checks": [
+    "Synthetic placeholder check 1",
+    "Synthetic placeholder check 2"
+   ],
+   "id": "DEMO-E03",
+   "issues": [
+    "Synthetic data."
+   ],
+   "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+   "note": "Demonstration audit record.",
+   "replicated": true,
+   "status": "Replicated"
+  },
+  "baseline": "elo_baseline",
+  "baseline_test": {
+   "log_loss": 0.6271316952005673,
+   "n": 4930
+  },
+  "dataset": {
+   "n_test": 4930,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.0092,
+    -0.0031999999999999997
+   ],
+   "ci95_week": [
+    -0.0101,
+    -0.0022999999999999995
+   ],
+   "mean": -0.0062,
+   "n": 4930,
+   "n_clusters": 821,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H04"
+  ],
+  "id": "DEMO-E03",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "eff_logit": {
+    "complexity": 3,
+    "description": "synthetic model eff_logit",
+    "params": {}
+   },
+   "elo_baseline": {
+    "complexity": 3,
+    "description": "synthetic model elo_baseline",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 1,
+  "primary": "eff_logit",
+  "primary_test": {
+   "log_loss": 0.6209316952005673,
+   "n": 4930
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "eff_logit": {
+      "accuracy": 0.65,
+      "brier": 0.21111677636819293,
+      "ece": 0.02,
+      "log_loss": 0.6209316952005673,
+      "n": 4930
+     },
+     "elo_baseline": {
+      "accuracy": 0.64,
+      "brier": 0.2132247763681929,
+      "ece": 0.031,
+      "log_loss": 0.6271316952005673,
+      "n": 4930
+     }
+    },
+    "vs_baseline": {
+     "eff_logit": {
+      "ci95": [
+       -0.0092,
+       -0.0031999999999999997
+      ],
+      "mean": -0.0062
+     }
+    }
+   }
+  },
+  "sport": "ncaam",
+  "status": "Replicated",
+  "task": "binary",
+  "title": "Synthetic NCAAM win probability: efficiency margin",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "baseline": "last5_median",
+  "baseline_test": {
+   "log_loss": 0.6026329987209516,
+   "n": 1567
+  },
+  "dataset": {
+   "n_test": 1567,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.036000000000000004,
+    -0.006000000000000002
+   ],
+   "ci95_week": [
+    -0.0405,
+    -0.0015000000000000013
+   ],
+   "mean": -0.021,
+   "n": 1567,
+   "n_clusters": 261,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H01"
+  ],
+  "id": "DEMO-E04",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "boosted_nb": {
+    "complexity": 3,
+    "description": "synthetic model boosted_nb",
+    "params": {}
+   },
+   "last5_median": {
+    "complexity": 3,
+    "description": "synthetic model last5_median",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 2,
+  "primary": "boosted_nb",
+  "primary_test": {
+   "log_loss": 0.5816329987209515,
+   "n": 1567
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "boosted_nb": {
+      "accuracy": 0.65,
+      "brier": 0.19775521956512354,
+      "ece": 0.02,
+      "log_loss": 0.5816329987209515,
+      "n": 1567
+     },
+     "last5_median": {
+      "accuracy": 0.64,
+      "brier": 0.20489521956512355,
+      "ece": 0.031,
+      "log_loss": 0.6026329987209516,
+      "n": 1567
+     }
+    },
+    "vs_baseline": {
+     "boosted_nb": {
+      "ci95": [
+       -0.036000000000000004,
+       -0.006000000000000002
+      ],
+      "mean": -0.021
+     }
+    }
+   }
+  },
+  "sport": "nba",
+  "status": "Preliminary",
+  "task": "binary",
+  "title": "Synthetic NBA player minutes and points distributions",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "audit": {
+   "audited_at": "2026-12-01",
+   "checks": [
+    "Synthetic placeholder check 1",
+    "Synthetic placeholder check 2"
+   ],
+   "id": "DEMO-E05",
+   "issues": [
+    "Synthetic data."
+   ],
+   "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+   "note": "Demonstration audit record.",
+   "replicated": false,
+   "status": "Inconclusive"
+  },
+  "baseline": "elo_baseline",
+  "baseline_test": {
+   "log_loss": 0.6231928257018599,
+   "n": 3665
+  },
+  "dataset": {
+   "n_test": 3665,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.0078,
+    0.0037999999999999996
+   ],
+   "ci95_week": [
+    -0.00954,
+    0.00554
+   ],
+   "mean": -0.002,
+   "n": 3665,
+   "n_clusters": 610,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H02"
+  ],
+  "id": "DEMO-E05",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "elo_baseline": {
+    "complexity": 3,
+    "description": "synthetic model elo_baseline",
+    "params": {}
+   },
+   "elo_qb": {
+    "complexity": 3,
+    "description": "synthetic model elo_qb",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 2,
+  "primary": "elo_qb",
+  "primary_test": {
+   "log_loss": 0.6211928257018599,
+   "n": 3665
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "elo_baseline": {
+      "accuracy": 0.64,
+      "brier": 0.21188556073863238,
+      "ece": 0.031,
+      "log_loss": 0.6231928257018599,
+      "n": 3665
+     },
+     "elo_qb": {
+      "accuracy": 0.65,
+      "brier": 0.21120556073863236,
+      "ece": 0.02,
+      "log_loss": 0.6211928257018599,
+      "n": 3665
+     }
+    },
+    "vs_baseline": {
+     "elo_qb": {
+      "ci95": [
+       -0.0078,
+       0.0037999999999999996
+      ],
+      "mean": -0.002
+     }
+    }
+   }
+  },
+  "sport": "nfl",
+  "status": "Inconclusive",
+  "task": "binary",
+  "title": "Synthetic NFL win probability: quarterback adjustment",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "baseline": "last4_median",
+  "baseline_test": {
+   "log_loss": 0.6480719018019537,
+   "n": 2129
+  },
+  "dataset": {
+   "n_test": 2129,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.064,
+    0.0040000000000000036
+   ],
+   "ci95_week": [
+    -0.0742,
+    0.014200000000000004
+   ],
+   "mean": -0.03,
+   "n": 2129,
+   "n_clusters": 354,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H03"
+  ],
+  "id": "DEMO-E06",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "last4_median": {
+    "complexity": 3,
+    "description": "synthetic model last4_median",
+    "params": {}
+   },
+   "snap_share_nb": {
+    "complexity": 3,
+    "description": "synthetic model snap_share_nb",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 2,
+  "primary": "snap_share_nb",
+  "primary_test": {
+   "log_loss": 0.6180719018019537,
+   "n": 2129
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "last4_median": {
+      "accuracy": 0.64,
+      "brier": 0.22034444661266428,
+      "ece": 0.031,
+      "log_loss": 0.6480719018019537,
+      "n": 2129
+     },
+     "snap_share_nb": {
+      "accuracy": 0.65,
+      "brier": 0.21014444661266427,
+      "ece": 0.02,
+      "log_loss": 0.6180719018019537,
+      "n": 2129
+     }
+    },
+    "vs_baseline": {
+     "snap_share_nb": {
+      "ci95": [
+       -0.064,
+       0.0040000000000000036
+      ],
+      "mean": -0.03
+     }
+    }
+   }
+  },
+  "sport": "nfl",
+  "status": "Preliminary",
+  "task": "binary",
+  "title": "Synthetic NFL player yardage quantiles",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "audit": {
+   "audited_at": "2026-12-01",
+   "checks": [
+    "Synthetic placeholder check 1",
+    "Synthetic placeholder check 2"
+   ],
+   "id": "DEMO-E07",
+   "issues": [
+    "Synthetic data."
+   ],
+   "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+   "note": "Demonstration audit record.",
+   "replicated": false,
+   "status": "Rejected"
+  },
+  "baseline": "elo_baseline",
+  "baseline_test": {
+   "log_loss": 0.6354931438033596,
+   "n": 5254
+  },
+  "dataset": {
+   "n_test": 5254,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    0.00019999999999999987,
+    0.004
+   ],
+   "ci95_week": [
+    -0.0003700000000000001,
+    0.004569999999999999
+   ],
+   "mean": 0.0021,
+   "n": 5254,
+   "n_clusters": 875,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H04"
+  ],
+  "id": "DEMO-E07",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "elo_baseline": {
+    "complexity": 3,
+    "description": "synthetic model elo_baseline",
+    "params": {}
+   },
+   "surface_elo": {
+    "complexity": 3,
+    "description": "synthetic model surface_elo",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 2,
+  "primary": "surface_elo",
+  "primary_test": {
+   "log_loss": 0.6375931438033596,
+   "n": 5254
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "elo_baseline": {
+      "accuracy": 0.64,
+      "brier": 0.2160676688931423,
+      "ece": 0.031,
+      "log_loss": 0.6354931438033596,
+      "n": 5254
+     },
+     "surface_elo": {
+      "accuracy": 0.65,
+      "brier": 0.2167816688931423,
+      "ece": 0.02,
+      "log_loss": 0.6375931438033596,
+      "n": 5254
+     }
+    },
+    "vs_baseline": {
+     "surface_elo": {
+      "ci95": [
+       0.00019999999999999987,
+       0.004
+      ],
+      "mean": 0.0021
+     }
+    }
+   }
+  },
+  "sport": "tennis",
+  "status": "Rejected",
+  "task": "binary",
+  "title": "Synthetic tennis match win probability: surface Elo",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "audit": {
+   "audited_at": "2026-12-01",
+   "checks": [
+    "Synthetic placeholder check 1",
+    "Synthetic placeholder check 2"
+   ],
+   "id": "DEMO-E08",
+   "issues": [
+    "Synthetic data."
+   ],
+   "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+   "note": "Demonstration audit record.",
+   "replicated": false,
+   "status": "Inconclusive"
+  },
+  "baseline": "ss_point",
+  "baseline_test": {
+   "log_loss": 0.6415601256566381,
+   "n": 3172
+  },
+  "dataset": {
+   "n_test": 3172,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.015,
+    0.006999999999999999
+   ],
+   "ci95_week": [
+    -0.0183,
+    0.0103
+   ],
+   "mean": -0.004,
+   "n": 3172,
+   "n_clusters": 528,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H01"
+  ],
+  "id": "DEMO-E08",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "ss_anchored": {
+    "complexity": 3,
+    "description": "synthetic model ss_anchored",
+    "params": {}
+   },
+   "ss_point": {
+    "complexity": 3,
+    "description": "synthetic model ss_point",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 3,
+  "primary": "ss_anchored",
+  "primary_test": {
+   "log_loss": 0.6375601256566381,
+   "n": 3172
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "ss_anchored": {
+      "accuracy": 0.65,
+      "brier": 0.21677044272325696,
+      "ece": 0.02,
+      "log_loss": 0.6375601256566381,
+      "n": 3172
+     },
+     "ss_point": {
+      "accuracy": 0.64,
+      "brier": 0.21813044272325696,
+      "ece": 0.031,
+      "log_loss": 0.6415601256566381,
+      "n": 3172
+     }
+    },
+    "vs_baseline": {
+     "ss_anchored": {
+      "ci95": [
+       -0.015,
+       0.006999999999999999
+      ],
+      "mean": -0.004
+     }
+    }
+   }
+  },
+  "sport": "tennis",
+  "status": "Inconclusive",
+  "task": "binary",
+  "title": "Synthetic tennis total games distribution",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "audit": {
+   "audited_at": "2026-12-01",
+   "checks": [
+    "Synthetic placeholder check 1",
+    "Synthetic placeholder check 2"
+   ],
+   "id": "DEMO-E09",
+   "issues": [
+    "Synthetic data."
+   ],
+   "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+   "note": "Demonstration audit record.",
+   "replicated": true,
+   "status": "Validated"
+  },
+  "baseline": "gaussian_const",
+  "baseline_test": {
+   "log_loss": 0.6438395727541141,
+   "n": 3992
+  },
+  "dataset": {
+   "n_test": 3992,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.073,
+    -0.021
+   ],
+   "ci95_week": [
+    -0.0808,
+    -0.013200000000000003
+   ],
+   "mean": -0.047,
+   "n": 3992,
+   "n_clusters": 665,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H02"
+  ],
+  "id": "DEMO-E09",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "gaussian_const": {
+    "complexity": 3,
+    "description": "synthetic model gaussian_const",
+    "params": {}
+   },
+   "gaussian_hetero": {
+    "complexity": 3,
+    "description": "synthetic model gaussian_hetero",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 1,
+  "primary": "gaussian_hetero",
+  "primary_test": {
+   "log_loss": 0.596839572754114,
+   "n": 3992
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "gaussian_const": {
+      "accuracy": 0.64,
+      "brier": 0.2189054547363988,
+      "ece": 0.031,
+      "log_loss": 0.6438395727541141,
+      "n": 3992
+     },
+     "gaussian_hetero": {
+      "accuracy": 0.65,
+      "brier": 0.20292545473639878,
+      "ece": 0.02,
+      "log_loss": 0.596839572754114,
+      "n": 3992
+     }
+    },
+    "vs_baseline": {
+     "gaussian_hetero": {
+      "ci95": [
+       -0.073,
+       -0.021
+      ],
+      "mean": -0.047
+     }
+    }
+   }
+  },
+  "sport": "nba",
+  "status": "Validated",
+  "task": "binary",
+  "title": "Synthetic NBA margin quantiles: heteroscedastic spread",
+  "weaknesses": "Synthetic: no real data behind this row."
+ },
+ {
+  "ablations": null,
+  "agent": "synthetic-demo",
+  "audit": {
+   "audited_at": "2026-12-01",
+   "checks": [
+    "Synthetic placeholder check 1",
+    "Synthetic placeholder check 2"
+   ],
+   "id": "DEMO-E10",
+   "issues": [
+    "Synthetic data."
+   ],
+   "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+   "note": "Demonstration audit record.",
+   "replicated": false,
+   "status": "Rejected"
+  },
+  "baseline": "ridge_total",
+  "baseline_test": {
+   "log_loss": 0.6580472630995603,
+   "n": 4436
+  },
+  "dataset": {
+   "n_test": 4436,
+   "note": "synthetic"
+  },
+  "delta_test": {
+   "ci95": [
+    -0.0008000000000000004,
+    0.0074
+   ],
+   "ci95_week": [
+    -0.0020300000000000006,
+    0.00863
+   ],
+   "mean": 0.0033,
+   "n": 4436,
+   "n_clusters": 739,
+   "p": 0.04
+  },
+  "hypothesis_ids": [
+   "DEMO-H03"
+  ],
+  "id": "DEMO-E10",
+  "interpretation": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Numbers are random draws that illustrate the page, not findings.",
+  "models": {
+   "ridge_pace": {
+    "complexity": 3,
+    "description": "synthetic model ridge_pace",
+    "params": {}
+   },
+   "ridge_total": {
+    "complexity": 3,
+    "description": "synthetic model ridge_total",
+    "params": {}
+   }
+  },
+  "next_action": "None. Demonstration row.",
+  "phase": 3,
+  "primary": "ridge_pace",
+  "primary_test": {
+   "log_loss": 0.6613472630995603,
+   "n": 4436
+  },
+  "scores": {
+   "test": {
+    "loss_metric": "log_loss",
+    "models": {
+     "ridge_pace": {
+      "accuracy": 0.65,
+      "brier": 0.2248580694538505,
+      "ece": 0.02,
+      "log_loss": 0.6613472630995603,
+      "n": 4436
+     },
+     "ridge_total": {
+      "accuracy": 0.64,
+      "brier": 0.22373606945385052,
+      "ece": 0.031,
+      "log_loss": 0.6580472630995603,
+      "n": 4436
+     }
+    },
+    "vs_baseline": {
+     "ridge_pace": {
+      "ci95": [
+       -0.0008000000000000004,
+       0.0074
+      ],
+      "mean": 0.0033
+     }
+    }
+   }
+  },
+  "sport": "ncaam",
+  "status": "Rejected",
+  "task": "binary",
+  "title": "Synthetic NCAAM totals: pace interaction",
+  "weaknesses": "Synthetic: no real data behind this row."
+ }
+]

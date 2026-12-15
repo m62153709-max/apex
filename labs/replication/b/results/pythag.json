@@ -1,0 +1,272 @@
+{
+ "al2004_teams": [
+  {
+   "team": "BOS",
+   "games": 162,
+   "obs_wins": 98,
+   "gamma_ls": 1.82,
+   "pred_wins_ls": 92.541,
+   "gamma_ml": 1.787,
+   "pred_wins_ml": 92.971,
+   "chi2_fit_20df": 15.633,
+   "chi2_indep_109df": 83.185
+  },
+  {
+   "team": "NYA",
+   "games": 162,
+   "obs_wins": 101,
+   "gamma_ls": 1.782,
+   "pred_wins_ls": 89.699,
+   "gamma_ml": 1.774,
+   "pred_wins_ml": 87.507,
+   "chi2_fit_20df": 12.604,
+   "chi2_indep_109df": 129.134
+  },
+  {
+   "team": "BAL",
+   "games": 162,
+   "obs_wins": 78,
+   "gamma_ls": 1.66,
+   "pred_wins_ls": 82.949,
+   "gamma_ml": 1.618,
+   "pred_wins_ml": 83.082,
+   "chi2_fit_20df": 29.11,
+   "chi2_indep_109df": 116.384
+  },
+  {
+   "team": "TBA",
+   "games": 161,
+   "obs_wins": 70,
+   "gamma_ls": 1.83,
+   "pred_wins_ls": 71.548,
+   "gamma_ml": 1.798,
+   "pred_wins_ml": 69.622,
+   "chi2_fit_20df": 13.673,
+   "chi2_indep_109df": 111.949
+  },
+  {
+   "team": "TOR",
+   "games": 161,
+   "obs_wins": 67,
+   "gamma_ls": 1.971,
+   "pred_wins_ls": 65.35,
+   "gamma_ml": 1.716,
+   "pred_wins_ml": 74.651,
+   "chi2_fit_20df": 41.185,
+   "chi2_indep_109df": 99.547
+  },
+  {
+   "team": "MIN",
+   "games": 162,
+   "obs_wins": 92,
+   "gamma_ls": 1.792,
+   "pred_wins_ls": 88.413,
+   "gamma_ml": 1.783,
+   "pred_wins_ml": 84.685,
+   "chi2_fit_20df": 17.464,
+   "chi2_indep_109df": 97.925
+  },
+  {
+   "team": "CHA",
+   "games": 162,
+   "obs_wins": 83,
+   "gamma_ls": 1.727,
+   "pred_wins_ls": 84.406,
+   "gamma_ml": 1.715,
+   "pred_wins_ml": 85.33,
+   "chi2_fit_20df": 22.513,
+   "chi2_indep_109df": 154.224
+  },
+  {
+   "team": "CLE",
+   "games": 162,
+   "obs_wins": 80,
+   "gamma_ls": 1.785,
+   "pred_wins_ls": 79.116,
+   "gamma_ml": 1.749,
+   "pred_wins_ml": 80.009,
+   "chi2_fit_20df": 17.883,
+   "chi2_indep_109df": 104.335
+  },
+  {
+   "team": "DET",
+   "games": 162,
+   "obs_wins": 72,
+   "gamma_ls": 1.778,
+   "pred_wins_ls": 78.831,
+   "gamma_ml": 1.773,
+   "pred_wins_ml": 80.02,
+   "chi2_fit_20df": 12.504,
+   "chi2_indep_109df": 131.248
+  },
+  {
+   "team": "KCA",
+   "games": 162,
+   "obs_wins": 58,
+   "gamma_ls": 1.757,
+   "pred_wins_ls": 65.584,
+   "gamma_ml": 1.71,
+   "pred_wins_ml": 68.652,
+   "chi2_fit_20df": 28.184,
+   "chi2_indep_109df": 111.453
+  },
+  {
+   "team": "ANA",
+   "games": 162,
+   "obs_wins": 92,
+   "gamma_ls": 1.706,
+   "pred_wins_ls": 89.703,
+   "gamma_ml": 1.657,
+   "pred_wins_ml": 87.467,
+   "chi2_fit_20df": 23.195,
+   "chi2_indep_109df": 125.128
+  },
+  {
+   "team": "OAK",
+   "games": 162,
+   "obs_wins": 91,
+   "gamma_ls": 1.76,
+   "pred_wins_ls": 80.445,
+   "gamma_ml": 1.752,
+   "pred_wins_ml": 84.005,
+   "chi2_fit_20df": 30.215,
+   "chi2_indep_109df": 133.833
+  },
+  {
+   "team": "TEX",
+   "games": 162,
+   "obs_wins": 89,
+   "gamma_ls": 1.887,
+   "pred_wins_ls": 86.706,
+   "gamma_ml": 1.806,
+   "pred_wins_ml": 86.303,
+   "chi2_fit_20df": 16.126,
+   "chi2_indep_109df": 113.904
+  },
+  {
+   "team": "SEA",
+   "games": 162,
+   "obs_wins": 63,
+   "gamma_ls": 1.784,
+   "pred_wins_ls": 73.147,
+   "gamma_ml": 1.767,
+   "pred_wins_ml": 70.657,
+   "chi2_fit_20df": 21.572,
+   "chi2_indep_109df": 140.997
+  }
+ ],
+ "al2004_ls": {
+  "gamma_mean": 1.7884928900193888,
+  "gamma_sd": 0.07588396035165107,
+  "gamma_median": 1.7829642982058624,
+  "mean_diff_wins": 0.39733729439199045,
+  "sd_diff": 6.382897408581302,
+  "mean_abs_diff": 5.035140959230587
+ },
+ "al2004_ml": {
+  "gamma_mean": 1.7433012123093423,
+  "gamma_sd": 0.05464911350742143,
+  "gamma_median": 1.7599077191451176,
+  "mean_diff_wins": -0.06853325722345208,
+  "sd_diff": 7.1461277710785085,
+  "mean_abs_diff": 5.845712322119762
+ },
+ "gamma_2004": {
+  "weibull_ml_team_mean": 1.7440085230604114,
+  "weibull_ml_team_sd": 0.08586672979949386,
+  "best_fit_to_wpct": 2.1237598869317367,
+  "rmse_wins_162_g1.82": 4.464557771340472
+ },
+ "gamma_2005-2019": {
+  "weibull_ml_team_mean": 1.6788505929379838,
+  "weibull_ml_team_sd": 0.09298072483341539,
+  "best_fit_to_wpct": 1.7951136297481347,
+  "rmse_wins_162_g1.82": 4.0800162246114455
+ },
+ "gamma_2021-2025": {
+  "weibull_ml_team_mean": 1.6411360702964721,
+  "weibull_ml_team_sd": 0.0794658753999505,
+  "best_fit_to_wpct": 1.7196261230926952,
+  "rmse_wins_162_g1.82": 4.100846497418183
+ },
+ "shrink_k": {
+  "wpct": 44,
+  "pythag": 22
+ },
+ "forecast_2000-2004_tune": {
+  "n": 150,
+  "mse": {
+   "wpct": 0.007322573733027499,
+   "pythag": 0.006555220266518084,
+   "wpct_shrunk": 0.006471659760327507,
+   "pythag_shrunk": 0.0063172955965820655
+  },
+  "pythag_minus_wpct": {
+   "diff": -0.0007673534665094156,
+   "lo": -0.0017099841958957995,
+   "hi": 0.00013595118050207402
+  },
+  "shrunk_pythag_minus_shrunk_wpct": {
+   "diff": -0.0001543641637454405,
+   "lo": -0.0007598305056079863,
+   "hi": 0.00045447773474350964
+  }
+ },
+ "forecast_2005-2019": {
+  "n": 450,
+  "mse": {
+   "wpct": 0.006806592157783458,
+   "pythag": 0.006255844313233824,
+   "wpct_shrunk": 0.005841411512425944,
+   "pythag_shrunk": 0.0057033603762031105
+  },
+  "pythag_minus_wpct": {
+   "diff": -0.0005507478445496344,
+   "lo": -0.0010791479284130783,
+   "hi": -2.221496322778353e-05
+  },
+  "shrunk_pythag_minus_shrunk_wpct": {
+   "diff": -0.00013805113622283408,
+   "lo": -0.0004987636228509831,
+   "hi": 0.00022966156548489313
+  }
+ },
+ "forecast_2021-2025": {
+  "n": 150,
+  "mse": {
+   "wpct": 0.008073428053396335,
+   "pythag": 0.008331425544582985,
+   "wpct_shrunk": 0.006427276955397579,
+   "pythag_shrunk": 0.007083300162289851
+  },
+  "pythag_minus_wpct": {
+   "diff": 0.0002579974911866497,
+   "lo": -0.0005825835596873241,
+   "hi": 0.0011186387660889385
+  },
+  "shrunk_pythag_minus_shrunk_wpct": {
+   "diff": 0.0006560232068922712,
+   "lo": -2.548016309867477e-05,
+   "hi": 0.0013254403176142394
+  }
+ },
+ "forecast_2005-2025": {
+  "n": 600,
+  "mse": {
+   "wpct": 0.0071233011316866775,
+   "pythag": 0.006774739621071113,
+   "wpct_shrunk": 0.005987877873168853,
+   "pythag_shrunk": 0.006048345322724795
+  },
+  "pythag_minus_wpct": {
+   "diff": -0.00034856151061556334,
+   "lo": -0.0008022274590643729,
+   "hi": 8.26841491151909e-05
+  },
+  "shrunk_pythag_minus_shrunk_wpct": {
+   "diff": 6.046744955594226e-05,
+   "lo": -0.0002464919619689526,
+   "hi": 0.0003784603982343457
+  }
+ }
+}

@@ -1,0 +1,325 @@
+{
+ "id": "TEN-E12",
+ "agent": "tennis",
+ "sport": "tennis",
+ "phase": 2,
+ "title": "WTA match winner: dynamic serve/return state added to the strong logistic",
+ "hypothesis_ids": [
+  "TEN-H16",
+  "TEN-H17"
+ ],
+ "task": "binary",
+ "baseline": "logit_strong",
+ "primary": "logit_ss",
+ "models": {
+  "strong_elo": {
+   "description": "Games-margin-aware overall+surface Elo with idle regression, logistic-calibrated",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 3
+  },
+  "elo_plus": {
+   "description": "Strong Elo plus rank, points and age",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 7
+  },
+  "logit_p1": {
+   "description": "Phase I logistic (all pre-match features)",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 15
+  },
+  "logit_strong": {
+   "description": "Phase I logistic features plus margin Elo",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 18
+  },
+  "logit_ss": {
+   "description": "logit_strong plus state-space serve/return probability and its uncertainty interaction",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 20
+  },
+  "ss_point": {
+   "description": "State-space serve/return with uncertainty, point-to-match chain",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 8
+  },
+  "ss_nounc": {
+   "description": "State-space posterior means, no uncertainty integration",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 6
+  }
+ },
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; non-commercial research only)"
+  ],
+  "n_train": 42860,
+  "n_val": 7925,
+  "n_test": 7814,
+  "train_period": "2005-2020 (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-22"
+ },
+ "status": "Rejected",
+ "interpretation": "Test log loss difference logit_ss minus logit_strong: -0.0006 (95% date-clustered CI -0.0011 to -0.0002); minimum meaningful effect 0.002. Secondary: logit_ss-strong_elo -0.0111 [-0.0145, -0.0078]; logit_ss-logit_p1 -0.0010 [-0.0023, +0.0004]; ss_point-strong_elo -0.0055 [-0.0087, -0.0023]; ss_point-ss_nounc -0.0244 [-0.0310, -0.0182]; logit_strong-logit_p1 -0.0004 [-0.0016, +0.0009].",
+ "weaknesses": [
+  "The 2024-2026 test block was already seen in Phase I and by the audit; no fresh holdout exists. Only prospective results would be clean.",
+  "The design (uncertainty, anchoring) was motivated by Phase I test failures (TEN-E03..E08, MATH-E22/E23).",
+  "Tournament start dates only; no injuries, withdrawals, weather; no qualifying/Challenger history.",
+  "Diagonal Kalman approximation; hyper-parameters and variance scales chosen on 2021-2023."
+ ],
+ "next_action": "Independent audit; prospective scoring from January 2027.",
+ "run_command": "uv run python -m labs.tennis.pipeline && uv run python -m labs.tennis.phase2.experiments --stage val && uv run python -m labs.tennis.phase2.experiments --stage test",
+ "saved_at": "2026-12-14T22:32:35.412808+00:00"
+}

@@ -1,0 +1,67 @@
+{
+ "id": "NFL-E39",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Opponent-adjusted EPA as extra observations of the latent state",
+ "hypothesis_ids": [
+  "NFL-H32"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse games 1999-2026 (market columns dropped)",
+   "nflverse pbp 2006-2026",
+   "players (draft pick)"
+  ],
+  "n_train": 3200,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 (filter burn-in 1999-2005)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined seasons)"
+ },
+ "models": {
+  "ssm_gauss": {
+   "description": "points only",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ssm_epa": {
+   "description": "points + EPA pseudo-observations",
+   "params": {
+    "sw_t": 0.3273707053523197,
+    "sw_q": 0.10737771632550878,
+    "rho_t": 0.4939871292903033,
+    "rho_q": 0.9621403130159449,
+    "ss_t": 1.7190144508760734,
+    "ss_q": 0.6539368542736962,
+    "t0": 2.4103784252235037,
+    "tq0": 1.4674779768065618,
+    "a0": -1.845356985975575,
+    "a1": 2.492749348427316,
+    "s_m": 12.78819620571339,
+    "s_t": 12.84557692275243,
+    "s_mu": 0.14192815775839054,
+    "s_hfa": 0.09976809909632987,
+    "kappa": 0.3465169649911483,
+    "s_x": 11.126449968582975,
+    "sw_d": 0.6,
+    "rho_d": 0.7,
+    "ss_d": 2.0
+   },
+   "complexity": "medium"
+  }
+ },
+ "baseline": "ssm_gauss",
+ "primary": "ssm_epa",
+ "status": "Inconclusive",
+ "interpretation": "Test log-loss difference ssm_epa minus ssm_gauss: -0.0016 [-0.0036,+0.0006], season-week cluster bootstrap, n=1341; minimum effect -0.003; MDE(80%) 0.0030. Margin CRPS diff -0.0132 [-0.0316,+0.0050].",
+ "weaknesses": "Seen test seasons 2022-26; oracle starting QB unless stated; observed weather; parameters frozen at 2006-2017 (no refit), type-II ML by L-BFGS with finite differences; MDE reported in interpretation.",
+ "next_action": "Independent audit; no prospective proposal unless a primary clears its minimum.",
+ "run_command": "uv run python -m labs.football.phase3.team.final",
+ "n_variants_tried": 32,
+ "selection_data": "validation 2018-2021 only; parameters frozen at <=2017 fits; test run once",
+ "minimum_effect": "-0.003",
+ "saved_at": "2026-12-15T22:56:14.750708+00:00"
+}

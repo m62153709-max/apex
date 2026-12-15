@@ -1,0 +1,122 @@
+{
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "status": "Preliminary",
+ "interpretation": "Test log_loss negbin minus poisson: -0.00742 [-0.01036, -0.00458]; pre-registered minimum effect -0.002.",
+ "weaknesses": "Home and away runs treated as independent; home 9th-inning truncation and extra innings not modelled; observed game-time weather; starter assumed announced.",
+ "next_action": "Model innings played and joint team scores.",
+ "run_command": "uv run python -m labs.baseball.features && uv run python -m labs.baseball.runs",
+ "id": "MLB-E03",
+ "title": "Game total over 8.5 runs from team run distributions",
+ "hypothesis_ids": [
+  "MLB-H06",
+  "MLB-H07",
+  "MLB-H14"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 13025,
+  "n_val": 4853,
+  "n_test": 7280,
+  "train_period": "2016-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026"
+ },
+ "models": {
+  "league_nb": {
+   "description": "trailing league mean, NegBin",
+   "complexity": "low",
+   "params": {}
+  },
+  "poisson": {
+   "description": "Poisson GLM mean, Poisson spread",
+   "complexity": "low",
+   "params": {
+    "glm": {
+     "const": -0.021086641862365436,
+     "off": 0.7223661732730386,
+     "def": 0.793530576694675,
+     "sp": 0.3988800726391756,
+     "bp": -0.13485573478888213,
+     "park": 0.6696244845261556,
+     "home": 0.030207679110035184,
+     "temp": 0.0033405502961632674,
+     "wind": 0.0019743644138969702
+    },
+    "dispersion_r": 3.789597113368251
+   }
+  },
+  "negbin": {
+   "description": "same mean, NegBin spread",
+   "complexity": "low",
+   "params": {
+    "glm": {
+     "const": -0.021086641862365436,
+     "off": 0.7223661732730386,
+     "def": 0.793530576694675,
+     "sp": 0.3988800726391756,
+     "bp": -0.13485573478888213,
+     "park": 0.6696244845261556,
+     "home": 0.030207679110035184,
+     "temp": 0.0033405502961632674,
+     "wind": 0.0019743644138969702
+    },
+    "dispersion_r": 3.789597113368251
+   }
+  },
+  "markov": {
+   "description": "same mean, shape from base-out Markov simulation",
+   "complexity": "medium",
+   "params": {}
+  },
+  "negbin_no_weather": {
+   "description": "NegBin ablation",
+   "complexity": "low",
+   "params": {}
+  },
+  "negbin_no_starter": {
+   "description": "NegBin ablation",
+   "complexity": "low",
+   "params": {}
+  },
+  "negbin_no_bullpen": {
+   "description": "NegBin ablation",
+   "complexity": "low",
+   "params": {}
+  },
+  "negbin_no_park": {
+   "description": "NegBin ablation",
+   "complexity": "low",
+   "params": {}
+  }
+ },
+ "ablations": [
+  {
+   "removed": "temp+wind",
+   "model": "negbin_no_weather",
+   "note": "mean-model ablation"
+  },
+  {
+   "removed": "sp",
+   "model": "negbin_no_starter",
+   "note": "mean-model ablation"
+  },
+  {
+   "removed": "bp",
+   "model": "negbin_no_bullpen",
+   "note": "mean-model ablation"
+  },
+  {
+   "removed": "park",
+   "model": "negbin_no_park",
+   "note": "mean-model ablation"
+  }
+ ],
+ "baseline": "poisson",
+ "primary": "negbin",
+ "saved_at": "2026-12-14T04:27:33.119691+00:00"
+}

@@ -1,0 +1,509 @@
+[
+ {
+  "id": "NFL-H01",
+  "title": "Elo beats the constant home win rate",
+  "sport": "nfl",
+  "mechanism": "Results reveal team strength",
+  "literature": "Stern (1991) margin-normality; Glickman & Stern (1998) state-space NFL ratings; FiveThirtyEight NFL Elo. Background knowledge, not re-verified in this session.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Elo walk-forward",
+  "null": "No improvement over baseline",
+  "confounders": "Changing home advantage (2020).",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.01,
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E01"
+  ],
+  "finding": "elo minus home_rate (log_loss, test): -0.0574 [95% CI -0.0745, -0.0395], n=1341"
+ },
+ {
+  "id": "NFL-H02",
+  "title": "Margin of victory improves Elo",
+  "sport": "nfl",
+  "mechanism": "Margin carries more information than W/L",
+  "literature": "Stern (1991) margin-normality; Glickman & Stern (1998) state-space NFL ratings; FiveThirtyEight NFL Elo. Background knowledge, not re-verified in this session.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Elo ablation",
+  "null": "No change",
+  "confounders": "Ablated model not re-tuned.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": "CI excludes 0",
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E01"
+  ],
+  "finding": "elo_nomov minus elo (positive = component helps): +0.0130 [95% CI +0.0051, +0.0205], n=1341"
+ },
+ {
+  "id": "NFL-H03",
+  "title": "Offseason regression improves Elo",
+  "sport": "nfl",
+  "mechanism": "Roster turnover",
+  "literature": "Stern (1991) margin-normality; Glickman & Stern (1998) state-space NFL ratings; FiveThirtyEight NFL Elo. Background knowledge, not re-verified in this session.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Elo ablation",
+  "null": "No change",
+  "confounders": "Ablated model not re-tuned.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": "CI excludes 0",
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E01"
+  ],
+  "finding": "elo_noregress minus elo (positive = component helps): +0.0141 [95% CI +0.0065, +0.0221], n=1341"
+ },
+ {
+  "id": "NFL-H04",
+  "title": "Opponent-adjusted EPA/success adds to Elo and record",
+  "sport": "nfl",
+  "mechanism": "Play-level efficiency is less noisy than scores",
+  "literature": "Yurko, Ventura & Horowitz (2019) nflWAR; nflfastR expected points. Background knowledge, not re-verified.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Walk-forward ablation",
+  "null": "Group adds nothing",
+  "confounders": "Correlated with Elo and QB features.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": "CI excludes 0",
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E02"
+  ],
+  "finding": "win log loss change when removed (positive = helps): +0.0010 [95% CI -0.0017, +0.0037], n=1341; margin CRPS change when removed: +0.0014 [95% CI -0.0214, +0.0241], n=1345"
+ },
+ {
+  "id": "NFL-H05",
+  "title": "Starting-QB value adjustment improves Elo",
+  "sport": "nfl",
+  "mechanism": "The starter drives team strength changes",
+  "literature": "Stern (1991) margin-normality; Glickman & Stern (1998) state-space NFL ratings; FiveThirtyEight NFL Elo. Background knowledge, not re-verified in this session.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Elo plus QB value delta",
+  "null": "No improvement over baseline",
+  "confounders": "Observed starter from schedule file.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.005,
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E04"
+  ],
+  "finding": "elo_qb minus elo (log_loss, test): -0.0073 [95% CI -0.0125, -0.0020], n=1341"
+ },
+ {
+  "id": "NFL-H06",
+  "title": "QB features add to the full model",
+  "sport": "nfl",
+  "mechanism": "Backup starts are not priced by team history",
+  "literature": "Yurko, Ventura & Horowitz (2019) nflWAR; nflfastR expected points. Background knowledge, not re-verified.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Walk-forward ablation",
+  "null": "Group adds nothing",
+  "confounders": "Correlated with Elo and QB features.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": "CI excludes 0",
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E02"
+  ],
+  "finding": "win log loss change when removed (positive = helps): +0.0077 [95% CI +0.0018, +0.0132], n=1341; margin CRPS change when removed: +0.0713 [95% CI +0.0241, +0.1200], n=1345"
+ },
+ {
+  "id": "NFL-H07",
+  "title": "Rest differential matters",
+  "sport": "nfl",
+  "mechanism": "Recovery and preparation time",
+  "literature": "No specific source consulted.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Walk-forward ablation",
+  "null": "Group adds nothing",
+  "confounders": "Correlated with Elo and QB features.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": "CI excludes 0",
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E02"
+  ],
+  "finding": "win log loss change when removed (positive = helps): +0.0010 [95% CI -0.0011, +0.0033], n=1341; margin CRPS change when removed: +0.0131 [95% CI -0.0004, +0.0274], n=1345"
+ },
+ {
+  "id": "NFL-H08",
+  "title": "Travel distance and time zones matter",
+  "sport": "nfl",
+  "mechanism": "Fatigue and body clock",
+  "literature": "No specific source consulted.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Walk-forward ablation",
+  "null": "Group adds nothing",
+  "confounders": "Correlated with Elo and QB features.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": "CI excludes 0",
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Rejected",
+  "experiments": [
+   "NFL-E02"
+  ],
+  "finding": "win log loss change when removed (positive = helps): -0.0003 [95% CI -0.0007, +0.0001], n=1341; margin CRPS change when removed: -0.0018 [95% CI -0.0066, +0.0030], n=1345"
+ },
+ {
+  "id": "NFL-H09",
+  "title": "Weather and roof matter",
+  "sport": "nfl",
+  "mechanism": "Wind and cold suppress passing and scoring",
+  "literature": "No specific source consulted.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Walk-forward ablation",
+  "null": "Group adds nothing",
+  "confounders": "Correlated with Elo and QB features.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": "CI excludes 0",
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E02"
+  ],
+  "finding": "win log loss change when removed (positive = helps): +0.0001 [95% CI -0.0009, +0.0011], n=1341; margin CRPS change when removed: -0.0006 [95% CI -0.0086, +0.0076], n=1345; total CRPS change when removed: +0.0551 [95% CI +0.0100, +0.0968], n=1345"
+ },
+ {
+  "id": "NFL-H10",
+  "title": "Gradient boosting beats logistic regression",
+  "sport": "nfl",
+  "mechanism": "Interactions and nonlinearity",
+  "literature": "No specific source consulted.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "xgboost vs logistic on identical features",
+  "null": "No improvement over baseline",
+  "confounders": "Small sample per season.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.005,
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Rejected",
+  "experiments": [
+   "NFL-E03"
+  ],
+  "finding": "gbm minus logit_full (log_loss, test): +0.0048 [95% CI -0.0006, +0.0101], n=1341"
+ },
+ {
+  "id": "NFL-H11",
+  "title": "Key-number margin distribution beats a Gaussian",
+  "sport": "nfl",
+  "mechanism": "Scoring comes in 3s and 7s",
+  "literature": "Stern (1991) margin-normality; Glickman & Stern (1998) state-space NFL ratings; FiveThirtyEight NFL Elo. Background knowledge, not re-verified in this session.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Reweighted discretised Gaussian",
+  "null": "No improvement over baseline",
+  "confounders": "Rule changes shift key numbers.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.005,
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E07"
+  ],
+  "finding": "keynumber minus gaussian_disc (log_loss, test): -0.0199 [95% CI -0.0256, -0.0146], n=5380; exact-margin log score change: -0.1370 [95% CI -0.1637, -0.1103], n=1345; discrete CRPS change: -0.0282 [95% CI -0.0455, -0.0106], n=1345"
+ },
+ {
+  "id": "NFL-H12",
+  "title": "Efficiency, QB and roof/wind predict totals better than league average",
+  "sport": "nfl",
+  "mechanism": "Offence/defence quality and conditions",
+  "literature": "Yurko, Ventura & Horowitz (2019) nflWAR; nflfastR expected points. Background knowledge, not re-verified.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Ridge on total",
+  "null": "No improvement over baseline",
+  "confounders": "Observed rather than forecast weather.",
+  "metrics": [
+   "crps"
+  ],
+  "min_effect": -0.1,
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E06"
+  ],
+  "finding": "ridge_total minus constant (crps, test): -0.2802 [95% CI -0.3719, -0.1880], n=1345"
+ },
+ {
+  "id": "NFL-H13",
+  "title": "Context-aware model beats rolling mean for QB passing yards",
+  "sport": "nfl",
+  "mechanism": "Opponent, game script and shrinkage",
+  "literature": "No specific source consulted.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Ridge walk-forward",
+  "null": "No improvement over baseline",
+  "confounders": "Listed starter; injuries during the game.",
+  "metrics": [
+   "crps"
+  ],
+  "min_effect": -1.0,
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E08"
+  ],
+  "finding": "ridge minus roll8 (crps, test): -2.1490 [95% CI -2.6289, -1.6587], n=2634"
+ },
+ {
+  "id": "NFL-H14",
+  "title": "Usage-aware model beats rolling mean for receiving yards",
+  "sport": "nfl",
+  "mechanism": "Targets and share are stabler than yards",
+  "literature": "No specific source consulted.",
+  "data": "nflverse schedules, pbp, stats_player 2006-2026",
+  "method": "Ridge walk-forward",
+  "null": "No improvement over baseline",
+  "confounders": "Conditions on a stat line.",
+  "metrics": [
+   "crps"
+  ],
+  "min_effect": -0.3,
+  "replication": "Auditor re-run of run_command; 2027 season prospectively.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E09"
+  ],
+  "finding": "ridge minus roll8 (crps, test): -0.6564 [95% CI -0.7519, -0.5626], n=8563"
+ },
+ {
+  "id": "NFL-H15",
+  "title": "A carefully tuned QB-aware Elo beats the Phase I QB-Elo",
+  "sport": "nfl",
+  "mechanism": "QB priors, adaptive home field, rest",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "Elo tuned on validation",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.005,
+  "replication": "Audit; prospective ledger.",
+  "status": "Rejected",
+  "experiments": [
+   "NFL-E10"
+  ],
+  "finding": "NFL-E10 log_loss 0.6239 -> 0.6264, diff +0.0026 [-0.0059,+0.0115] (Rejected)"
+ },
+ {
+  "id": "NFL-H16",
+  "title": "Snap-weighted injury availability adds to QB-aware Elo",
+  "sport": "nfl",
+  "mechanism": "Absent regulars lower team strength",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "logistic on Elo logit plus features",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.003,
+  "replication": "Audit; prospective ledger.",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E11"
+  ],
+  "finding": "NFL-E11 log_loss 0.6264 -> 0.6251, diff -0.0014 [-0.0047,+0.0020] (Inconclusive); combined and single-group variants compared inside NFL-E11"
+ },
+ {
+  "id": "NFL-H17",
+  "title": "Offensive-line continuity adds to QB-aware Elo",
+  "sport": "nfl",
+  "mechanism": "Line cohesion affects offence",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "logistic on Elo logit plus features",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.003,
+  "replication": "Audit; prospective ledger.",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E11"
+  ],
+  "finding": "NFL-E11 log_loss 0.6264 -> 0.6251, diff -0.0014 [-0.0047,+0.0020] (Inconclusive); combined and single-group variants compared inside NFL-E11"
+ },
+ {
+  "id": "NFL-H18",
+  "title": "Models beat tuned shrunk rate x volume for QB passing yards",
+  "sport": "nfl",
+  "mechanism": "Game context and volume",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "quantile models, walk-forward",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "crps"
+  ],
+  "min_effect": "1% of baseline CRPS",
+  "replication": "Audit; prospective ledger.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E12"
+  ],
+  "finding": "NFL-E12 crps 29.0664 -> 28.3402, diff -0.7262 [-0.9701,-0.4811] (Preliminary)"
+ },
+ {
+  "id": "NFL-H19",
+  "title": "Models beat tuned shrunk rate x volume for rushing yards",
+  "sport": "nfl",
+  "mechanism": "Role and script",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "quantile models, walk-forward",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "crps"
+  ],
+  "min_effect": "1% of baseline CRPS",
+  "replication": "Audit; prospective ledger.",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E13"
+  ],
+  "finding": "NFL-E13 crps 8.5478 -> 8.4720, diff -0.0759 [-0.1128,-0.0361] (Inconclusive)"
+ },
+ {
+  "id": "NFL-H20",
+  "title": "Models beat tuned shrunk rate x volume for receiving yards",
+  "sport": "nfl",
+  "mechanism": "Role, vacated targets, skew",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "quantile models, walk-forward",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "crps"
+  ],
+  "min_effect": "1% of baseline CRPS",
+  "replication": "Audit; prospective ledger.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E14"
+  ],
+  "finding": "NFL-E14 crps 8.6814 -> 8.5698, diff -0.1116 [-0.1374,-0.0847] (Preliminary)"
+ },
+ {
+  "id": "NFL-H21",
+  "title": "Models beat tuned shrunk rate x volume for receptions",
+  "sport": "nfl",
+  "mechanism": "Role and vacated targets",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "quantile models, walk-forward",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "crps"
+  ],
+  "min_effect": "1% of baseline CRPS",
+  "replication": "Audit; prospective ledger.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E15"
+  ],
+  "finding": "NFL-E15 crps 0.6584 -> 0.6489, diff -0.0095 [-0.0119,-0.0071] (Preliminary)"
+ },
+ {
+  "id": "NFL-H22",
+  "title": "Workload is predictable beyond recent volume",
+  "sport": "nfl",
+  "mechanism": "Depth chart, injuries and expected script",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "quantile and negative-binomial models",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "crps"
+  ],
+  "min_effect": "1% of baseline CRPS",
+  "replication": "Audit; prospective ledger.",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E16",
+   "NFL-E17",
+   "NFL-E18",
+   "NFL-E19"
+  ],
+  "finding": "NFL-E16 crps 0.8626 -> 0.8470, diff -0.0156 [-0.0188,-0.0123] (Preliminary); NFL-E17 crps 1.4491 -> 1.4350, diff -0.0141 [-0.0210,-0.0070] (Inconclusive); NFL-E18 crps 3.4003 -> 3.3367, diff -0.0636 [-0.0835,-0.0434] (Preliminary); NFL-E19 crps 4.4614 -> 4.3675, diff -0.0939 [-0.1182,-0.0695] (Preliminary)"
+ },
+ {
+  "id": "NFL-H23",
+  "title": "Report and depth information improve p(play)",
+  "sport": "nfl",
+  "mechanism": "Practice and game status signal availability",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "xgboost vs logistic",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.005,
+  "replication": "Audit; prospective ledger.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E20"
+  ],
+  "finding": "NFL-E20 log_loss 0.3393 -> 0.2895, diff -0.0498 [-0.0565,-0.0421] (Preliminary)"
+ },
+ {
+  "id": "NFL-H24",
+  "title": "QB and receiver outcomes are positively dependent",
+  "sport": "nfl",
+  "mechanism": "Shared passing volume and efficiency",
+  "literature": "Standard shrinkage, quantile-regression and compound-count methods; not re-verified.",
+  "data": "nflverse 2012-2026",
+  "method": "Gaussian copula",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; retrospective injury files; observed weather.",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": -0.003,
+  "replication": "Audit; prospective ledger.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E21"
+  ],
+  "finding": "NFL-E21 log_loss 0.6703 -> 0.6527, diff -0.0177 [-0.0237,-0.0116] (Preliminary)"
+ }
+]

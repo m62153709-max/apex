@@ -1,0 +1,157 @@
+{
+ "MLB-E20": {
+  "n_old_test": 14574,
+  "n_new_test": 14559,
+  "n_common": 14559,
+  "only_old": 15,
+  "only_new": 0,
+  "pmf__rate_x_bf": {
+   "max": 0.10742317140102386,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.0004927792279543593
+  },
+  "pmf__rate_x_mlbf": {
+   "max": 0.10604257136583328,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.002146465805075739
+  },
+  "pmf__log5_lineup": {
+   "max": 0.11289845407009125,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.002660104815734755
+  },
+  "pmf__multinom_lineup": {
+   "max": 0.1030760183930397,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.0025299195971445363
+  },
+  "pmf__multinom_lineup_ewmabf": {
+   "max": 0.0964430570602417,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.0010868926972816206
+  },
+  "pmf__multinom_no_statcast": {
+   "max": 0.1037878543138504,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.002578053032501586
+  },
+  "pmf__gbm_lineup": {
+   "max": 0.10256633162498474,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.0043287809842686865
+  },
+  "pmf__multinom_actual_lineup": {
+   "max": 0.10286831110715866,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.0020991171158317844
+  }
+ },
+ "MLB-E21": {
+  "n_old_test": 549224,
+  "n_new_test": 548640,
+  "n_common": 548640,
+  "only_old": 584,
+  "only_new": 0,
+  "pmf__league": {
+   "max": 0.00031863152980804443,
+   "share_changed_gt_1e-6": 0.9996719160104987,
+   "mean": 0.00010294806287539337
+  },
+  "pmf__log5": {
+   "max": 0.023920267820358276,
+   "share_changed_gt_1e-6": 0.9999945319335083,
+   "mean": 0.000554914431173268
+  },
+  "pmf__multinom": {
+   "max": 0.024156183004379272,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.0007397407583742235
+  },
+  "pmf__multinom_no_statcast": {
+   "max": 0.02726683020591736,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.0007116251836558398
+  },
+  "pmf__multinom_obs_weather": {
+   "max": 0.023843616247177124,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.0008936106481935295
+  },
+  "pmf__gbm": {
+   "max": 0.05101415514945984,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.005363943601671693
+  }
+ },
+ "MLB-E22": {
+  "n_old_test": 7280,
+  "n_new_test": 7280,
+  "n_common": 7280,
+  "only_old": 0,
+  "only_new": 0,
+  "p__elo": {
+   "max": 0.0,
+   "share_changed_gt_1e-6": 0.0,
+   "mean": 0.0
+  },
+  "p__no_announcement": {
+   "max": 0.0010915029722529113,
+   "share_changed_gt_1e-6": 0.9949175824175824,
+   "mean": 0.00013963715196200314
+  },
+  "p__with_starter": {
+   "max": 0.006883561456028198,
+   "share_changed_gt_1e-6": 0.9983516483516484,
+   "mean": 0.0003665490241999199
+  },
+  "p__with_phase1_starter": {
+   "max": 0.0006217081142793068,
+   "share_changed_gt_1e-6": 0.9905219780219781,
+   "mean": 7.870062038295509e-05
+  }
+ },
+ "MLB-E23": {
+  "n_old_test": 14574,
+  "n_new_test": 14559,
+  "n_common": 14559,
+  "only_old": 15,
+  "only_new": 0,
+  "pmf__independent": {
+   "max": 0.005188204348087311,
+   "share_changed_gt_1e-6": 0.9999313139638711,
+   "mean": 0.00045235257461954666
+  },
+  "pmf__independent_shared_effect": {
+   "max": 0.0036440640687942505,
+   "share_changed_gt_1e-6": 0.9998626279277423,
+   "mean": 0.00033216746409472074
+  },
+  "pmf__simulation": {
+   "max": 0.04100000113248825,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.017034652139087003
+  },
+  "pmf__simulation_no_effect": {
+   "max": 0.043999992311000824,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.017065629567456483
+  }
+ },
+ "MLB-E24": {
+  "n_old_test": 14560,
+  "n_new_test": 14560,
+  "n_common": 14560,
+  "only_old": 0,
+  "only_new": 0,
+  "pmf__negbin_no_announcement": {
+   "max": 0.00025509297847747803,
+   "share_changed_gt_1e-6": 0.9774038461538461,
+   "mean": 2.9016570136933536e-05
+  },
+  "pmf__negbin_with_starter": {
+   "max": 0.002927616238594055,
+   "share_changed_gt_1e-6": 1.0,
+   "mean": 0.00012623141929097884
+  }
+ }
+}

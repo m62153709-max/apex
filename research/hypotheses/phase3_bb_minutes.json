@@ -1,0 +1,78 @@
+[
+ {
+  "id": "BB-M1",
+  "title": "Team-level minutes conservation (availability-weighted logistic allocation of ~240 min) improves the minutes distribution over teammate-absence regression",
+  "sport": "nba",
+  "mechanism": "Team minutes sum to 240+OT, so minutes freed by absent teammates are redistributed with saturation near the cap",
+  "literature": "",
+  "data": "Phase II frames, 2020-2027",
+  "method": "slack b_g solving sum_j p_j*60*sigmoid(logit(mu0_j/60)+b_g)=T inside a logit-normal mixture",
+  "null": "no gain over tuned B2",
+  "confounders": "p quality; Phase II vacancy features partly overlap",
+  "metrics": "quantile CRPS (corrected weights), unconditional and conditional",
+  "min_effect": 0.05,
+  "replication": "",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E20",
+   "BB-E21"
+  ],
+  "finding": "Slack is the largest single component (removal +0.042 unconditional, +0.062 conditional CRPS on test). Total gain over B2 -0.029 [-0.034,-0.024] unconditional and -0.041 [-0.052,-0.029] conditional, below the 0.05 minimum. With Phase II p held fixed the Phase II boosted minutes beat the mixture by 0.041 CRPS (negative result)."
+ },
+ {
+  "id": "BB-M2",
+  "title": "Two-regime mixture, heteroskedastic scale, game script and workload sharpen the conditional minutes distribution",
+  "sport": "nba",
+  "mechanism": "Limited-minutes regime, blowout/script and fatigue terms",
+  "literature": "",
+  "data": "as above",
+  "method": "ablations of mix_full",
+  "null": "no component gain",
+  "confounders": "",
+  "metrics": "quantile CRPS",
+  "min_effect": 0.05,
+  "replication": "",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E20",
+   "BB-E21"
+  ],
+  "finding": "Mixture regime +0.022 (unc.) when removed; script, workload, heteroskedastic scale each 0.002-0.006: statistically positive, practically tiny."
+ },
+ {
+  "id": "BB-M3",
+  "title": "Hierarchical empirical-Bayes availability features improve P(play) beyond generic boosting and beyond absence-aware logistic",
+  "sport": "nba",
+  "mechanism": "Beta-binomial shrunk player/status-class/team/back-to-back availability rates (random-effect plug-ins)",
+  "literature": "",
+  "data": "as above",
+  "method": "boosted learner on EB + workload + Kalman state features",
+  "null": "no log-loss gain",
+  "confounders": "most gain is from added workload/Kalman/teammate features, not EB",
+  "metrics": "log loss",
+  "min_effect": 0.005,
+  "replication": "",
+  "status": "Preliminary",
+  "experiments": [
+   "BB-E19"
+  ],
+  "finding": "Test log loss 0.2047 vs Phase II xgb 0.2176 (-0.0129 [-0.0143,-0.0116]) and vs tuned absence-aware logistic 0.2819 (-0.0772 [-0.0836,-0.0714]). EB features alone: -0.0019 [-0.0023,-0.0014], below the minimum."
+ },
+ {
+  "id": "BB-M4",
+  "title": "Modelling the report-submission/revision process beats stale status at 6h and 24h horizons",
+  "sport": "nba",
+  "mechanism": "Two-stage mixture over final status",
+  "literature": "",
+  "data": "research_frame_h6/h24",
+  "method": "p_h = sum_s T_h(s|report_h,x) P(play|s,x)",
+  "null": "no gain",
+  "confounders": "",
+  "metrics": "log loss by horizon",
+  "min_effect": 0.005,
+  "replication": "",
+  "status": "Proposed",
+  "experiments": [],
+  "finding": "Not run (code stub play.two_stage_status only; compute budget). No result."
+ }
+]

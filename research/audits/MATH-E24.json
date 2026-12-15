@@ -1,0 +1,17 @@
+{
+ "id": "MATH-E24",
+ "status": "Rejected",
+ "replicated": false,
+ "method": "Code review: tau chosen on validation log score.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline +0.00000 [+0.00000,+0.00000], p=1; Holm over 24 MATH p=1, over all 62 primary tests p=1 (week-clustered 1), BH q(62)=1.",
+  "Pre-registered decision rule reapplied: Rejected (matches author). Seasons better 0/3; minimum 0.005 NOT met.",
+  "Rerun: validation selects tau=0."
+ ],
+ "issues": [
+  "The primary is numerically identical to the baseline, so the test comparison is vacuous; the evidence is the validation curve (no tau>0 helps)."
+ ],
+ "note": "Rejection confirmed (on validation).",
+ "audited_at": "2026-12-14"
+}

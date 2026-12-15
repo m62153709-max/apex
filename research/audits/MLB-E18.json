@@ -1,0 +1,19 @@
+{
+ "id": "MLB-E18",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); suspended-game exclusion analysis (mlb_susp_compare.py). A full scratch rerun with suspended games removed was started but abandoned because machine load made it infeasible.",
+ "checks": [
+  "Own rescoring, test: forecast minus none -0.00277 [-0.00440,-0.00115] (date-clustered); widest-cluster CI [-0.00464,-0.00110], Holm over 24 primaries p=0.012.",
+  "By season: 2025 -0.00238, 2026 -0.00316.",
+  "Suspended-game exclusion (8 test rows in open windows removed): delta -0.00277 -> -0.00274.",
+  "Retention of observed-weather gain 0.87, day-clustered bootstrap 95% interval [0.62,1.28]; P(retention<0.5)=0.007."
+ ],
+ "issues": [
+  "10 m grid wind, not in-stadium; roof state averaged.",
+  "Unaffected by the suspended-game defect (Phase I game features exclude those games).",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Reproduced; forecast weather keeps at least half the value.",
+ "audited_at": "2026-12-15"
+}

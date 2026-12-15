@@ -1,0 +1,211 @@
+{
+ "id": "MLB-E08",
+ "phase": 2,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "Starting pitcher strikeouts: workload x matchup distribution",
+ "hypothesis_ids": [
+  "MLB-H19",
+  "MLB-H20"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)",
+   "sportsdataverse-data mlb_statcast 2015-2026 (Baseball Savant)",
+   "Chadwick Bureau register (ids)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 26081,
+  "n_val": 9719,
+  "n_test": 14574,
+  "train_period": "2016-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026",
+  "conditioning": "conditional on starting (actual starter stands in for announced probable)"
+ },
+ "models": {
+  "rate_x_bf": {
+   "description": "shrunk pitcher K/BF x opposing team (log5) x tuned EWMA batters faced",
+   "complexity": "low",
+   "params": {
+    "game_effect_sd": 0.0,
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "rate_x_mlbf": {
+   "description": "same rate, boosted workload model",
+   "complexity": "low",
+   "params": {
+    "game_effect_sd": 0.1,
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "log5_lineup": {
+   "description": "tuned log5 per projected batter, boosted workload",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.1,
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "multinom_lineup": {
+   "description": "multinomial PA model per projected batter, boosted workload",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.2,
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "multinom_lineup_ewmabf": {
+   "description": "multinomial PA model, EWMA workload",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.2,
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "multinom_no_statcast": {
+   "description": "ablation: no Statcast",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.2,
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "gbm_lineup": {
+   "description": "boosted PA model",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.2,
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "multinom_actual_lineup": {
+   "description": "LABELLED post-lineup: actual opposing lineup",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.2,
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  }
+ },
+ "baseline": "rate_x_bf",
+ "primary": "multinom_lineup",
+ "ablations": [
+  {
+   "removed": "workload model",
+   "model": "multinom_lineup_ewmabf",
+   "note": ""
+  },
+  {
+   "added": "workload model only",
+   "model": "rate_x_mlbf",
+   "note": ""
+  },
+  {
+   "removed": "statcast",
+   "model": "multinom_no_statcast",
+   "note": ""
+  },
+  {
+   "added": "actual lineup (labelled)",
+   "model": "multinom_actual_lineup",
+   "note": ""
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "Conditional on starting; projected opposing lineup. || Test crps multinom_lineup minus rate_x_bf: -0.02456 [-0.03053, -0.01827]; pre-registered minimum effect -0.01.",
+ "weaknesses": "Test seasons seen in Phase I. Late scratches and announced-opener information absent; the actual starter stands in for the probable. No pitch-count limits or injury news. Known defect: suspended games are keyed to their original date in workload, participation and team history, so statistics from the later resumption enter as-of features early (36 of 27,619 games; 7 in validation, 8 in test). The workload leakage check fails on this.",
+ "next_action": "Archive probable pitchers; prospective 2027 test.",
+ "run_command": "uv run python -m labs.baseball.phase2.pamodel && uv run python -m labs.baseball.phase2.players",
+ "saved_at": "2026-12-15T05:20:12.003884+00:00"
+}

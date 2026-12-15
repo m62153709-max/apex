@@ -1,0 +1,18 @@
+{
+ "id": "BB-E17",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; rerun; future-perturbation tests (bb_leak.py); own stronger baselines (bb_baseline.py); for E09/E10/E15/E17/E18 an independent reimplementation (bb_replicate.py).",
+ "checks": [
+  "Lab module not rerun by the auditor (code review and rescoring only).",
+  "Own rescoring on test: primary-baseline -0.01172 [-0.01728,-0.00644], date-clustered p=2.2e-05; Holm over the 34 batch-one primaries p=0.00039 (week-clustered 0.0034).",
+  "Independent team model (own features): roster strength over context -0.01178 [-0.01702,-0.00677]; over context plus injury adjustment -0.00638 [-0.01002,-0.00273]."
+ ],
+ "issues": [
+  "The lab baseline has no injury term; against the injury-adjusted comparator the gain is smaller (see audit report). The injury adjustment adds nothing on top of roster strength.",
+  "Test seasons had been seen by earlier APEX work; no clean holdout.",
+  "Injury reports are a retrospective archive; publication times cannot be proven."
+ ],
+ "note": "Direction and size-above-minimum reproduced independently. Not Validated: no fresh holdout.",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "MATH-E26",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Own rescoring (closed-form Gaussian CRPS, day and week clusters), perturbation of outcomes after the val/test boundary, reproduction of saved test predictions from saved fit-B parameters, own Laplace Hessian.",
+ "checks": [
+  "kf_dyn - Elo -0.00856 [-0.01647,-0.00059] (day cluster), reproduces -0.0086.",
+  "Versus the stronger of Elo / Elo-CRPS on validation (Elo-CRPS): -0.00938.",
+  "Versus kf_seasonal -0.0221 [-0.0368,-0.0077]; versus MATH-E19 kalman +0.0264 [+0.0090,+0.0442] (kf_dyn worse); vs elo_linear -0.0131 [-0.0312,+0.0053].",
+  "Reported numbers come from the post-fix run (log 13:17 local, two starts 65831.6 / 65793.3; dynamic fit nests seasonal: 65793 < 65820).",
+  "Filter passes: outcomes after the boundary randomised, earlier predictions identical (checked for NFL and ATP, same code path)."
+ ],
+ "issues": [
+  "Gain is significant but below the 0.02 minimum; protocol wording is Inconclusive (author wrote Rejected, using CI-excludes-minimum).",
+  "Phase I Kalman (drifting home advantage) beats it; so the framework is not the best NBA model.",
+  "A first NBA run before the two-start fix was seen by the lab; its test numbers were not logged, so n_variants_tried (8) is a lower bound.",
+  "All test seasons previously examined; no fresh holdout, so nothing can be Validated."
+ ],
+ "note": "Numbers replicated; below pre-registered minimum.",
+ "audited_at": "2026-12-15"
+}

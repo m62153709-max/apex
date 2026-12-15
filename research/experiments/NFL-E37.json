@@ -1,0 +1,66 @@
+{
+ "id": "NFL-E37",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Total-points distribution: game-environment residual stage",
+ "hypothesis_ids": [
+  "NFL-H30"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "nflverse games 1999-2026 (market columns dropped)",
+   "nflverse pbp 2006-2026",
+   "players (draft pick)"
+  ],
+  "n_train": 3200,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 (filter burn-in 1999-2005)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined seasons)"
+ },
+ "models": {
+  "ssm_gauss": {
+   "description": "state space, discretised Gaussian mixture",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ssm_env": {
+   "description": "state space + ridge environment stage",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ssm_disc": {
+   "description": "state space mean + compound TD/FG/XP score model",
+   "params": {
+    "f0": -0.9245638294842188,
+    "f1": -0.16677220457087838,
+    "r_td": 193263399.9838617,
+    "tau": 2.116854684895023e-06,
+    "x1": 0.9997497211467488,
+    "x2": 0.04679313493513737,
+    "p_sf": 0.041537402792889894,
+    "scale": 1.0034669112202816
+   },
+   "complexity": "medium"
+  },
+  "ridge": {
+   "description": "Phase II ridge Gaussian (NFL-E05/E06)",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "ssm_gauss",
+ "primary": "ssm_env",
+ "status": "Inconclusive",
+ "interpretation": "Test difference ssm_env minus ssm_gauss in the primary metric: -0.0499 [-0.0904,-0.0110], n=1345, minimum effect -0.05, MDE(80%) 0.0567. Margin CRPS diff -0.0078. Observed weather (upper bound).",
+ "weaknesses": "Seen test seasons 2022-26; oracle starting QB unless stated; observed weather; parameters frozen at 2006-2017 (no refit), type-II ML by L-BFGS with finite differences; MDE reported in interpretation.",
+ "next_action": "Independent audit; no prospective proposal unless a primary clears its minimum.",
+ "run_command": "uv run python -m labs.football.phase3.team.final",
+ "n_variants_tried": 32,
+ "selection_data": "validation 2018-2021 only; parameters frozen at <=2017 fits; test run once",
+ "minimum_effect": "-0.05",
+ "saved_at": "2026-12-15T22:56:14.904101+00:00"
+}

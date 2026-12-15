@@ -1,0 +1,157 @@
+[
+ {
+  "id": "BB-H49",
+  "title": "A tuned MOV Elo (conference carry, neutral factor, MOV cap/exponent, non-conf K) improves on Phase I Elo",
+  "sport": "ncaam",
+  "mechanism": "Better MOV handling and conference mean reversion",
+  "literature": "Glickman 1999 (Glicko), Kalman/state-space ratings (Glickman & Stern 1998), Pomeroy efficiency ratings, Hastie et al. shrinkage",
+  "data": "ESPN-derived NCAAM schedules/team box 2011-27 (+2005-10 holdout, player box for continuity), CC-BY-4.0",
+  "method": "Walk-forward logistic head; 360-trial rolling-origin search",
+  "null": "No gain vs Phase I elo_mov",
+  "confounders": "Phase I baselines tuned on seen seasons; 2027 partial; ESPN neutral flag quality",
+  "metrics": "log loss",
+  "min_effect": "-0.002 vs phase1_elo_mov",
+  "replication": "single-look out-of-era holdout 2008-2010 only for E57",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E49"
+  ],
+  "finding": "Test 2023-27: tuned Elo 0.5356 vs Phase I elo_mov 0.5363 (diff -0.0007, CI includes 0, below min). Phase I Elo was already near the tuned optimum."
+ },
+ {
+  "id": "BB-H50",
+  "title": "Hierarchical dynamic margin filter (conference hyperprior, partial pooling, Huber clip, home-advantage state) beats tuned Elo and Phase I logit_full",
+  "sport": "ncaam",
+  "mechanism": "Exact Gaussian state space with full covariance pools information across conference via non-conference games",
+  "literature": "Glickman 1999 (Glicko), Kalman/state-space ratings (Glickman & Stern 1998), Pomeroy efficiency ratings, Hastie et al. shrinkage",
+  "data": "ESPN-derived NCAAM schedules/team box 2011-27 (+2005-10 holdout, player box for continuity), CC-BY-4.0",
+  "method": "Kalman filter, 10 hyper-parameters, 240 trials",
+  "null": "No gain",
+  "confounders": "Phase I baselines tuned on seen seasons; 2027 partial; ESPN neutral flag quality",
+  "metrics": "log loss",
+  "min_effect": "-0.002 vs elo_tuned_G0 and vs phase1_logit_full",
+  "replication": "single-look out-of-era holdout 2008-2010 only for E57",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E50",
+   "BB-E58"
+  ],
+  "finding": "Test: kf_G0 0.52806 vs elo_tuned 0.53560 (-0.0075 [-0.0093,-0.0058], exceeds min) but vs Phase I logit_full 0.52918 -0.0011 [-0.0023,+0.0001] (below min). Holdout 2008-10: -0.0029 [-0.0049,-0.0010] vs Phase I logit, -0.0087 vs tuned Elo. Verdict Inconclusive vs best APEX model; Preliminary vs strong simple model. Adding the filter margin to Phase I features: -0.0014 [-0.0022,-0.0007] (below min)."
+ },
+ {
+  "id": "BB-H51",
+  "title": "Margin distribution needs heavier tails / heteroscedastic scale (t, mixture, gap/early/neutral/conf/state-variance) vs Gaussian",
+  "sport": "ncaam",
+  "mechanism": "Garbage-time compression and mismatch heterogeneity",
+  "literature": "Glickman 1999 (Glicko), Kalman/state-space ratings (Glickman & Stern 1998), Pomeroy efficiency ratings, Hastie et al. shrinkage",
+  "data": "ESPN-derived NCAAM schedules/team box 2011-27 (+2005-10 holdout, player box for continuity), CC-BY-4.0",
+  "method": "MLE heads walk-forward",
+  "null": "No CRPS gain",
+  "confounders": "Phase I baselines tuned on seen seasons; 2027 partial; ESPN neutral flag quality",
+  "metrics": "CRPS",
+  "min_effect": "-0.05 vs phase1_ridge_full",
+  "replication": "single-look out-of-era holdout 2008-2010 only for E57",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E51",
+   "BB-E56"
+  ],
+  "finding": "Test CRPS: kf_T1v 6.4972, Phase I ridge 6.5028 (-0.0057 [-0.0173,+0.0057]); heteroscedastic head vs constant-sd -0.0038 [-0.0057,-0.0021] on the same filter. All below the 0.05 minimum. Gaussian 95% coverage is 0.940, t 0.945: tails are near-Gaussian once the scale is right."
+ },
+ {
+  "id": "BB-H52",
+  "title": "Possession-based offence/defence/pace state space beats the margin-only filter",
+  "sport": "ncaam",
+  "mechanism": "Separates efficiency from tempo (KenPom structure)",
+  "literature": "Glickman 1999 (Glicko), Kalman/state-space ratings (Glickman & Stern 1998), Pomeroy efficiency ratings, Hastie et al. shrinkage",
+  "data": "ESPN-derived NCAAM schedules/team box 2011-27 (+2005-10 holdout, player box for continuity), CC-BY-4.0",
+  "method": "Full-covariance Kalman, 2n+2 states plus pace block; reduced tuning (9 trials)",
+  "null": "No gain",
+  "confounders": "Phase I baselines tuned on seen seasons; 2027 partial; ESPN neutral flag quality",
+  "metrics": "log loss",
+  "min_effect": "-0.002 vs kf_G0",
+  "replication": "single-look out-of-era holdout 2008-2010 only for E57",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E52",
+   "BB-E56"
+  ],
+  "finding": "Test: kfp_G0 0.52861 vs kf_G0 0.52806 (kfp worse by +0.0006). Tuned with 9 trials versus 240: a disadvantage, so this is not a refutation of the structure."
+ },
+ {
+  "id": "BB-H53",
+  "title": "Extreme (>=95%) predictions are miscalibrated and a heavy-tailed head fixes win-probability tails",
+  "sport": "ncaam",
+  "mechanism": "Log loss dominated by lopsided games",
+  "literature": "Glickman 1999 (Glicko), Kalman/state-space ratings (Glickman & Stern 1998), Pomeroy efficiency ratings, Hastie et al. shrinkage",
+  "data": "ESPN-derived NCAAM schedules/team box 2011-27 (+2005-10 holdout, player box for continuity), CC-BY-4.0",
+  "method": "Tail calibration tables, T1v head",
+  "null": "No miscalibration",
+  "confounders": "Phase I baselines tuned on seen seasons; 2027 partial; ESPN neutral flag quality",
+  "metrics": "log loss in favourite>=0.90",
+  "min_effect": "-0.002 vs kf_G0",
+  "replication": "single-look out-of-era holdout 2008-2010 only for E57",
+  "status": "Rejected",
+  "experiments": [
+   "BB-E53"
+  ],
+  "finding": "Games with favourite >=95% hold only about 1.7% of total log loss for kf (share 0.0125+0.0042); calibration gaps there are +0.2 and -0.1 points. kf_T1v 0.52827 vs kf_G0 0.52806 overall (worse). The premise that log loss is dominated by 95%+ games is false in this population; the mass is in 50-80% games (about 83% of loss)."
+ },
+ {
+  "id": "BB-H54",
+  "title": "Roster-continuity-dependent shrinkage improves early-season and new-roster forecasts",
+  "sport": "ncaam",
+  "mechanism": "Transfers lower returning-minutes share (0.52 to 0.30 over 2013-2027); regression to the mean should depend on it",
+  "literature": "Glickman 1999 (Glicko), Kalman/state-space ratings (Glickman & Stern 1998), Pomeroy efficiency ratings, Hastie et al. shrinkage",
+  "data": "ESPN-derived NCAAM schedules/team box 2011-27 (+2005-10 holdout, player box for continuity), CC-BY-4.0",
+  "method": "rho_t = rho + 0.5*(f_prev - mean) via mean shift after game 3",
+  "null": "No gain",
+  "confounders": "Phase I baselines tuned on seen seasons; 2027 partial; ESPN neutral flag quality",
+  "metrics": "log loss; games with min games <=10",
+  "min_effect": "-0.002 vs kf_G0",
+  "replication": "single-look out-of-era holdout 2008-2010 only for E57",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E54"
+  ],
+  "finding": "Test: kfc_G0 0.52787 vs kf_G0 0.52806 (-0.0002), below min. Validation had selected rho_c=0.5 with a -0.00006 gain only. Variance (not just mean) dependence on continuity was not implemented."
+ },
+ {
+  "id": "BB-H55",
+  "title": "Which structural pieces of the filter matter",
+  "sport": "ncaam",
+  "mechanism": "Ablation",
+  "literature": "Glickman 1999 (Glicko), Kalman/state-space ratings (Glickman & Stern 1998), Pomeroy efficiency ratings, Hastie et al. shrinkage",
+  "data": "ESPN-derived NCAAM schedules/team box 2011-27 (+2005-10 holdout, player box for continuity), CC-BY-4.0",
+  "method": "Same tuned parameters, one piece removed",
+  "null": "No effect",
+  "confounders": "Phase I baselines tuned on seen seasons; 2027 partial; ESPN neutral flag quality",
+  "metrics": "log loss",
+  "min_effect": "-0.002 vs kf_hfix_G0",
+  "replication": "single-look out-of-era holdout 2008-2010 only for E57",
+  "status": "Preliminary",
+  "experiments": [
+   "BB-E55"
+  ],
+  "finding": "Removing the conference hyperprior (shrink to league mean): +0.0069 log loss [Preliminary, large]. Removing within-season drift (static strength): 0.0000; frozen home-advantage state: 0.0000; removing Huber clipping: -0.0000 (no effect on test); homogeneous observation noise: +0.0001. The tuned drift is q=2.8e-4 pt^2/day, i.e. NCAAM strengths are nearly static within a season; what matters is between-season conference-mean shrinkage."
+ },
+ {
+  "id": "BB-H57",
+  "title": "The frozen filter specification replicates on out-of-era seasons 2008-2010",
+  "sport": "ncaam",
+  "mechanism": "Backward-in-time robustness",
+  "literature": "Glickman 1999 (Glicko), Kalman/state-space ratings (Glickman & Stern 1998), Pomeroy efficiency ratings, Hastie et al. shrinkage",
+  "data": "ESPN-derived NCAAM schedules/team box 2011-27 (+2005-10 holdout, player box for continuity), CC-BY-4.0",
+  "method": "Single look, heads refit in window",
+  "null": "No gain",
+  "confounders": "Phase I baselines tuned on seen seasons; 2027 partial; ESPN neutral flag quality",
+  "metrics": "log loss",
+  "min_effect": "-0.002",
+  "replication": "single-look out-of-era holdout 2008-2010 only for E57",
+  "status": "Preliminary",
+  "experiments": [
+   "BB-E57"
+  ],
+  "finding": "kf_G0 0.50594 vs Phase I logit_full refit 0.50884 (-0.0029 [-0.0049,-0.0010]) and tuned Elo 0.51461 (-0.0087 [-0.0113,-0.0060]); n=15634. Not prospective; hyper-parameters come from later seasons."
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "id": "INT-E05",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun; for E05 an independent baseline and parser (int_replicate.py).",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.09104 [-0.16622,-0.01650], date-clustered p=0.015; Holm over the 34 batch-one primaries p=0.2 (week-clustered 0.25).",
+  "Independent reimplementation: -0.07848 [-0.14399,-0.01223]; by season 2024 +0.031, 2025 -0.119, 2026 -0.173."
+ ],
+ "issues": [
+  "Fails Holm; sign changes by season (worse in 2024).",
+  "Coefficients fit on reanalysis wind, applied to day-ahead forecasts.",
+  "The football lab had used observed weather for these seasons."
+ ],
+ "note": "Reproduces and clears the pre-registered rule, but too fragile to call Replicated. Score the archived live forecasts.",
+ "audited_at": "2026-12-15"
+}

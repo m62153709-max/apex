@@ -1,0 +1,45 @@
+{
+ "id": "BB-E09",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 2,
+ "title": "NBA player participation probability (official report + history)",
+ "hypothesis_ids": [
+  "BB-H17"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data NBA player box/team box/schedules (CC-BY-4.0, ESPN-derived)",
+   "sportsdataverse nba_stats_injury_report (official NBA reports)",
+   "ESPN public scoreboard and game summaries"
+  ],
+  "n_train": null,
+  "n_val": 88379,
+  "n_test": 104072,
+  "train_period": "walk-forward: all seasons before the one predicted (status-aware from 2019, minutes and rates from 2015)",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027",
+  "population": "all candidate player-games (unconditional; did-not-play counts as 0)"
+ },
+ "models": {
+  "logit_status_recency": {
+   "description": "logistic on report status, submitted flag, recent participation",
+   "params": {},
+   "complexity": 2
+  },
+  "xgb": {
+   "description": "xgboost on status, participation history, minutes history",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "baseline": "logit_status_recency",
+ "primary": "xgb",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference primary-baseline -0.07100 [-0.07706, -0.06555] (pre-registered minimum 0.005).",
+ "weaknesses": "Test seasons 2025-2027 were already scored in Phase I (not fresh). Injury archive timestamps are taken at face value. First-time-for-the-team players not on the report are outside the population. Unconditional scores are dominated partly by the participation model, which all stat models share.",
+ "next_action": "Independent audit; score prospective ledger.",
+ "run_command": "uv run python -m labs.basketball.phase2.research && uv run python -m labs.basketball.phase2.exp_player",
+ "saved_at": "2026-12-15T04:14:27.606777+00:00"
+}

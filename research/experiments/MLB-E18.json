@@ -1,0 +1,100 @@
+{
+ "id": "MLB-E18",
+ "phase": 2,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "Team runs: day-ahead forecast weather versus observed weather",
+ "hypothesis_ids": [
+  "MLB-H23"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)",
+   "Open-Meteo previous-runs API (day-1 lead), CC BY 4.0",
+   "MLB Stats API schedule; sportsdataverse mlb_parks (azimuth)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 26050,
+  "n_val": 4852,
+  "n_test": 9708,
+  "train_period": "2016-2021 (observed weather)",
+  "val_period": "2024 (forecast mapping)",
+  "test_period": "2025-2026",
+  "forecast_missing_share": 0.002196293754289636
+ },
+ "models": {
+  "none": {
+   "description": "NegBin runs GLM, weather input: none",
+   "complexity": "low",
+   "params": {
+    "dispersion_r": 3.7682365506869213,
+    "mapping": {}
+   }
+  },
+  "observed": {
+   "description": "NegBin runs GLM, weather input: observed",
+   "complexity": "low",
+   "params": {
+    "dispersion_r": 3.789597113368251,
+    "mapping": {}
+   }
+  },
+  "forecast": {
+   "description": "NegBin runs GLM, weather input: forecast",
+   "complexity": "low",
+   "params": {
+    "dispersion_r": 3.789597113368251,
+    "mapping": {
+     "temp_slope": 0.8519724311005813,
+     "temp_intercept": 11.889195902984893,
+     "wind_slope": 0.49942048646049725,
+     "wind_intercept": 0.7660042696308331,
+     "closed_roof_temp": 72.66163901458019,
+     "n_calibration": 1965
+    }
+   }
+  },
+  "forecast_temp_only": {
+   "description": "NegBin runs GLM, weather input: forecast_temp_only",
+   "complexity": "low",
+   "params": {
+    "dispersion_r": 3.789597113368251,
+    "mapping": {}
+   }
+  },
+  "forecast_raw_uncalibrated": {
+   "description": "NegBin runs GLM, weather input: forecast_raw_uncalibrated",
+   "complexity": "low",
+   "params": {
+    "dispersion_r": 3.789597113368251,
+    "mapping": {}
+   }
+  }
+ },
+ "baseline": "none",
+ "primary": "forecast",
+ "ablations": [
+  {
+   "removed": "wind",
+   "model": "forecast_temp_only",
+   "note": ""
+  },
+  {
+   "removed": "calibration",
+   "model": "forecast_raw_uncalibrated",
+   "note": ""
+  },
+  {
+   "added": "observed weather (upper bound)",
+   "model": "observed",
+   "note": ""
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "Retention of weather value under a day-ahead forecast. || Test crps forecast minus none: -0.00277 [-0.00435, -0.00121]; pre-registered minimum effect 0.0.",
+ "weaknesses": "Test seasons seen in Phase I. Team/starter features as in MLB-E02 (actual starter). 10 m grid wind, not in-stadium. previous_day1 is the run about 24 h before, not a specific publication time. Roof state averaged over earlier seasons. Known defect: suspended games are keyed to their original date in workload, participation and team history, so statistics from the later resumption enter as-of features early (36 of 27,619 games; 7 in validation, 8 in test). The workload leakage check fails on this.",
+ "next_action": "Archive live forecasts prospectively in 2027.",
+ "run_command": "uv run python -m labs.baseball.phase2.download && uv run python -m labs.baseball.phase2.weather",
+ "saved_at": "2026-12-15T05:20:52.740624+00:00"
+}

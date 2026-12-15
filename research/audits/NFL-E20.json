@@ -1,0 +1,21 @@
+{
+ "id": "NFL-E20",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); future-perturbation test of the player table (nfl_leak.py: no pre-cut column changed); scratch-copy rerun (E10, E11, E12, E20 only; others not rerun for lack of compute).",
+ "checks": [
+  "Own rescoring, test: xgb_full minus baseline -0.04979 [-0.05667,-0.04217] (date-clustered); widest-cluster CI [-0.05689,-0.04201], Holm over 24 primaries p=0.012.",
+  "By season: 2022 -0.04707, 2023 -0.05255, 2024 -0.05224, 2025 -0.05018, 2026 -0.04593.",
+  "Scratch rerun reproduces predictions exactly (max abs diff 0).",
+  "Test labels for 2026 week 14 are wrong: the frozen raw files have no snap counts for that week, so 402 rows are labelled did-not-play (observed rate 0.062 vs predicted 0.766). Excluding them: xgb_full minus baseline -0.0521 [-0.0579,-0.0466] (lab -0.0498).",
+  "Injury stamps for 2022-24 fall 24-77 h before kickoff (median 47 h): the final Friday report, not gameday inactives."
+ ],
+ "issues": [
+  "Test-label defect above (does not change the verdict).",
+  "Final-report designation used; prospective mid-week partial reports differ from this training input.",
+  "2025-26 injury rows carry no timestamp.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Reproduced; baseline already contains report status. Not Validated: no fresh holdout.",
+ "audited_at": "2026-12-15"
+}

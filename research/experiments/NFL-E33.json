@@ -1,0 +1,82 @@
+{
+ "id": "NFL-E33",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Bayesian state-space offence/defence/QB strength vs tuned QB-aware Elo (win)",
+ "hypothesis_ids": [
+  "NFL-H26"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse games 1999-2026 (market columns dropped)",
+   "nflverse pbp 2006-2026",
+   "players (draft pick)"
+  ],
+  "n_train": 3200,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 (filter burn-in 1999-2005)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined seasons)"
+ },
+ "models": {
+  "elo_wide": {
+   "description": "tuned QB Elo",
+   "params": {},
+   "complexity": "medium"
+  },
+  "qbelo_tuned": {
+   "description": "Phase II QB Elo",
+   "params": {},
+   "complexity": "medium"
+  },
+  "logit_full": {
+   "description": "Phase I logistic (NFL-E02)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ssm_noqb": {
+   "description": "state space, team offence/defence only",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ssm_gauss": {
+   "description": "state space off/def/QB, Gaussian win prob",
+   "params": {
+    "sw_t": 0.3316027810887245,
+    "sw_q": 0.26104557891038527,
+    "rho_t": 0.5908255968100463,
+    "rho_q": 0.9000625069591104,
+    "ss_t": 1.776825090190159,
+    "ss_q": 0.8574913003090028,
+    "t0": 2.9233207546867153,
+    "tq0": 1.979641056257105,
+    "a0": -0.9950984220357926,
+    "a1": 2.0884381822429012,
+    "s_m": 12.682131559452996,
+    "s_t": 12.886065696752306,
+    "s_mu": 0.34985976442648464,
+    "s_hfa": 0.14263578857335343,
+    "kappa": 1.0,
+    "s_x": 8.0,
+    "sw_d": 0.6,
+    "rho_d": 0.7,
+    "ss_d": 2.0
+   },
+   "complexity": "medium"
+  }
+ },
+ "baseline": "elo_wide",
+ "primary": "ssm_gauss",
+ "status": "Rejected",
+ "interpretation": "Test log-loss difference ssm_gauss minus elo_wide: +0.0059 [-0.0022,+0.0143], season-week cluster bootstrap, n=1341; minimum effect -0.004; MDE(80%) 0.0118. vs qbelo_tuned +0.0042 [-0.0044,+0.0131]; vs elo_qb v1 +0.0068. Ablation noqb minus full +0.0051 [+0.0007,+0.0095] (positive = QB state helps).",
+ "weaknesses": "Seen test seasons 2022-26; oracle starting QB unless stated; observed weather; parameters frozen at 2006-2017 (no refit), type-II ML by L-BFGS with finite differences; MDE reported in interpretation.",
+ "next_action": "Independent audit; no prospective proposal unless a primary clears its minimum.",
+ "run_command": "uv run python -m labs.football.phase3.team.final",
+ "n_variants_tried": 32,
+ "selection_data": "validation 2018-2021 only; parameters frozen at <=2017 fits; test run once",
+ "minimum_effect": "-0.004",
+ "saved_at": "2026-12-15T22:56:14.741219+00:00"
+}

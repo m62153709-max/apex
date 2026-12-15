@@ -1,0 +1,20 @@
+{
+ "id": "NFL-E31",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer with corrected quantile-level weights; day/week/game/player clusters); independent strong baseline (nfl_strong_baseline.py: lab's frozen tuned mean x walk-forward Poisson context adjustment); lab's own leak test read, pre-registration order from file times. The 5-season structural simulation (about 1.5 min/season) and the 421-evaluation baseline tuning were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=31644: structural minus independent -0.06774 [-0.07339,-0.06154] (day-clustered); CIs by cluster: day -0.07339..-0.06154, week -0.07372..-0.06139, game -0.07193..-0.06358, player -0.07373..-0.06169; widest [-0.07373,-0.06139].",
+  "By season: 2022 -0.06848, 2023 -0.06967, 2024 -0.07007, 2025 -0.06399, 2026 -0.06553.",
+  "Joint exceedance log loss structural minus independent reproduced (-0.0677). Pairs are selected conditionally on both players playing, in simulation and data alike; no leakage found.",
+  "The comparator is a trivial strawman: two of three pair types (receptions vs receiving yards of the same player; carries vs rush yards) are mechanically dependent, so independence cannot be competitive. The Phase II copula (NFL-E21) was not compared."
+ ],
+ "issues": [
+  "Author status Preliminary downgraded: the claim 'positive dependence' is established, but there is no evidence of an advantage over a simple copula or a per-pair-type correlation.",
+  "Phase III workload has no FROZEN.md hash listing (PROTOCOL_HOLDOUT section 1); acceptable only because no prospective proposal is made.",
+  "Structural simulator uses game-context team-volume inputs (pre-game Elo margin, points for/against, weather, QB change/out) that the tuned baseline does not; where it loses anyway this is moot, where it wins (pass attempts) the information advantage is a confounder.",
+  "Test seasons were already seen in Phase I/II; no fresh holdout, so nothing here can be Validated."
+ ],
+ "note": "Narrow, true but uninformative (the same caveat as Phase II NFL-E21).",
+ "audited_at": "2026-12-15"
+}

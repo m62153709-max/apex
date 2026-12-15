@@ -1,0 +1,81 @@
+{
+ "as_of": "2026-12-15T11:30:00+00:00",
+ "daily_log": {
+  "exists": true,
+  "n_cycles_logged": 3
+ },
+ "errors": [],
+ "last_cycle": {
+  "finished": "2026-12-15T11:25:00+00:00",
+  "ledger_records": 266,
+  "ok": true,
+  "started": "2026-12-15T11:12:00+00:00"
+ },
+ "last_data_refresh": {
+  "basketball: synthetic scoreboard": "2026-12-15T11:10:00+00:00",
+  "football: synthetic schedule": "2026-12-15T11:08:00+00:00",
+  "intelligence: synthetic injury feed": "2026-12-15T11:15:00+00:00",
+  "tennis: synthetic draw": "2026-12-15T11:05:00+00:00"
+ },
+ "last_successful_cycle": {
+  "finished": "2026-12-15T11:25:00+00:00",
+  "ledger_records": 266,
+  "started": "2026-12-15T11:12:00+00:00"
+ },
+ "ledger": {
+  "last_generated_at": "2026-12-15T11:20:00+00:00",
+  "outcomes": 0,
+  "records": 266
+ },
+ "next_expected_slot_local": "2026-12-15T11:00:00-05:00",
+ "plugins": {
+  "basketball": {
+   "errors": [],
+   "last_run_finished": "2026-12-15T11:25:00+00:00",
+   "new_records": 6,
+   "offered": 40,
+   "outcome": "ok",
+   "outcomes_recorded": 0
+  },
+  "football": {
+   "errors": [],
+   "last_run_finished": "2026-12-15T11:25:00+00:00",
+   "new_records": 0,
+   "offered": 18,
+   "outcome": "ok",
+   "outcomes_recorded": 0
+  },
+  "intelligence": {
+   "errors": [],
+   "last_run_finished": "2026-12-15T11:25:00+00:00",
+   "new_records": 0,
+   "offered": 0,
+   "outcome": "ok",
+   "outcomes_recorded": 0
+  },
+  "tennis": {
+   "errors": [],
+   "last_run_finished": "2026-12-15T11:25:00+00:00",
+   "new_records": 4,
+   "offered": 8,
+   "outcome": "ok",
+   "outcomes_recorded": 0
+  }
+ },
+ "scheduler": {
+  "label": "demo.scheduler",
+  "last_exit_code": "0",
+  "loaded": true,
+  "plist_exists": true,
+  "runs": 3,
+  "slots_local": [
+   "07:00",
+   "11:00",
+   "15:00",
+   "19:00"
+  ],
+  "state": "synthetic"
+ },
+ "synthetic": true,
+ "warnings": []
+}

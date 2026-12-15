@@ -1,0 +1,32 @@
+{
+ "elo": {
+  "k": 20,
+  "hfa": 25,
+  "carry": 0.67
+ },
+ "team": {
+  "hl": 4,
+  "carry": 0.8,
+  "qb_hl": 32,
+  "qb_k": 250,
+  "qb_prior": -0.05
+ },
+ "qb_c": 600,
+ "C": 0.01,
+ "gbm": {
+  "max_depth": 1,
+  "n_estimators": 200,
+  "learning_rate": 0.03
+ },
+ "ridge_alpha": 300,
+ "total_alpha": 300,
+ "val_log_loss": {
+  "elo": 0.6358109876029019,
+  "epa_ratings": 0.6324776322893335,
+  "qb_ratings": 0.6286360169775468,
+  "elo_qb": 0.6313074355401371,
+  "logit_full": 0.627803839459617,
+  "gbm": 0.6242713936783643
+ },
+ "ledger_model": "gbm"
+}

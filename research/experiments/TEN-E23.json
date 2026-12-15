@@ -1,0 +1,606 @@
+{
+ "id": "TEN-E23",
+ "agent": "tennis",
+ "sport": "tennis",
+ "phase": 3,
+ "title": "ATP set-score distribution (category index; use log score only): dynamic-anchored chain vs best baseline",
+ "hypothesis_ids": [
+  "TEN-H22"
+ ],
+ "task": "count",
+ "baseline": "ss_p2_s",
+ "primary": "dyn_s",
+ "models": {
+  "cond_s": {
+   "description": "cond_s",
+   "params": {
+    "c_b0": 3.0,
+    "c_b1": 3.0,
+    "c_c1": 0.03,
+    "c_ss": 0.3,
+    "base_name": "logit_e3",
+    "nb": 25,
+    "sh": 1500.0,
+    "nb2": 6,
+    "sh2": 5.0,
+    "T": 1.066013185418611,
+    "nbs": 15,
+    "shs": 5.0,
+    "sg": 2.0,
+    "sl": 9.0,
+    "val_games_crps": {
+     "cond_b": 3.638799935451918,
+     "cond2": 3.6288639521190578,
+     "ss_p2": 3.596470265663997,
+     "dyn": 3.594290767876926,
+     "dyn_T": 3.59289057124982
+    },
+    "val_sets_logscore": {
+     "cond_s": 1.3067327354931595,
+     "ss_p2_s": 1.3039093259798418,
+     "dyn_s": 1.3027092927509283
+    },
+    "totals_base": "ss_p2",
+    "sets_base": "ss_p2_s",
+    "val_win_ll": {
+     "logit_p2": 0.5989810511804855,
+     "logit_e3": 0.5980715932079784,
+     "logit_dyn": 0.5978059214726238,
+     "logit_ss": 0.5986697760111352,
+     "e3_cal": 0.6125348074542972,
+     "dyn_cal": 0.6068397937281713,
+     "base": 0.5980715932079784
+    },
+    "val_calibration": [
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "logit_e3",
+      "log_loss": 0.5660058944285888,
+      "ece": 0.030088030688137847,
+      "slope": 0.9127103403629822,
+      "intercept": 0.02252993083160689
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "logit_dyn",
+      "log_loss": 0.5665594567314345,
+      "ece": 0.03158398576391123,
+      "slope": 0.9110473632812506,
+      "intercept": 0.020761444091796838
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "e3_cal",
+      "log_loss": 0.6009866711846596,
+      "ece": 0.03555417732235402,
+      "slope": 0.9605840183794464,
+      "intercept": 0.012220102613791826
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "dyn_cal",
+      "log_loss": 0.6004228961721283,
+      "ece": 0.04925936971128837,
+      "slope": 0.8232064887881213,
+      "intercept": 0.01273853226378563
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "logit_e3",
+      "log_loss": 0.6224728630407187,
+      "ece": 0.026551039220015532,
+      "slope": 0.8676529069708883,
+      "intercept": -0.025766814100852
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "logit_dyn",
+      "log_loss": 0.6232366775469923,
+      "ece": 0.030974327152642495,
+      "slope": 0.88332546319672,
+      "intercept": -0.02334877223884039
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "e3_cal",
+      "log_loss": 0.6321549630142059,
+      "ece": 0.04092214102801246,
+      "slope": 0.8886506200855766,
+      "intercept": -0.028167541484952402
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "dyn_cal",
+      "log_loss": 0.6293805862802276,
+      "ece": 0.054184665442431834,
+      "slope": 0.8659147731882617,
+      "intercept": -0.019348550754984588
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "logit_e3",
+      "log_loss": 0.6098240213010013,
+      "ece": 0.01798486887017728,
+      "slope": 0.9775697911158276,
+      "intercept": 0.006178339631762353
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "logit_dyn",
+      "log_loss": 0.6088530206195673,
+      "ece": 0.018953885978954657,
+      "slope": 0.9909383136779149,
+      "intercept": 0.010889105672948065
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "e3_cal",
+      "log_loss": 0.6233153349262026,
+      "ece": 0.009474830883804443,
+      "slope": 0.9891570324776661,
+      "intercept": 0.0157688668652554
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "dyn_cal",
+      "log_loss": 0.6149359651543814,
+      "ece": 0.01261931542472167,
+      "slope": 1.01499114716423,
+      "intercept": 0.02038201115443373
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "logit_e3",
+      "log_loss": 0.5904981546445239,
+      "ece": 0.012032761448847663,
+      "slope": 1.0005062937736515,
+      "intercept": 0.0036084773838520106
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "logit_dyn",
+      "log_loss": 0.5901264624192037,
+      "ece": 0.012657713645040465,
+      "slope": 0.985127907618884,
+      "intercept": 0.004301667288877071
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "e3_cal",
+      "log_loss": 0.6000188696726901,
+      "ece": 0.017785788108627694,
+      "slope": 1.103990121459318,
+      "intercept": 0.033985535905128934
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "dyn_cal",
+      "log_loss": 0.5935600538085156,
+      "ece": 0.014369533037402297,
+      "slope": 1.0496127790290941,
+      "intercept": 0.01743163014157107
+     }
+    ]
+   },
+   "complexity": 1
+  },
+  "ss_p2_s": {
+   "description": "ss_p2_s",
+   "params": {
+    "c_b0": 3.0,
+    "c_b1": 3.0,
+    "c_c1": 0.03,
+    "c_ss": 0.3,
+    "base_name": "logit_e3",
+    "nb": 25,
+    "sh": 1500.0,
+    "nb2": 6,
+    "sh2": 5.0,
+    "T": 1.066013185418611,
+    "nbs": 15,
+    "shs": 5.0,
+    "sg": 2.0,
+    "sl": 9.0,
+    "val_games_crps": {
+     "cond_b": 3.638799935451918,
+     "cond2": 3.6288639521190578,
+     "ss_p2": 3.596470265663997,
+     "dyn": 3.594290767876926,
+     "dyn_T": 3.59289057124982
+    },
+    "val_sets_logscore": {
+     "cond_s": 1.3067327354931595,
+     "ss_p2_s": 1.3039093259798418,
+     "dyn_s": 1.3027092927509283
+    },
+    "totals_base": "ss_p2",
+    "sets_base": "ss_p2_s",
+    "val_win_ll": {
+     "logit_p2": 0.5989810511804855,
+     "logit_e3": 0.5980715932079784,
+     "logit_dyn": 0.5978059214726238,
+     "logit_ss": 0.5986697760111352,
+     "e3_cal": 0.6125348074542972,
+     "dyn_cal": 0.6068397937281713,
+     "base": 0.5980715932079784
+    },
+    "val_calibration": [
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "logit_e3",
+      "log_loss": 0.5660058944285888,
+      "ece": 0.030088030688137847,
+      "slope": 0.9127103403629822,
+      "intercept": 0.02252993083160689
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "logit_dyn",
+      "log_loss": 0.5665594567314345,
+      "ece": 0.03158398576391123,
+      "slope": 0.9110473632812506,
+      "intercept": 0.020761444091796838
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "e3_cal",
+      "log_loss": 0.6009866711846596,
+      "ece": 0.03555417732235402,
+      "slope": 0.9605840183794464,
+      "intercept": 0.012220102613791826
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "dyn_cal",
+      "log_loss": 0.6004228961721283,
+      "ece": 0.04925936971128837,
+      "slope": 0.8232064887881213,
+      "intercept": 0.01273853226378563
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "logit_e3",
+      "log_loss": 0.6224728630407187,
+      "ece": 0.026551039220015532,
+      "slope": 0.8676529069708883,
+      "intercept": -0.025766814100852
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "logit_dyn",
+      "log_loss": 0.6232366775469923,
+      "ece": 0.030974327152642495,
+      "slope": 0.88332546319672,
+      "intercept": -0.02334877223884039
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "e3_cal",
+      "log_loss": 0.6321549630142059,
+      "ece": 0.04092214102801246,
+      "slope": 0.8886506200855766,
+      "intercept": -0.028167541484952402
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "dyn_cal",
+      "log_loss": 0.6293805862802276,
+      "ece": 0.054184665442431834,
+      "slope": 0.8659147731882617,
+      "intercept": -0.019348550754984588
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "logit_e3",
+      "log_loss": 0.6098240213010013,
+      "ece": 0.01798486887017728,
+      "slope": 0.9775697911158276,
+      "intercept": 0.006178339631762353
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "logit_dyn",
+      "log_loss": 0.6088530206195673,
+      "ece": 0.018953885978954657,
+      "slope": 0.9909383136779149,
+      "intercept": 0.010889105672948065
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "e3_cal",
+      "log_loss": 0.6233153349262026,
+      "ece": 0.009474830883804443,
+      "slope": 0.9891570324776661,
+      "intercept": 0.0157688668652554
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "dyn_cal",
+      "log_loss": 0.6149359651543814,
+      "ece": 0.01261931542472167,
+      "slope": 1.01499114716423,
+      "intercept": 0.02038201115443373
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "logit_e3",
+      "log_loss": 0.5904981546445239,
+      "ece": 0.012032761448847663,
+      "slope": 1.0005062937736515,
+      "intercept": 0.0036084773838520106
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "logit_dyn",
+      "log_loss": 0.5901264624192037,
+      "ece": 0.012657713645040465,
+      "slope": 0.985127907618884,
+      "intercept": 0.004301667288877071
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "e3_cal",
+      "log_loss": 0.6000188696726901,
+      "ece": 0.017785788108627694,
+      "slope": 1.103990121459318,
+      "intercept": 0.033985535905128934
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "dyn_cal",
+      "log_loss": 0.5935600538085156,
+      "ece": 0.014369533037402297,
+      "slope": 1.0496127790290941,
+      "intercept": 0.01743163014157107
+     }
+    ]
+   },
+   "complexity": 1
+  },
+  "dyn_s": {
+   "description": "dyn_s",
+   "params": {
+    "c_b0": 3.0,
+    "c_b1": 3.0,
+    "c_c1": 0.03,
+    "c_ss": 0.3,
+    "base_name": "logit_e3",
+    "nb": 25,
+    "sh": 1500.0,
+    "nb2": 6,
+    "sh2": 5.0,
+    "T": 1.066013185418611,
+    "nbs": 15,
+    "shs": 5.0,
+    "sg": 2.0,
+    "sl": 9.0,
+    "val_games_crps": {
+     "cond_b": 3.638799935451918,
+     "cond2": 3.6288639521190578,
+     "ss_p2": 3.596470265663997,
+     "dyn": 3.594290767876926,
+     "dyn_T": 3.59289057124982
+    },
+    "val_sets_logscore": {
+     "cond_s": 1.3067327354931595,
+     "ss_p2_s": 1.3039093259798418,
+     "dyn_s": 1.3027092927509283
+    },
+    "totals_base": "ss_p2",
+    "sets_base": "ss_p2_s",
+    "val_win_ll": {
+     "logit_p2": 0.5989810511804855,
+     "logit_e3": 0.5980715932079784,
+     "logit_dyn": 0.5978059214726238,
+     "logit_ss": 0.5986697760111352,
+     "e3_cal": 0.6125348074542972,
+     "dyn_cal": 0.6068397937281713,
+     "base": 0.5980715932079784
+    },
+    "val_calibration": [
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "logit_e3",
+      "log_loss": 0.5660058944285888,
+      "ece": 0.030088030688137847,
+      "slope": 0.9127103403629822,
+      "intercept": 0.02252993083160689
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "logit_dyn",
+      "log_loss": 0.5665594567314345,
+      "ece": 0.03158398576391123,
+      "slope": 0.9110473632812506,
+      "intercept": 0.020761444091796838
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "e3_cal",
+      "log_loss": 0.6009866711846596,
+      "ece": 0.03555417732235402,
+      "slope": 0.9605840183794464,
+      "intercept": 0.012220102613791826
+     },
+     {
+      "min_matches": "0-10",
+      "n": 1223,
+      "model": "dyn_cal",
+      "log_loss": 0.6004228961721283,
+      "ece": 0.04925936971128837,
+      "slope": 0.8232064887881213,
+      "intercept": 0.01273853226378563
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "logit_e3",
+      "log_loss": 0.6224728630407187,
+      "ece": 0.026551039220015532,
+      "slope": 0.8676529069708883,
+      "intercept": -0.025766814100852
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "logit_dyn",
+      "log_loss": 0.6232366775469923,
+      "ece": 0.030974327152642495,
+      "slope": 0.88332546319672,
+      "intercept": -0.02334877223884039
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "e3_cal",
+      "log_loss": 0.6321549630142059,
+      "ece": 0.04092214102801246,
+      "slope": 0.8886506200855766,
+      "intercept": -0.028167541484952402
+     },
+     {
+      "min_matches": "10-30",
+      "n": 1281,
+      "model": "dyn_cal",
+      "log_loss": 0.6293805862802276,
+      "ece": 0.054184665442431834,
+      "slope": 0.8659147731882617,
+      "intercept": -0.019348550754984588
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "logit_e3",
+      "log_loss": 0.6098240213010013,
+      "ece": 0.01798486887017728,
+      "slope": 0.9775697911158276,
+      "intercept": 0.006178339631762353
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "logit_dyn",
+      "log_loss": 0.6088530206195673,
+      "ece": 0.018953885978954657,
+      "slope": 0.9909383136779149,
+      "intercept": 0.010889105672948065
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "e3_cal",
+      "log_loss": 0.6233153349262026,
+      "ece": 0.009474830883804443,
+      "slope": 0.9891570324776661,
+      "intercept": 0.0157688668652554
+     },
+     {
+      "min_matches": "30-100",
+      "n": 2796,
+      "model": "dyn_cal",
+      "log_loss": 0.6149359651543814,
+      "ece": 0.01261931542472167,
+      "slope": 1.01499114716423,
+      "intercept": 0.02038201115443373
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "logit_e3",
+      "log_loss": 0.5904981546445239,
+      "ece": 0.012032761448847663,
+      "slope": 1.0005062937736515,
+      "intercept": 0.0036084773838520106
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "logit_dyn",
+      "log_loss": 0.5901264624192037,
+      "ece": 0.012657713645040465,
+      "slope": 0.985127907618884,
+      "intercept": 0.004301667288877071
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "e3_cal",
+      "log_loss": 0.6000188696726901,
+      "ece": 0.017785788108627694,
+      "slope": 1.103990121459318,
+      "intercept": 0.033985535905128934
+     },
+     {
+      "min_matches": "100-1000000000",
+      "n": 3288,
+      "model": "dyn_cal",
+      "log_loss": 0.5935600538085156,
+      "ece": 0.014369533037402297,
+      "slope": 1.0496127790290941,
+      "intercept": 0.01743163014157107
+     }
+    ]
+   },
+   "complexity": 1
+  }
+ },
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; non-commercial research only)"
+  ],
+  "n_train": 46613,
+  "n_val": 8312,
+  "n_test": 8472,
+  "train_period": "2005-2023 for test fits (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-29"
+ },
+ "status": "Rejected",
+ "interpretation": "Test difference dyn_s minus ss_p2_s: +0.0007 (95% tournament-week-clustered CI -0.0009 to +0.0023, p=0.392); minimum meaningful effect 0.005. Completed standard matches. Secondary: dyn_s-cond_s -0.0038 [-0.0060, -0.0017]; dyn_s-ss_p2_s +0.0007 [-0.0009, +0.0023].",
+ "weaknesses": [
+  "Previously examined seasons: 2024-2026 test data were seen in Phase I/II and by the audit; not a clean holdout.",
+  "Rating hyper-parameters tuned on seasons 2014-2023 (rolling window before test); logistic C and totals/sets settings on 2021-2023 validation.",
+  "Tournament-start dates only; no injuries/withdrawals; no qualifying/Challenger history.",
+  "Diagonal assumed-density filter ignores posterior covariances between components."
+ ],
+ "n_variants_tried": 480,
+ "selection_data": "ratings: 2014-2023 calibrated log loss; stacks/totals/sets: 2021-2023 validation",
+ "next_action": "Independent audit; prospective scoring only after audit and director approval.",
+ "run_command": "uv run python -m labs.tennis.phase3.tune_ratings --tour {atp,wta}; uv run python -m labs.tennis.phase3.experiments --stage val; ... --stage test",
+ "saved_at": "2026-12-15T18:50:22.236866+00:00"
+}

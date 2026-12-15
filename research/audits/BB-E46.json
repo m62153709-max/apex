@@ -1,0 +1,19 @@
+{
+ "id": "BB-E46",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Own rescoring of the saved test rows (n=2966), lowrank minus main +0.00750 [-0.00577,+0.02032] (CRPS; the author's stint-level weighted MSE is +1.479 [+0.734,+2.229], worse).",
+  "Future perturbation (stint points of all months from 2025-12 randomised, 77397 observations): ridge and box-prior RAPM paths for 2025-09..2025-12 unchanged (max abs diff 0.0e+00, 0.0e+00). Kalman path changed by 0.19 through the global pooled variance sigma2 (computed over all months incl. test); with sigma2 held equal the difference is 0.0e+00."
+ ],
+ "issues": [
+  "Test seasons were already examined (Phase I/II); nothing here is clean evidence. Not Validated.",
+  "Kalman RAPM uses a pooled stint variance computed on all months, test included (small look-ahead; not a primary).",
+  "WOWY baseline grids have the best variant at an edge (20 of {20,60,200}; 730 of {180,365,730}); more tuning of the baseline can only make the RAPM look worse.",
+  "Stint reconstruction only enters ratings after the game completes (months strictly earlier), so within-game substitution order cannot leak into a forecast.",
+  "The stint-level weighted MSE cannot be recomputed from the saved game-level file; the interaction experiment itself was not rerun."
+ ],
+ "note": "Pairwise lineup synergy unsupported (low-rank is not better; could be marked Rejected by the author). Author status confirmed.",
+ "audited_at": "2026-12-15"
+}

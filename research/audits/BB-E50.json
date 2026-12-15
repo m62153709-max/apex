@@ -1,0 +1,22 @@
+{
+ "id": "BB-E50",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Own rescoring on test (n=24535): primary 'kf_G0' minus baseline 'elo_tuned_G0' -0.00754 [-0.00938,-0.00570] (date-clustered; game-clustered [-0.00935,-0.00579]), p=6.5e-16.",
+  "Pre-registered minimum 0.002: met. Holm over the 9 ncaam primaries: 5.9e-15.",
+  "Versus best APEX model (Phase I logit_full) -0.00112 [-0.00232,+0.00005]: minimum not met. Per season: {'2023': -0.00042, '2024': 0.00059, '2025': 8e-05, '2026': -0.00203, '2027': -0.00942} (gain concentrated in 2026 and the partial 2027).",
+  "Auditor re-tuned the Elo baseline with widened bounds (hca 0-150, f_n 0-1.5, k 5-120, ...; 85 trials, same objective, seed 777): validation objective 0.53353 vs author 0.53353 (no improvement; the author's Elo is at a local optimum); kf minus auditor Elo on test -0.00760 [-0.00945,-0.00576].",
+  "Calibration: ECE kf_G0 0.0073, Phase I logit 0.0131, tuned Elo 0.0104.",
+  "Future perturbation (final scores of all games from 2019-12-15 randomised): kf and tuned-Elo signals of earlier-dated games unchanged (max abs diff kf mu 0.0e+00, v 0.0e+00; Elo 0.0e+00), including games on the first affected date; heads for 2020 unchanged when 2021+ outcomes are randomised (0.0e+00)."
+ ],
+ "issues": [
+  "Test seasons were already examined (Phase I/II); nothing here is clean evidence. Not Validated.",
+  "Phase I baselines were tuned on the seen seasons; filter and Elo hyper-parameters only on 2017-22.",
+  "FROZEN_HASHES.json hashes the shared manifest data/manifests/ncaam.jsonl, which has changed since freezing (append-only shared file); run_holdout.py, evalkit.py, analysis.py and holdout_data.py are not in the hash.",
+  "Phase I logit_full is itself a stronger model than elo_tuned (0.5292 vs 0.5356); calling elo_tuned the 'strongest simple model' flatters the filter. The decision comparison is the logit."
+ ],
+ "note": "Beats tuned Elo (and the auditor's re-tuned Elo) clearly, but not the best existing APEX model by the minimum; Inconclusive overall.",
+ "audited_at": "2026-12-15"
+}

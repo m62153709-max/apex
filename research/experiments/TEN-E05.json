@@ -1,0 +1,78 @@
+{
+ "id": "TEN-E05",
+ "agent": "tennis",
+ "sport": "tennis",
+ "title": "ATP total games distribution",
+ "hypothesis_ids": [
+  "TEN-H10"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; personal/educational/non-commercial research only, no commercial use)",
+   "Integrity cross-check: Aneeshers/tennis-sackmann-archive mirror (CC BY-NC-SA 4.0, Jeff Sackmann)"
+  ],
+  "n_train": 46613,
+  "n_val": 8312,
+  "n_test": 8472,
+  "train_period": "2005-2020 (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-29",
+  "tuned": {
+   "elo": {
+    "k_overall": 150,
+    "k_surface": 150,
+    "w_surface": 0.4
+   },
+   "serve_return": {
+    "prior": 800,
+    "half_life": 180,
+    "surface_prior": 5000
+   },
+   "ml": {
+    "logit_c": 0.01,
+    "gbm": {
+     "max_depth": 3,
+     "n_estimators": 600
+    }
+   }
+  }
+ },
+ "baseline": "empirical",
+ "primary": "markov_sr",
+ "models": {
+  "empirical": {
+   "description": "Historical frequency by surface and best-of",
+   "params": {},
+   "complexity": 1
+  },
+  "markov_sr": {
+   "description": "Markov chain driven by the serve/return model",
+   "params": {},
+   "complexity": 5
+  },
+  "markov_elo": {
+   "description": "Markov chain at tour serve level, skill gap solved from blended Elo",
+   "params": {},
+   "complexity": 4
+  },
+  "markov_hybrid": {
+   "description": "Markov chain at serve/return level, skill gap solved from blended Elo",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "status": "Rejected",
+ "interpretation": "Test Gaussian CRPS (games) difference markov_sr minus empirical: +0.0939 (95% date-clustered CI +0.0520 to +0.1369). Exact discrete CRPS / 80% coverage: empirical 3.710 / 0.809; markov_sr 3.752 / 0.760; markov_elo 3.860 / 0.745; markov_hybrid 3.836 / 0.751.",
+ "weaknesses": [
+  "Source gives tournament start dates only: rest and load are coarse, and schedules of concurrent events are ordered by round, not by clock time.",
+  "No injury, withdrawal-risk, weather, ball or altitude information; qualifying and lower-tier matches excluded, so newcomers are poorly rated.",
+  "Third-party compiled data; cross-checked against a Sackmann mirror but not against official records.",
+  "Test-fold ML and calibration fits use 2005-2023; hyper-parameters were chosen on 2021-2023.",
+  "Scored only on completed standard-format matches (conditions on no retirement).",
+  "Gaussian CRPS approximates a multimodal discrete distribution; discrete scores are in the interpretation."
+ ],
+ "next_action": "Independent audit; add qualifying/Challenger history and match-day timestamps.",
+ "run_command": "uv run python -m labs.tennis.download && uv run python -m labs.tennis.pipeline && uv run python -m labs.tennis.experiments --stage test",
+ "saved_at": "2026-12-14T04:24:11.967923+00:00"
+}

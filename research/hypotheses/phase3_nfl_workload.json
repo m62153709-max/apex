@@ -1,0 +1,173 @@
+[
+ {
+  "id": "NFL-H25",
+  "title": "Strong tuned baselines (wide half-life grid, absence renormalisation) beat Phase II baselines",
+  "sport": "nfl",
+  "mechanism": "Phase II half-lives sat at the grid edge and ignored teammate absences",
+  "literature": "Background knowledge (Dirichlet-multinomial shares, state-space forgetting); not re-verified this session.",
+  "data": "nflverse stats_player, snap_counts, injuries, pbp (2012-2026)",
+  "method": "tuned shrunk-rate x share x team-volume with empirical conditional quantile bins; coordinate descent on 2018-21",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; baseline tuning; candidate-set exclusions",
+  "metrics": [
+   "quantile CRPS (corrected level weights)",
+   "log score (counts)",
+   "coverage",
+   "PIT"
+  ],
+  "min_effect": "pre-registered in research/reports/nfl_workload_phase3_prereg.md",
+  "replication": "Auditor rerun; prospective only",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E22"
+  ],
+  "finding": "E22: tuned minus p2base -0.0025 standardised CRPS [-0.0031,-0.0020], below the 1% minimum (Inconclusive); p2prim still better by 0.0032"
+ },
+ {
+  "id": "NFL-H26",
+  "title": "Team-game generative simulation (script-correlated volume x multinomial-logit shares with availability redistribution) improves receiver workload distributions (targets, receptions)",
+  "sport": "nfl",
+  "mechanism": "Shares sum to one; a teammate's absence redistributes mass through the softmax",
+  "literature": "Background knowledge (Dirichlet-multinomial shares, state-space forgetting); not re-verified this session.",
+  "data": "nflverse stats_player, snap_counts, injuries, pbp (2012-2026)",
+  "method": "Poisson-lognormal volume, conditional logit with other bucket, Dirichlet-multinomial counts, p_play and limited-role mixture",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; baseline tuning; candidate-set exclusions",
+  "metrics": [
+   "quantile CRPS (corrected level weights)",
+   "log score (counts)",
+   "coverage",
+   "PIT"
+  ],
+  "min_effect": "pre-registered in research/reports/nfl_workload_phase3_prereg.md",
+  "replication": "Auditor rerun; prospective only",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E23",
+   "NFL-E24"
+  ],
+  "finding": "E23 targets -0.0056 vs tuned (min -0.0123), E24 receptions +0.0004 (Rejected)"
+ },
+ {
+  "id": "NFL-H27",
+  "title": "Tilted-empirical per-event yardage with team frailty improves receiving and rushing yards distributions",
+  "sport": "nfl",
+  "mechanism": "Yards per touch are skewed and heavy tailed, not Gaussian; sum of n iid tilted draws",
+  "literature": "Background knowledge (Dirichlet-multinomial shares, state-space forgetting); not re-verified this session.",
+  "data": "nflverse stats_player, snap_counts, injuries, pbp (2012-2026)",
+  "method": "exponentially tilted league per-play pmf, mean from shrunk player rate + weather/script/QB ridge",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; baseline tuning; candidate-set exclusions",
+  "metrics": [
+   "quantile CRPS (corrected level weights)",
+   "log score (counts)",
+   "coverage",
+   "PIT"
+  ],
+  "min_effect": "pre-registered in research/reports/nfl_workload_phase3_prereg.md",
+  "replication": "Auditor rerun; prospective only",
+  "status": "Rejected",
+  "experiments": [
+   "NFL-E25",
+   "NFL-E27"
+  ],
+  "finding": "E25 rec yds +0.0167, E27 rush yds +0.0821 vs tuned, both worse; below Phase II primaries"
+ },
+ {
+  "id": "NFL-H28",
+  "title": "Structural carries distribution improves on the tuned baseline",
+  "sport": "nfl",
+  "mechanism": "Carry share redistributes among RBs/QB when teammates are out",
+  "literature": "Background knowledge (Dirichlet-multinomial shares, state-space forgetting); not re-verified this session.",
+  "data": "nflverse stats_player, snap_counts, injuries, pbp (2012-2026)",
+  "method": "same machinery with carry shares",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; baseline tuning; candidate-set exclusions",
+  "metrics": [
+   "quantile CRPS (corrected level weights)",
+   "log score (counts)",
+   "coverage",
+   "PIT"
+  ],
+  "min_effect": "pre-registered in research/reports/nfl_workload_phase3_prereg.md",
+  "replication": "Auditor rerun; prospective only",
+  "status": "Rejected",
+  "experiments": [
+   "NFL-E26"
+  ],
+  "finding": "E26 carries +0.0203 vs tuned"
+ },
+ {
+  "id": "NFL-H29",
+  "title": "QB pass attempts and yards from script volume x Beta-binomial completions x tilted yards per completion",
+  "sport": "nfl",
+  "mechanism": "Pass volume is a script function; yards = completions x skewed yards per completion",
+  "literature": "Background knowledge (Dirichlet-multinomial shares, state-space forgetting); not re-verified this session.",
+  "data": "nflverse stats_player, snap_counts, injuries, pbp (2012-2026)",
+  "method": "as above",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; baseline tuning; candidate-set exclusions",
+  "metrics": [
+   "quantile CRPS (corrected level weights)",
+   "log score (counts)",
+   "coverage",
+   "PIT"
+  ],
+  "min_effect": "pre-registered in research/reports/nfl_workload_phase3_prereg.md",
+  "replication": "Auditor rerun; prospective only",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E28",
+   "NFL-E29"
+  ],
+  "finding": "E28 pass attempts -0.0654 [-0.1095,-0.0223], Holm p=0.028; E29 pass yards +0.0058 (Rejected)"
+ },
+ {
+  "id": "NFL-H30",
+  "title": "Unconditional (p_play mixture) structural distributions improve on tuned baseline and Phase II mixtures",
+  "sport": "nfl",
+  "mechanism": "Proper mixtures with point mass at zero",
+  "literature": "Background knowledge (Dirichlet-multinomial shares, state-space forgetting); not re-verified this session.",
+  "data": "nflverse stats_player, snap_counts, injuries, pbp (2012-2026)",
+  "method": "mixture of conditional quantiles with p_play",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; baseline tuning; candidate-set exclusions",
+  "metrics": [
+   "quantile CRPS (corrected level weights)",
+   "log score (counts)",
+   "coverage",
+   "PIT"
+  ],
+  "min_effect": "pre-registered in research/reports/nfl_workload_phase3_prereg.md",
+  "replication": "Auditor rerun; prospective only",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E30"
+  ],
+  "finding": "E30 -0.0001 [-0.0019,+0.0021]"
+ },
+ {
+  "id": "NFL-H31",
+  "title": "Joint simulation captures within-player and QB-receiver dependence (shared volume and frailty)",
+  "sport": "nfl",
+  "mechanism": "Shared game script and efficiency",
+  "literature": "Background knowledge (Dirichlet-multinomial shares, state-space forgetting); not re-verified this session.",
+  "data": "nflverse stats_player, snap_counts, injuries, pbp (2012-2026)",
+  "method": "joint exceedance of two outcomes above own medians vs product of marginals",
+  "null": "No improvement over the tuned baseline",
+  "confounders": "Seen test seasons; baseline tuning; candidate-set exclusions",
+  "metrics": [
+   "quantile CRPS (corrected level weights)",
+   "log score (counts)",
+   "coverage",
+   "PIT"
+  ],
+  "min_effect": "pre-registered in research/reports/nfl_workload_phase3_prereg.md",
+  "replication": "Auditor rerun; prospective only",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E31"
+  ],
+  "finding": "E31 joint vs independent log loss -0.0677 [-0.0736,-0.0612]"
+ }
+]

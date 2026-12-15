@@ -1,0 +1,17 @@
+{
+ "id": "MATH-E01",
+ "status": "Inconclusive",
+ "replicated": false,
+ "method": "Code review: calibrator fitted on the source's validation rows only, scored on test; tennis fits are orientation-symmetric.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline -0.00069 [-0.00251,+0.00107], p=0.45; Holm over 24 MATH p=1, over all 62 primary tests p=1 (week-clustered 1), BH q(62)=0.51.",
+  "Pre-registered decision rule reapplied: Inconclusive (matches author). Seasons better 4/5; minimum 0.002 NOT met.",
+  "Rerun and independent rescoring only."
+ ],
+ "issues": [
+  "Calibrator fitted on a block the source lab had already used for model selection; base models are refitted for test."
+ ],
+ "note": "Author status Inconclusive confirmed.",
+ "audited_at": "2026-12-14"
+}

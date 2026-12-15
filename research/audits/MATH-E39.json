@@ -1,0 +1,18 @@
+{
+ "id": "MATH-E39",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Own rescoring from saved E39 predictions; time-order check of calibration windows; rolling-conformal future-perturbation test on synthetic data.",
+ "checks": [
+  "Pooled relative change static -0.0351%, rolling -0.0442% reproduced; per-experiment values reproduce (NFL-E19 -0.335%, others within +-0.13%; 5 of 11 are 0.000).",
+  "All 11 source experiments have validation (calibration) rows strictly before test rows (val ends 2022-02-13 or 2024-06-18, test starts 2022-09-08 or 2024-10-22).",
+  "Rolling version: calibration for day d uses only earlier days; perturbing outcomes from day 40 on leaves adjusted quantiles for days <= 40 unchanged (diff 0)."
+ ],
+ "issues": [
+  "Sources also used the same validation rows for model selection, so the calibration set is not fresh; this would bias against finding gains and does not threaten the null.",
+  "Fit-A validation predictions calibrate fit-B test predictions in some sources (small mismatch).",
+  "All test seasons previously examined; no fresh holdout, so nothing can be Validated."
+ ],
+ "note": "Real but 14x below the 0.5% minimum; the Phase II quantiles are well calibrated.",
+ "audited_at": "2026-12-15"
+}

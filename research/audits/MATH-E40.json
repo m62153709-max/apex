@@ -1,0 +1,22 @@
+{
+ "id": "MATH-E40",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Own CRPS rescoring of all 31 sources; per-experiment day-cluster CIs; pooling by experiment (unweighted, bootstrap over experiments, DerSimonian-Laird random effects), leave-out checks, time-order check.",
+ "checks": [
+  "Lab pooled estimate reproduces: -0.988% [-1.082,-0.899] (row-weighted, day-cluster).",
+  "Row contribution: MLB-E07 holds 18% of rows and 84.6% of the pooled gain; TEN-E05 5.7%, TEN-E06 3.9%.",
+  "Dropping MLB-E07: -0.186% [-0.243,-0.130]; dropping MLB-E07, TEN-E05, TEN-E06: -0.073% [-0.113,-0.031]; dropping only TEN: -0.924%.",
+  "Experiment-level: unweighted mean -0.144% [-0.606,+0.255] (bootstrap over 31 experiments), median -0.0009%, 16 improved / 15 worsened; random-effects -0.158% (se 0.028, tau 0.12%, heterogeneity Q=2579).",
+  "Distinct events: 468,045 rows but 284,339 distinct game ids; several sources are duplicates (MLB-E02 = MATH-E24; MATH-E17 = E20; MATH-E19 = E21), so the effective sample is smaller than 31.",
+  "INT-E02, E05, E09 worsen +1.8%, +2.5%, +1.2% (small calibration sets: 854, 499, 854 val rows)."
+ ],
+ "issues": [
+  "The pooled -0.99% is an artefact of row-weighting plus one large mis-scaled source (MLB-E07 sigma scaled by 0.937). It clears the 0.5% minimum only because of that file.",
+  "Sources are not independent (shared games, duplicate predictions), so the lab's date-cluster CI is too narrow for a 31-experiment claim.",
+  "Author status Preliminary should be downgraded.",
+  "All test seasons previously examined; no fresh holdout, so nothing can be Validated."
+ ],
+ "note": "Gains in MLB-E07 (-4.6% [-4.8,-4.4]), TEN-E05 (-3.1%), TEN-E06 (-2.4%) reproduce individually; not a general effect.",
+ "audited_at": "2026-12-15"
+}

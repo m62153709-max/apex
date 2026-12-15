@@ -1,0 +1,17 @@
+{
+ "id": "MATH-E10",
+ "status": "Inconclusive",
+ "replicated": false,
+ "method": "Code review: members chosen by the stated rule, joined on event_id, y/split checked, weights fitted on val only.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline -0.00050 [-0.00233,+0.00130], p=0.59; Holm over 24 MATH p=1, over all 62 primary tests p=1 (week-clustered 1), BH q(62)=0.63.",
+  "Pre-registered decision rule reapplied: Inconclusive (matches author). Seasons better 3/5; minimum 0.002 NOT met.",
+  "Rerun and independent rescoring only."
+ ],
+ "issues": [
+  "CI includes 0."
+ ],
+ "note": "Author status confirmed.",
+ "audited_at": "2026-12-14"
+}

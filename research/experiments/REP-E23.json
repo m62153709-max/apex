@@ -1,0 +1,78 @@
+{
+ "id": "REP-E23",
+ "agent": "replication-b",
+ "phase": 2,
+ "sport": "tennis",
+ "title": "Replication of Kovalchik (2016): tennis forecasting model comparison, 2014 and 2015-2026",
+ "hypothesis_ids": [],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP match files (data/raw/tennis/tmlweb), non-commercial research use"
+  ],
+  "n_train": 72845,
+  "n_val": 2488,
+  "n_test": 28429,
+  "train_period": "rolling 52-104 weeks before each tournament; Elo from 2000",
+  "val_period": "2014-2014",
+  "test_period": "2015-2026"
+ },
+ "models": {
+  "logistic": {
+   "description": "Klaassen-Magnus rank-ratio logit, 52-week refit",
+   "params": {},
+   "complexity": 1
+  },
+  "probit_plus": {
+   "description": "Del Corral & Prieto-Rodriguez style probit",
+   "params": {},
+   "complexity": 3
+  },
+  "basic_iid": {
+   "description": "IID points from 52-week serve averages",
+   "params": {},
+   "complexity": 2
+  },
+  "opp_adj": {
+   "description": "Barnett-Clarke opponent-adjusted IID",
+   "params": {},
+   "complexity": 3
+  },
+  "bt1": {
+   "description": "surface Bradley-Terry on games, 52 weeks",
+   "params": {
+    "C": 10
+   },
+   "complexity": 3
+  },
+  "bt2": {
+   "description": "same, 104 weeks, older half weight",
+   "params": {
+    "C": 10
+   },
+   "complexity": 3
+  },
+  "elo538_1y": {
+   "description": "FiveThirtyEight Elo from previous season",
+   "params": {
+    "K": "250/(m+5)^0.4"
+   },
+   "complexity": 1
+  },
+  "elo538_career": {
+   "description": "FiveThirtyEight Elo from 2000",
+   "params": {
+    "K": "250/(m+5)^0.4"
+   },
+   "complexity": 1
+  }
+ },
+ "baseline": "logistic",
+ "primary": "elo538_career",
+ "status": "Rejected",
+ "interpretation": "2014 results reproduce closely. Career Elo beats the rank logit in 2014 but the advantage does not meet the 0.005 log-loss threshold in 2015-2019 or 2021-2026. See research/replications/LIT-067.md.",
+ "weaknesses": "Out-of-period seasons were already seen by APEX tennis work. No bookmaker benchmark (tennis-data 403). Prize, seed-only and low-level/common-opponent models omitted. Bradley-Terry uses a ridge penalty the paper does not.",
+ "next_action": "Audit.",
+ "run_command": "uv run python -m labs.replication.b.tennis",
+ "saved_at": "2026-12-14T22:36:49.420412+00:00"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "MATH-E06",
+ "status": "Rejected",
+ "replicated": false,
+ "method": "Code review: calibrator fitted on the source's validation rows only, scored on test; tennis fits are orientation-symmetric.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline -0.00076 [-0.00144,-0.00011], p=0.027; Holm over 24 MATH p=0.41, over all 62 primary tests p=0.54 (week-clustered 0.54), BH q(62)=0.039.",
+  "Pre-registered decision rule reapplied: Rejected (matches author). Seasons better 3/3; minimum 0.002 NOT met.",
+  "Rerun and independent rescoring only."
+ ],
+ "issues": [
+  "Calibrator fitted on a block the source lab had already used for model selection; base models are refitted for test.",
+  "CI excludes 0 but the gain (-0.0008) is below 0.002 and fails Holm."
+ ],
+ "note": "Rejection confirmed under the pre-registered minimum effect.",
+ "audited_at": "2026-12-14"
+}

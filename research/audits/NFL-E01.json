@@ -1,0 +1,17 @@
+{
+ "id": "NFL-E01",
+ "status": "Validated",
+ "replicated": true,
+ "method": "Code review; games/players rerun; future-perturbation test on team_features/Elo.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.05736 [-0.07461,-0.03968], p=1e-10, Holm-adjusted p=2.2e-09 (week-clustered 2.4e-10), BH q=2.2e-10, over 38 primary tests.",
+  "Seasons better than baseline: 5/5; pre-registered minimum 0.01 met.",
+  "Own Elo vs home rate -0.056 [-0.072,-0.040], all 5 seasons."
+ ],
+ "issues": [
+  "Elo home-advantage optimum sits on the grid edge (25)."
+ ],
+ "note": "Validated (against a trivial baseline).",
+ "audited_at": "2026-12-13"
+}

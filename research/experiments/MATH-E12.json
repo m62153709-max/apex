@@ -1,0 +1,66 @@
+{
+ "id": "MATH-E12",
+ "agent": "apex-mathematics",
+ "sport": "nfl",
+ "title": "NFL ensemble of 6 lab win models",
+ "hypothesis_ids": [
+  "MATH-H02"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3198,
+  "n_val": 1083,
+  "n_test": 1341,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "lab_primary": {
+   "description": "NFL-E02:logit_full as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "log_pool": {
+   "description": "log-opinion pool, val-fitted non-negative weights",
+   "complexity": "medium",
+   "params": {
+    "weights": {
+     "NFL-E01:record": 0.0,
+     "NFL-E01:elo": 0.0,
+     "NFL-E01:epa": 0.0,
+     "NFL-E02:logit_full": 0.0873,
+     "NFL-E03:gbm": 0.7598,
+     "NFL-E04:elo_qb": 0.1697
+    }
+   }
+  },
+  "stack": {
+   "description": "logistic stacking C=1",
+   "complexity": "medium",
+   "params": {
+    "coef": {
+     "NFL-E01:record": -0.1829,
+     "NFL-E01:elo": -0.2274,
+     "NFL-E01:epa": 0.1123,
+     "NFL-E02:logit_full": 0.3032,
+     "NFL-E03:gbm": 0.9915,
+     "NFL-E04:elo_qb": 0.0718
+    }
+   }
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "log_pool",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline +0.0025 (95% CI -0.0020 to +0.0069); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:48.048177+00:00"
+}

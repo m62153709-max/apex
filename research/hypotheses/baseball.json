@@ -1,0 +1,453 @@
+[
+ {
+  "id": "MLB-H01",
+  "title": "Elo beats home-rate and record baselines",
+  "sport": "mlb",
+  "mechanism": "opponent-adjusted sequential strength",
+  "literature": "Elo (1978)",
+  "data": "Retrosheet 2015-2026",
+  "method": "Elo tuned on validation",
+  "null": "no better than baselines",
+  "confounders": "",
+  "metrics": "test log loss",
+  "min_effect": "-0.002",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E01"
+  ],
+  "finding": "Elo vs home rate -0.00974 [-0.01296, -0.00656]; vs previous record -0.00294 [-0.00539, -0.00053]; vs season record -0.00251 [-0.00384, -0.00114]."
+ },
+ {
+  "id": "MLB-H02",
+  "title": "Starting pitcher adds game-level information",
+  "sport": "mlb",
+  "mechanism": "starter controls ~5 innings",
+  "literature": "",
+  "data": "Retrosheet 2015-2026",
+  "method": "logit_full vs logit_no_starter",
+  "null": "ablation costs nothing",
+  "confounders": "starter assumed announced; team strength",
+  "metrics": "test log loss",
+  "min_effect": "-0.001",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E01"
+  ],
+  "finding": "logit_full minus ablated model, test log loss -0.00238 [-0.00375, -0.00101]."
+ },
+ {
+  "id": "MLB-H03",
+  "title": "Recent bullpen workload lowers win probability",
+  "sport": "mlb",
+  "mechanism": "reliever fatigue",
+  "literature": "",
+  "data": "Retrosheet 2015-2026",
+  "method": "logit_full vs logit_no_bullpen_workload",
+  "null": "ablation costs nothing",
+  "confounders": "starter assumed announced; team strength",
+  "metrics": "test log loss",
+  "min_effect": "-0.001",
+  "replication": "none yet (needs auditor)",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E01"
+  ],
+  "finding": "logit_full minus ablated model, test log loss +0.00009 [-0.00009, +0.00028]."
+ },
+ {
+  "id": "MLB-H04",
+  "title": "Rest days matter",
+  "sport": "mlb",
+  "mechanism": "fatigue and travel",
+  "literature": "",
+  "data": "Retrosheet 2015-2026",
+  "method": "logit_full vs logit_no_rest",
+  "null": "ablation costs nothing",
+  "confounders": "starter assumed announced; team strength",
+  "metrics": "test log loss",
+  "min_effect": "-0.001",
+  "replication": "none yet (needs auditor)",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E01"
+  ],
+  "finding": "logit_full minus ablated model, test log loss -0.00006 [-0.00022, +0.00011]."
+ },
+ {
+  "id": "MLB-H05",
+  "title": "Park factor improves home-win probability",
+  "sport": "mlb",
+  "mechanism": "home advantage varies by park",
+  "literature": "",
+  "data": "Retrosheet 2015-2026",
+  "method": "logit_full vs logit_no_park",
+  "null": "ablation costs nothing",
+  "confounders": "starter assumed announced; team strength",
+  "metrics": "test log loss",
+  "min_effect": "-0.001",
+  "replication": "none yet (needs auditor)",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E01"
+  ],
+  "finding": "logit_full minus ablated model, test log loss +0.00015 [+0.00002, +0.00028]."
+ },
+ {
+  "id": "MLB-H06",
+  "title": "Team runs are overdispersed relative to Poisson",
+  "sport": "mlb",
+  "mechanism": "innings cluster scoring",
+  "literature": "Negative-binomial run models (long sabermetric literature)",
+  "data": "Retrosheet 2015-2026",
+  "method": "NegBin vs Poisson with identical mean",
+  "null": "Poisson spread is adequate",
+  "confounders": "",
+  "metrics": "CRPS, log loss, coverage",
+  "min_effect": "-0.02 CRPS",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E02",
+   "MLB-E03"
+  ],
+  "finding": "CRPS -0.04734 [-0.05131, -0.04343]; over-8.5 log loss -0.00742 [-0.01036, -0.00458]."
+ },
+ {
+  "id": "MLB-H07",
+  "title": "Base-out simulation gives a better run distribution than NegBin",
+  "sport": "mlb",
+  "mechanism": "sequential base-out structure",
+  "literature": "",
+  "data": "Retrosheet 2015-2026",
+  "method": "Markov chain vs NegBin, same mean",
+  "null": "no difference",
+  "confounders": "",
+  "metrics": "CRPS, log loss",
+  "min_effect": "-0.005 CRPS",
+  "replication": "none yet (needs auditor)",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E02",
+   "MLB-E03"
+  ],
+  "finding": "Markov minus NegBin: CRPS -0.00055 [-0.00087, -0.00024]; over-8.5 log loss +0.00013 [-0.00032, +0.00059]. Practically identical."
+ },
+ {
+  "id": "MLB-H08",
+  "title": "Regularised logistic beats log5 for plate-appearance K and BB",
+  "sport": "mlb",
+  "mechanism": "learned weights and context",
+  "literature": "James log5; odds-ratio method",
+  "data": "Retrosheet 2015-2026",
+  "method": "logit vs log5",
+  "null": "log5 is sufficient",
+  "confounders": "",
+  "metrics": "test log loss",
+  "min_effect": "K -0.001, BB -0.0005",
+  "replication": "none yet (needs auditor)",
+  "status": "Inconclusive",
+  "experiments": [
+   "MLB-E04",
+   "MLB-E05"
+  ],
+  "finding": "K -0.00096 [-0.00109, -0.00083] (min -0.001); BB -0.00059 [-0.00069, -0.00049] (min -0.0005)."
+ },
+ {
+  "id": "MLB-H09",
+  "title": "Handedness splits add out-of-sample PA value",
+  "sport": "mlb",
+  "mechanism": "platoon advantage",
+  "literature": "Platoon splits (Tango et al., The Book)",
+  "data": "Retrosheet 2015-2026",
+  "method": "ablation",
+  "null": "no added value",
+  "confounders": "",
+  "metrics": "test log loss",
+  "min_effect": "any reliably negative",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E04",
+   "MLB-E05"
+  ],
+  "finding": "With minus without handedness: K -0.00038 [-0.00046, -0.00029]; BB -0.00046 [-0.00053, -0.00039]."
+ },
+ {
+  "id": "MLB-H10",
+  "title": "Gradient boosting beats logistic regression on PA outcomes",
+  "sport": "mlb",
+  "mechanism": "interactions",
+  "literature": "",
+  "data": "Retrosheet 2015-2026",
+  "method": "gbm vs logit",
+  "null": "no gain",
+  "confounders": "",
+  "metrics": "test log loss",
+  "min_effect": "-0.0005",
+  "replication": "none yet (needs auditor)",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E04",
+   "MLB-E05"
+  ],
+  "finding": "gbm minus logit: K +0.00007 [-0.00000, +0.00014]; BB -0.00002 [-0.00007, +0.00003]."
+ },
+ {
+  "id": "MLB-H11",
+  "title": "Air density adds value beyond EV, LA, spray and fences",
+  "sport": "mlb",
+  "mechanism": "drag falls with density",
+  "literature": "A. Nathan, physics of baseball",
+  "data": "Statcast + Open-Meteo + Retrosheet",
+  "method": "xgboost ablation",
+  "null": "no added value",
+  "confounders": "altitude, humidor, ball changes",
+  "metrics": "test log loss",
+  "min_effect": "-0.0005",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E06",
+   "MLB-E07"
+  ],
+  "finding": "HR log loss -0.00074 [-0.00100, -0.00049]; distance CRPS -0.249 [-0.290, -0.209] ft; air+wind on top of park identity -0.00133 [-0.00165, -0.00102]."
+ },
+ {
+  "id": "MLB-H12",
+  "title": "Wind relative to the batted ball adds value",
+  "sport": "mlb",
+  "mechanism": "wind changes relative airspeed",
+  "literature": "",
+  "data": "Statcast + Retrosheet wind",
+  "method": "xgboost ablation",
+  "null": "no added value",
+  "confounders": "single scorer reading; stadium shielding",
+  "metrics": "test log loss",
+  "min_effect": "-0.0005",
+  "replication": "none yet (needs auditor)",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E06",
+   "MLB-E07"
+  ],
+  "finding": "HR log loss -0.00031 [-0.00046, -0.00017]; distance CRPS -0.026 [-0.037, -0.016] ft. Reliable but below the minimum effect."
+ },
+ {
+  "id": "MLB-H13",
+  "title": "Full air density (pressure, humidity) beats temperature alone",
+  "sport": "mlb",
+  "mechanism": "density, not temperature",
+  "literature": "",
+  "data": "Open-Meteo",
+  "method": "geom_air vs geom_temp",
+  "null": "temperature is sufficient",
+  "confounders": "",
+  "metrics": "test log loss",
+  "min_effect": "-0.0005",
+  "replication": "none yet (needs auditor)",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E06",
+   "MLB-E07"
+  ],
+  "finding": "HR log loss +0.00007 [-0.00008, +0.00023]; distance CRPS -0.054 [-0.068, -0.039] ft."
+ },
+ {
+  "id": "MLB-H14",
+  "title": "Temperature and wind improve game run forecasts",
+  "sport": "mlb",
+  "mechanism": "carry affects scoring",
+  "literature": "",
+  "data": "Retrosheet temp/wind (observed at game time)",
+  "method": "mean-model ablation",
+  "null": "no added value",
+  "confounders": "",
+  "metrics": "test log loss",
+  "min_effect": "-0.002 log loss",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E02",
+   "MLB-E03"
+  ],
+  "finding": "With minus without weather: team-runs CRPS -0.00380 [-0.00535, -0.00222]; over-8.5 log loss -0.00242 [-0.00376, -0.00108]."
+ },
+ {
+  "id": "MLB-H15",
+  "title": "Multinomial PA model with Statcast quality beats tuned hierarchical log5",
+  "sport": "mlb",
+  "mechanism": "learned weights on rates and contact quality",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "multinomial logit vs log5",
+  "null": "log5 is sufficient",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "multiclass log score",
+  "min_effect": "-0.001",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E15"
+  ],
+  "finding": "MLB-E15 -0.00223 [-0.00247, -0.00199]"
+ },
+ {
+  "id": "MLB-H16",
+  "title": "Batted-ball and pitch quality add value beyond outcome rates",
+  "sport": "mlb",
+  "mechanism": "contact quality stabilises faster than outcomes",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "ablation",
+  "null": "no added value",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "multiclass log score",
+  "min_effect": "-0.001",
+  "replication": "none yet (needs auditor)",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E15"
+  ],
+  "finding": "With minus without Statcast, log score -0.00049 [-0.00062, -0.00035]."
+ },
+ {
+  "id": "MLB-H17",
+  "title": "PA-level model improves pre-lineup batter distributions over tuned rates x expected PA",
+  "sport": "mlb",
+  "mechanism": "better per-PA probabilities",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "same participation model, different PA model",
+  "null": "no improvement",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "test CRPS",
+  "min_effect": "hits -0.001, walks -0.0005, TB -0.002",
+  "replication": "none yet (needs auditor)",
+  "status": "Inconclusive",
+  "experiments": [
+   "MLB-E09",
+   "MLB-E10",
+   "MLB-E11"
+  ],
+  "finding": "MLB-E09 -0.00038 [-0.00049, -0.00026]; MLB-E10 -0.00024 [-0.00032, -0.00015]; MLB-E11 -0.00065 [-0.00087, -0.00041]"
+ },
+ {
+  "id": "MLB-H18",
+  "title": "PA-level model improves batter distributions once the lineup is posted",
+  "sport": "mlb",
+  "mechanism": "less participation noise",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "same, conditional on actual slot",
+  "null": "no improvement",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "test CRPS",
+  "min_effect": "hits -0.001, walks -0.0005, TB -0.002",
+  "replication": "none yet (needs auditor)",
+  "status": "Inconclusive",
+  "experiments": [
+   "MLB-E12",
+   "MLB-E13",
+   "MLB-E14"
+  ],
+  "finding": "MLB-E12 -0.00088 [-0.00109, -0.00066]; MLB-E13 -0.00059 [-0.00075, -0.00042]; MLB-E14 -0.00137 [-0.00179, -0.00093]"
+ },
+ {
+  "id": "MLB-H19",
+  "title": "Lineup-aware matchup model with workload beats shrunk K rate x expected batters faced",
+  "sport": "mlb",
+  "mechanism": "opposing hitters and leash length",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "projected lineup",
+  "null": "no improvement",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "test CRPS",
+  "min_effect": "-0.01",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E08"
+  ],
+  "finding": "MLB-E08 -0.02456 [-0.03053, -0.01827]"
+ },
+ {
+  "id": "MLB-H20",
+  "title": "A batters-faced model beats a tuned EWMA workload",
+  "sport": "mlb",
+  "mechanism": "rest, pitch count, hook tendency",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "same K probabilities, two workload pmfs",
+  "null": "no improvement",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "test CRPS",
+  "min_effect": "-0.005",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E08"
+  ],
+  "finding": "-0.00546 [-0.00820, -0.00268]"
+ },
+ {
+  "id": "MLB-H21",
+  "title": "Simulating the game improves the team-hit distribution over independent player distributions",
+  "sport": "mlb",
+  "mechanism": "base-out sequencing correlates teammates",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "base-out simulation",
+  "null": "independence is adequate",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "test CRPS",
+  "min_effect": "-0.01",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E19"
+  ],
+  "finding": "MLB-E19 -0.02892 [-0.03277, -0.02517]"
+ },
+ {
+  "id": "MLB-H22",
+  "title": "The announced starter adds information over a rotation-aware baseline",
+  "sport": "mlb",
+  "mechanism": "starter differs from the rotation average",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "add starter-minus-rotation expected runs",
+  "null": "no added value",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "log loss, CRPS",
+  "min_effect": "win -0.001 log loss; runs -0.005 CRPS",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E16",
+   "MLB-E17"
+  ],
+  "finding": "MLB-E16 -0.00212 [-0.00347, -0.00079]; MLB-E17 -0.00574 [-0.00805, -0.00353]"
+ },
+ {
+  "id": "MLB-H23",
+  "title": "Day-ahead forecast weather retains at least half the value of observed weather in run forecasts",
+  "sport": "mlb",
+  "mechanism": "temperature is predictable, wind less so",
+  "literature": "",
+  "data": "Retrosheet 2015-2026, Statcast 2015-2026",
+  "method": "train on observed, feed forecast",
+  "null": "forecast adds nothing",
+  "confounders": "seen test seasons; no injury or lineup-card feed",
+  "metrics": "test CRPS",
+  "min_effect": "CI below 0 and retention >= 0.5",
+  "replication": "none yet (needs auditor)",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E18"
+  ],
+  "finding": "Forecast vs none -0.00277 [-0.00435, -0.00121]; observed vs none -0.00317 [-0.00505, -0.00138]; retention 0.87."
+ }
+]

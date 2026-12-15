@@ -1,0 +1,55 @@
+{
+ "id": "MATH-E24",
+ "agent": "apex-mathematics",
+ "sport": "mlb",
+ "title": "Runs simulator with mean-parameter uncertainty",
+ "hypothesis_ids": [
+  "MATH-H06"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 26050,
+  "n_val": 9706,
+  "n_test": 14560,
+  "train_period": "2016-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026"
+ },
+ "models": {
+  "negbin": {
+   "description": "lab NegBin mean, r from training",
+   "complexity": "low",
+   "params": {}
+  },
+  "negbin_uncertain": {
+   "description": "lognormal mean uncertainty, tau on val log score",
+   "complexity": "medium",
+   "params": {
+    "tau": 0,
+    "r": 3.789597113368251,
+    "val_log_score": {
+     "0": 2.44294,
+     "0.05": 2.44295,
+     "0.1": 2.44306,
+     "0.15": 2.44351,
+     "0.2": 2.44464,
+     "0.25": 2.44676,
+     "0.3": 2.45017,
+     "0.4": 2.4616
+    }
+   }
+  }
+ },
+ "baseline": "negbin",
+ "primary": "negbin_uncertain",
+ "status": "Rejected",
+ "interpretation": "Test CRPS primary minus baseline +0.0000 (95% CI +0.0000 to +0.0000); pre-set minimum improvement 0.005.",
+ "weaknesses": "r already estimated from outcomes so it absorbs much parameter noise; scorer CRPS is a Gaussian approximation (discrete scores in labs/mathematics/results_sim.json).",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.simstudy",
+ "saved_at": "2026-12-14T04:53:08.267411+00:00"
+}

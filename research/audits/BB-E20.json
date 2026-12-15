@@ -1,0 +1,20 @@
+{
+ "id": "BB-E20",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Own rescoring on test (n=104072): primary 'mix_full' minus baseline 'B2' -0.02900 [-0.03396,-0.02439] (date-clustered; game-clustered [-0.03345,-0.02479]), p=1.2e-30.",
+  "Against Phase II boosted minutes -0.02159 [-0.02832,-0.01485].",
+  "Holding Phase II's p_play fixed the mixture is worse than Phase II's boosted minutes: mix_full_p2p minus phase2_boost +0.04087 [+0.03229,+0.05037] (author: +0.041). The unconditional gain therefore comes from the participation model.",
+  "Calibration: mix_full is below its 0.5 level in 0.644 of rows (point mass at 0 inflates lower quantile frequencies for all models alike).",
+  "Future perturbation (minutes of all games from 2025-12-15 randomised): Kalman role state, workload and EB participation rates for 454583 earlier rows unchanged (max abs diff 0.0e+00 / 0.0e+00); cached features reproduced exactly. Phase II frame features were audited in Phase II."
+ ],
+ "issues": [
+  "Test seasons were already examined (Phase I/II); nothing here is clean evidence. Not Validated.",
+  "Frozen spec hash covers final_run/play/minutes/mrun/data/features/frozen_cfg only; play_oof.py (which generated the participation predictions, with hyper-parameters passed on the command line), play_val.py (EB cache) and min_val.py (loader) are not hashed.",
+  "Out-of-fold participation predictions for the test seasons (play_oof.parquet) were generated before the freeze time, although no metric was computed."
+ ],
+ "note": "Gain over the tuned absence-aware baseline (about 1.2% of CRPS) is below the pre-registered 0.05; author status confirmed.",
+ "audited_at": "2026-12-15"
+}

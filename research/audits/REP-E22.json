@@ -1,0 +1,15 @@
+{
+ "id": "REP-E22",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report.",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline +0.00012 [+0.00011,+0.00014], date-clustered p=5.6e-42; Holm over the 34 batch-one primaries p=1.4e-40 (week-clustered 8.7e-19)."
+ ],
+ "issues": [
+  "Difference is about 0.014% of squared error; step-term estimates from the lineup sensitivity are prior-identified and were not used."
+ ],
+ "note": "Author rejection of 'continuous forecasts no worse' confirmed; practically negligible.",
+ "audited_at": "2026-12-15"
+}

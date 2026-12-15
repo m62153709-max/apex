@@ -1,0 +1,65 @@
+{
+ "id": "BB-E03",
+ "agent": "basketball",
+ "sport": "nba",
+ "title": "NBA total points distribution (Gaussian)",
+ "hypothesis_ids": [],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_team_boxscores / player_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 4949,
+  "n_test": 5651,
+  "train_period": "2006-2018 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2019-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "all NBA regular-season, play-in and playoff games"
+ },
+ "models": {
+  "league_avg": {
+   "description": "trailing league average total",
+   "params": {},
+   "complexity": 1
+  },
+  "team_rolling10": {
+   "description": "average of both teams' last-10 game totals",
+   "params": {},
+   "complexity": 2
+  },
+  "eff_total": {
+   "description": "efficiency x pace expected total",
+   "params": {},
+   "complexity": 4
+  },
+  "ridge_full": {
+   "description": "ridge on all pre-game features",
+   "params": {},
+   "complexity": 6
+  },
+  "gbm_full": {
+   "description": "xgboost on the same features as logit_full",
+   "params": {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.02,
+    "min_child_weight": 20,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0
+   },
+   "complexity": 8
+  }
+ },
+ "baseline": "team_rolling10",
+ "primary": "ridge_full",
+ "status": "Preliminary",
+ "interpretation": "Gaussian predictive distribution for combined score.",
+ "weaknesses": "Scoring environment drifts between seasons; overtime not modelled separately; no injury input.",
+ "next_action": "Faster-adapting league scoring level; lineup information.",
+ "run_command": "uv run python -m labs.basketball.exp_nba",
+ "ablations": null,
+ "saved_at": "2026-12-14T04:26:25.865645+00:00"
+}

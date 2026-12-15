@@ -1,0 +1,43 @@
+{
+ "id": "NFL-E07",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Exact key-number margin probabilities (3, 6, 7, 10)",
+ "hypothesis_ids": [
+  "NFL-H11"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 12816,
+  "n_val": 4352,
+  "n_test": 5380,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "gaussian_disc": {
+   "description": "discretised Gaussian with ridge mean",
+   "params": {},
+   "complexity": "low"
+  },
+  "keynumber": {
+   "description": "Gaussian reweighted by prior-season |margin| frequency ratios",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "gaussian_disc",
+ "primary": "keynumber",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference keynumber minus gaussian_disc: -0.0199 [95% CI -0.0256, -0.0146], n=5380; pre-registered minimum effect -0.005. Status assigned by rule: Preliminary. ",
+ "weaknesses": "Four events per game are dependent (clustered by date). Weights are unconditional on the spread size. Scoring rules changes (PAT distance 2015, kickoff rules) shift key-number frequencies.",
+ "next_action": "Condition key-number weights on expected margin and total.",
+ "run_command": "uv run python -m labs.football.games",
+ "saved_at": "2026-12-14T03:56:42.960608+00:00"
+}

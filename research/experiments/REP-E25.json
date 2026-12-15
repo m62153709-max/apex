@@ -1,0 +1,149 @@
+{
+ "id": "REP-E25",
+ "agent": "replication-b",
+ "phase": 2,
+ "sport": "soccer",
+ "title": "Replication of G-Elo (Szczecinski 2022) on the Premier League: home-win probability",
+ "hypothesis_ids": [],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "football-data.co.uk Premier League E0 files (data/raw/soccer/footballdata)"
+  ],
+  "n_train": 1900,
+  "n_val": 950,
+  "n_test": 1330,
+  "train_period": "2009/10-2013/14",
+  "val_period": "2014-2018",
+  "test_period": "2019-2025"
+ },
+ "models": {
+  "elo_davidson": {
+   "description": "elo_davidson",
+   "params": {
+    "f": [
+     0.2768421052631579,
+     0.2557894736842105,
+     0.4673684210526316
+    ],
+    "alpha": [
+     -0.14806308570387672
+    ],
+    "delta_tilde": [],
+    "eta": 0.11371361081243098,
+    "K": 0.05999999999999999,
+    "train_LS": 0.9736973470364215
+   },
+   "complexity": 2
+  },
+  "gelo_d1": {
+   "description": "gelo_d1",
+   "params": {
+    "f": [
+     0.1268421052631579,
+     0.15,
+     0.2557894736842105,
+     0.21894736842105264,
+     0.24842105263157896
+    ],
+    "alpha": [
+     0.00898957471314843,
+     0.15865674865781532
+    ],
+    "delta_tilde": [
+     0.2186803197036134
+    ],
+    "eta": 0.1459624780296097,
+    "K": 0.09999999999999999,
+    "train_LS": 0.9691159079396265
+   },
+   "complexity": 2
+  },
+  "gelo_d2": {
+   "description": "gelo_d2",
+   "params": {
+    "f": [
+     0.05105263157894737,
+     0.22578947368421054,
+     0.2557894736842105,
+     0.3531578947368421,
+     0.11421052631578947
+    ],
+    "alpha": [
+     0.5679741721194711,
+     0.5250205352049063
+    ],
+    "delta_tilde": [
+     0.2222306338560019
+    ],
+    "eta": 0.17484399979114235,
+    "K": 0.145,
+    "train_LS": 0.9657407280923965
+   },
+   "complexity": 2
+  },
+  "gelo_d3": {
+   "description": "gelo_d3",
+   "params": {
+    "f": [
+     0.018421052631578946,
+     0.25842105263157894,
+     0.2557894736842105,
+     0.42,
+     0.04736842105263158
+    ],
+    "alpha": [
+     1.0473869148420487,
+     0.937480992367493
+    ],
+    "delta_tilde": [
+     0.24288818883207453
+    ],
+    "eta": 0.20508723254452463,
+    "K": 0.19999999999999998,
+    "train_LS": 0.967579002338152
+   },
+   "complexity": 2
+  },
+  "gelo_d1d2": {
+   "description": "gelo_d1d2",
+   "params": {
+    "f": [
+     0.05105263157894737,
+     0.07578947368421053,
+     0.15,
+     0.2557894736842105,
+     0.21894736842105264,
+     0.13421052631578947,
+     0.11421052631578947
+    ],
+    "alpha": [
+     0.12083560220721534,
+     0.37535336126023944,
+     0.5250205352049063
+    ],
+    "delta_tilde": [
+     0.1451441161332917,
+     0.2651499753860105
+    ],
+    "eta": 0.17484399979114235,
+    "K": 0.13999999999999999,
+    "train_LS": 0.9656613496619693
+   },
+   "complexity": 2
+  },
+  "frequencies": {
+   "description": "frequencies",
+   "params": {},
+   "complexity": 2
+  }
+ },
+ "baseline": "elo_davidson",
+ "primary": "gelo_d1d2",
+ "status": "Preliminary",
+ "interpretation": "Three-outcome log loss (pre-registered) is in labs/replication/b/results/gelo.json; this record scores only the home-win probability. See research/replications/LIT-B02.md.",
+ "weaknesses": "Saved metric is binary home win, a change from the pre-registered 3-outcome log loss forced by the experiment contract. Ratings reset each season as in the paper (weak baseline for practice).",
+ "next_action": "Audit.",
+ "run_command": "uv run python -m labs.replication.b.gelo",
+ "saved_at": "2026-12-14T22:49:36.665354+00:00"
+}

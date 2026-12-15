@@ -1,0 +1,17 @@
+{
+ "id": "NFL-E10",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); future-perturbation test of the player table (nfl_leak.py: no pre-cut column changed); scratch-copy rerun (E10, E11, E12, E20 only; others not rerun for lack of compute).",
+ "checks": [
+  "Own rescoring, test: qbelo_tuned minus elo_qb_v1 +0.00259 [-0.00636,+0.01131] (date-clustered); widest-cluster CI [-0.00636,+0.01131], Holm over 24 primaries p=0.834.",
+  "By season: 2022 +0.00354, 2023 -0.01047, 2024 +0.01037, 2025 +0.01910, 2026 -0.01428.",
+  "Scratch rerun reproduces predictions exactly (max abs diff 0)."
+ ],
+ "issues": [
+  "About 450 validation evaluations on four seasons; several tuned parameters sit on grid edges.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Author rejection confirmed (worse than Phase I QB-Elo and than logit_full_v1 on test).",
+ "audited_at": "2026-12-15"
+}

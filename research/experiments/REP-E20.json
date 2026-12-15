@@ -1,0 +1,67 @@
+{
+ "id": "REP-E20",
+ "agent": "replication-b",
+ "phase": 2,
+ "sport": "mlb",
+ "title": "Replication of Brown (2008): second-half batting average from first half",
+ "hypothesis_ids": [],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs (batting, allplayers); see Retrosheet notice in data/manifests/mlb.jsonl"
+  ],
+  "n_train": 0,
+  "n_val": 499,
+  "n_test": 4756,
+  "train_period": "within-season first half only",
+  "val_period": "2005-2005",
+  "test_period": "2015-2025"
+ },
+ "models": {
+  "naive": {
+   "description": "first-half average",
+   "params": {},
+   "complexity": 0
+  },
+  "mean": {
+   "description": "league mean of first-half values",
+   "params": {},
+   "complexity": 0
+  },
+  "eb_mm": {
+   "description": "parametric EB, moments",
+   "params": {},
+   "complexity": 2
+  },
+  "eb_ml": {
+   "description": "parametric EB, ML",
+   "params": {},
+   "complexity": 2
+  },
+  "npeb": {
+   "description": "Brown-Greenshtein nonparametric EB",
+   "params": {
+    "h": 0.25
+   },
+   "complexity": 2
+  },
+  "harmonic": {
+   "description": "hierarchical Bayes, flat hyperprior",
+   "params": {},
+   "complexity": 2
+  },
+  "james_stein": {
+   "description": "positive-part James-Stein",
+   "params": {},
+   "complexity": 1
+  }
+ },
+ "baseline": "naive",
+ "primary": "james_stein",
+ "status": "Preliminary",
+ "interpretation": "Shrinkage beats the naive first-half average in 2005 and in every later season pooled. See research/replications/LIT-016.md.",
+ "weaknesses": "Each season is fitted on its own first half; no prior-season information (by the paper's design). Conditional on >=11 at-bats in both halves. Pitchers largely stop batting after 2021 (universal DH).",
+ "next_action": "Audit.",
+ "run_command": "uv run python -m labs.replication.b.batting",
+ "saved_at": "2026-12-14T22:38:20.997498+00:00"
+}

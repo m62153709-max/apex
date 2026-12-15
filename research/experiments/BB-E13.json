@@ -1,0 +1,88 @@
+{
+ "id": "BB-E13",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 2,
+ "title": "NBA player three-pointers made distribution (unconditional)",
+ "hypothesis_ids": [
+  "BB-H18"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data NBA player box/team box/schedules (CC-BY-4.0, ESPN-derived)",
+   "sportsdataverse nba_stats_injury_report (official NBA reports)",
+   "ESPN public scoreboard and game summaries"
+  ],
+  "n_train": null,
+  "n_val": 88379,
+  "n_test": 104072,
+  "train_period": "walk-forward: all seasons before the one predicted (status-aware from 2019, minutes and rates from 2015)",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027",
+  "population": "all candidate player-games (unconditional; did-not-play counts as 0)"
+ },
+ "models": {
+  "baseline": {
+   "description": "shrunk exponentially weighted per-minute rate x tuned linear minutes; NB; shared p_play",
+   "params": {
+    "rate_decay_k": {
+     "pts": [
+      1,
+      25
+     ],
+     "reb": [
+      2,
+      50
+     ],
+     "ast": [
+      1,
+      25
+     ],
+     "fg3a": [
+      1,
+      25
+     ],
+     "fg3m": [
+      2,
+      50
+     ]
+    }
+   },
+   "complexity": 2
+  },
+  "glm_hier_opp": {
+   "description": "Poisson GLM adjustment: long/short memory, position prior, opponent allowed, pace",
+   "params": {},
+   "complexity": 4
+  },
+  "minutes_rate_boost": {
+   "description": "boosted minutes (teammate availability) x boosted per-minute rate; NB",
+   "params": {
+    "n": 320,
+    "depth": 4
+   },
+   "complexity": 8
+  },
+  "boost_no_absence": {
+   "description": "as primary without injury status and teammate/opponent availability",
+   "params": {},
+   "complexity": 7
+  }
+ },
+ "baseline": "baseline",
+ "primary": "minutes_rate_boost",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference primary-baseline -0.00599 [-0.00669, -0.00534] (pre-registered minimum 0.003).",
+ "weaknesses": "Test seasons 2025-2027 were already scored in Phase I (not fresh). Injury archive timestamps are taken at face value. First-time-for-the-team players not on the report are outside the population. Unconditional scores are dominated partly by the participation model, which all stat models share.",
+ "next_action": "Independent audit; score prospective ledger.",
+ "run_command": "uv run python -m labs.basketball.phase2.research && uv run python -m labs.basketball.phase2.exp_player",
+ "ablations": [
+  {
+   "removed": "injury status and teammate availability",
+   "model": "boost_no_absence",
+   "note": "vs minutes_rate_boost"
+  }
+ ],
+ "saved_at": "2026-12-15T04:14:43.112116+00:00"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "MLB-E05",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; full baseball pipeline rerun; future-perturbation tests on game features and plate-appearance rates.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.00059 [-0.00069,-0.00050], p=8.6e-32, Holm-adjusted p=2.7e-30 (week-clustered 3.6e-25), BH q=4.1e-31, over 38 primary tests.",
+  "Seasons better than baseline: 3/3; pre-registered minimum 0.0005 met.",
+  "Own logistic vs log5: -0.00038 [-0.00046,-0.00029], all 3 seasons."
+ ],
+ "issues": [
+  "Independent effect is below the 0.0005 threshold (lab -0.00059).",
+  "Very small effect."
+ ],
+ "note": "Direction reproduced; practical size not secure.",
+ "audited_at": "2026-12-13"
+}

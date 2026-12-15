@@ -1,0 +1,19 @@
+{
+ "id": "MATH-E36",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions with own level-width-weighted pinball CRPS (matches apex.metrics.quantile_crps_each to the digit); date, week, game and player cluster bootstraps; perturbation of the QR layer.",
+ "checks": [
+  "aqr - blend -0.0588 [-0.3151,+0.2001] day; game [-0.2709,+0.1643]; player [-0.3139,+0.1908]; -0.15% of blend; aqr worse in 2024 and 2026.",
+  "Non-inferiority: upper bound +0.51% of blend (inside +1%); the interval is wide (2613 rows), so 'matches' is weakly supported."
+ ],
+ "issues": [
+  "Improvement is below the 1% minimum and is sub-minimum Inconclusive/Rejected as an improvement; what replicates is non-inferiority within the pre-registered margin.",
+  "Phase II qgb/mc hyperparameters were tuned in Phase II, not retuned here; 'machinery adds nothing' is conditional on those settings.",
+  "lambda 30 sits at the lower edge of a two-value grid; the validation differences between configurations are 0.001-0.03 so the edge is immaterial.",
+  "Rows and features are the Phase II ones; the Phase II table was audited earlier, I did not repeat the table-level leak test.",
+  "All test seasons previously examined; no fresh holdout, so nothing can be Validated."
+ ],
+ "note": "Non-inferiority replicated with a wide interval.",
+ "audited_at": "2026-12-15"
+}

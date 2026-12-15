@@ -1,0 +1,121 @@
+{
+ "id": "NFL-E23",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Structural workload simulation: targets",
+ "hypothesis_ids": [
+  "NFL-H26"
+ ],
+ "task": "quantile",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "snap_counts",
+   "injuries",
+   "pbp",
+   "schedules"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 19983,
+  "train_period": "2013-(s-1) walk-forward",
+  "val_period": "2018-2021 (selection only)",
+  "test_period": "2022-2026 (previously examined seasons)",
+  "selection_data": "validation 2018-2021"
+ },
+ "models": {
+  "p2base": {
+   "description": "Phase II tuned baseline (rescored)",
+   "params": {},
+   "complexity": "high"
+  },
+  "p2prim": {
+   "description": "Phase II primary (qgb/mc/blend, rescored)",
+   "params": {},
+   "complexity": "high"
+  },
+  "tuned": {
+   "description": "Phase III tuned baseline: wide half-life grid, absence renormalisation, own/opponent volume blend",
+   "params": {},
+   "complexity": "medium"
+  },
+  "structural": {
+   "description": "team-game generative simulation (see prereg)",
+   "params": {},
+   "complexity": "high"
+  },
+  "no_absence": {
+   "description": "teammate availability not simulated (everyone plays; no redistribution from absences)",
+   "params": {},
+   "complexity": "high"
+  },
+  "no_lim": {
+   "description": "no limited-role regime",
+   "params": {},
+   "complexity": "high"
+  },
+  "no_qb": {
+   "description": "no QB effect on catch rate / yards per catch",
+   "params": {},
+   "complexity": "high"
+  },
+  "no_script": {
+   "description": "no game-script noise or pass/rush correlation in team volume",
+   "params": {},
+   "complexity": "high"
+  },
+  "frailty_on": {
+   "description": "team-game yardage frailty sf=0.15",
+   "params": {},
+   "complexity": "high"
+  }
+ },
+ "baseline": "tuned",
+ "primary": "structural",
+ "status": "Inconclusive",
+ "interpretation": "Test CRPS (conditional on playing, n=19983): p2base 1.2460, p2prim 1.2226, tuned 1.2348, structural 1.2292. structural minus tuned -0.0056 [-0.0196,+0.0112] (minimum -0.0123); minus p2prim +0.0066 [-0.0064,+0.0223]; minus p2base -0.0169 [-0.0310,-0.0001]. Ablations (structural minus ablation; no_absence -0.0342; no_lim -0.0601; no_qb -0.0017; no_script -0.0011; frailty_on +0.0000). 50%/90% coverage tuned 0.638/0.950, structural 0.685/0.958, p2prim 0.634/0.947. PIT deciles structural [0.034, 0.081, 0.093, 0.107, 0.091, 0.144, 0.12, 0.124, 0.124, 0.083]. Log score structural minus negative-binomial-around-tuned-mean -0.0126 [-0.0216,-0.0021].",
+ "weaknesses": "Test seasons 2022-2026 are previously examined (seen in Phase I and II); selection used 2018-2021 only (sf in {0.15,0}; baseline coordinate descent). 2026 week 14 excluded (frozen raw files lack week-14 snaps; 402 rows mislabelled did-not-play). Candidates exclude new arrivals without a snap in the team's last four games (as Phase II). Weather is observed wind/dome/cold, no precipitation. Yardage per event is iid given player mean (no player-specific boom/bust beyond the mean tilt). QB passing yards and receiver yards are simulated separately (shared volume only), not constrained to sum. Phase II p(play) is reused. n_variants_tried=428. Players' p(play) from final Friday report, not gameday inactives.",
+ "next_action": "Auditor review; prospective only if a gain over tuned clears the minimum.",
+ "run_command": "uv run python -m labs.football.phase3.workload.experiments",
+ "n_variants_tried": 428,
+ "ablations": [
+  {
+   "removed": "teammate availability not simulated (everyone plays; no redistribution from absences)",
+   "model": "no_absence",
+   "note": "compare with structural"
+  },
+  {
+   "removed": "no limited-role regime",
+   "model": "no_lim",
+   "note": "compare with structural"
+  },
+  {
+   "removed": "no QB effect on catch rate / yards per catch",
+   "model": "no_qb",
+   "note": "compare with structural"
+  },
+  {
+   "removed": "no game-script noise or pass/rush correlation in team volume",
+   "model": "no_script",
+   "note": "compare with structural"
+  },
+  {
+   "removed": "team-game yardage frailty sf=0.15",
+   "model": "frailty_on",
+   "note": "compare with structural"
+  }
+ ],
+ "saved_at": "2026-12-15T17:32:01.290758+00:00"
+}

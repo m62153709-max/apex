@@ -1,0 +1,19 @@
+{
+ "id": "BB-E32",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Own rescoring on test (n=104072): primary 'full' minus baseline 'simple' -0.00241 [-0.00286,-0.00193] (date-clustered; game-clustered [-0.00284,-0.00195]), p=1.3e-23.",
+  "Against Phase II boost -0.00092 [-0.00155,-0.00025]. Pre-registered absolute minimum 0.007: NOT met. Holm over the 5 perf primaries: 5.1e-23 (significant but below the minimum).",
+  "Test PIT deciles within 0.012 of uniform for reb/ast/3PA/3PM; points tails slightly heavy-light (first/last decile 0.107/0.105).",
+  "Future perturbation (outcomes of all rows from 2025-12-15 randomised): Gamma-Poisson and Beta-Binomial filter states of 454583 earlier rows unchanged (max abs diff 0.0e+00, 0.0e+00); usage ratio does not use outcomes. Hyper-parameter fits use training masks only (code review)."
+ ],
+ "issues": [
+  "Test seasons were already examined (Phase I/II); nothing here is clean evidence. Not Validated.",
+  "Minutes and p_play are shared Phase II quantities, so gains are on the rate/dispersion side only.",
+  "Simple baseline for 3PA chooses the fastest decay of the Phase II grid (0.9, a grid edge) in every fold; its tuning is weaker than reported ('tuned'). This would only shrink the 3PA gain further."
+ ],
+ "note": "Statistically detectable but below the pre-registered minimum effect; author status confirmed. ",
+ "audited_at": "2026-12-15"
+}

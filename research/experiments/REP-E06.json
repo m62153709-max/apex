@@ -1,0 +1,49 @@
+{
+ "id": "REP-E06",
+ "agent": "replication-a",
+ "phase": 2,
+ "sport": "nba",
+ "title": "Free-throw streak state as a forecast increment over shrunk ability",
+ "hypothesis_ids": [
+  "REP-H06"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_pbp (CC-BY-4.0)"
+  ],
+  "n_train": 2018,
+  "n_val": 222195,
+  "n_test": 237720,
+  "train_period": "seasons before 2019-2022",
+  "val_period": "2019-2022",
+  "test_period": "2023-2026"
+ },
+ "models": {
+  "base": {
+   "description": "shrunk FT ability (earlier dates) + trip position",
+   "params": [
+    20,
+    0.25
+   ],
+   "complexity": 8
+  },
+  "streak": {
+   "description": "base + previous 1 and 3 outcomes",
+   "params": "logistic on prior seasons",
+   "complexity": 12
+  }
+ },
+ "baseline": "base",
+ "primary": "streak",
+ "status": "Inconclusive",
+ "interpretation": "Test log loss change -0.00025 (player-block 95% CI -0.00035 to -0.00016); pre-registered minimum -0.001. A detectable but tiny dependence also reflects within-day form that a date-lagged ability estimate cannot see.",
+ "weaknesses": [
+  "Events are individual attempts: streak features use earlier attempts of the same game, so this is in-play, not pre-game.",
+  "Test seasons were already seen by Phase I labs.",
+  "Game free throws, not the controlled shooting the paper studies."
+ ],
+ "next_action": "Treat as in-play only.",
+ "run_command": "uv run python -m labs.replication.a.hothand",
+ "saved_at": "2026-12-14T22:43:46.535261+00:00"
+}

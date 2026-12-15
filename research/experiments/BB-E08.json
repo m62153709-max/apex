@@ -1,0 +1,77 @@
+{
+ "id": "BB-E08",
+ "agent": "basketball",
+ "sport": "nba",
+ "title": "NBA win probability with injury reports",
+ "hypothesis_ids": [
+  "BB-H10",
+  "BB-H11"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_team_boxscores / player_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)",
+   "sportsdataverse nba_stats_injury_report (official NBA reports)"
+  ],
+  "n_train": null,
+  "n_val": 1323,
+  "n_test": 5651,
+  "train_period": "2020-2021 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2022-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "NBA games, models trained on 2020+ only"
+ },
+ "models": {
+  "logit_full": {
+   "description": "logistic regression: ratings, rest, travel, form, lagged availability",
+   "params": {},
+   "complexity": 6
+  },
+  "logit_full_plus_injury": {
+   "description": "logit_full + injury-report expected availability (report >= 60 min before tip)",
+   "params": {},
+   "complexity": 7
+  },
+  "ORACLE_upper_bound_not_a_forecast": {
+   "description": "adds who ACTUALLY played tonight: not knowable pre-game",
+   "params": {},
+   "complexity": 7
+  },
+  "elo_mov": {
+   "description": "Elo with margin-of-victory multiplier, tuned on validation",
+   "params": {},
+   "complexity": 3
+  },
+  "elo_wl": {
+   "description": "Elo on win/loss only, tuned on validation",
+   "params": {},
+   "complexity": 2
+  },
+  "home_rate": {
+   "description": "historical home win rate (no team information)",
+   "params": {},
+   "complexity": 1
+  }
+ },
+ "baseline": "logit_full",
+ "primary": "logit_full_plus_injury",
+ "status": "Preliminary",
+ "interpretation": "Incremental value of the official pre-game injury report over the lagged proxy.",
+ "weaknesses": "Report timestamps come from the scraped archive; name matching is exact after normalisation; status-to-probability weights are fixed assumptions; short training window. A handful of 2026-27 report rows carry date-only timestamps (checked after test). The ORACLE column is coarse and not a strict upper bound.",
+ "next_action": "Independent audit of report timestamps; lineup-level player ratings.",
+ "run_command": "uv run python -m labs.basketball.exp_injury",
+ "ablations": [
+  {
+   "added": "injury report",
+   "model": "logit_full_plus_injury",
+   "note": "vs logit_full"
+  },
+  {
+   "added": "who actually played (oracle)",
+   "model": "ORACLE_upper_bound_not_a_forecast",
+   "note": "upper bound only"
+  }
+ ],
+ "saved_at": "2026-12-14T04:26:28.040770+00:00"
+}

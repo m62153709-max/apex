@@ -1,0 +1,62 @@
+{
+ "id": "BB-E30",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 3,
+ "title": "NBA player rebounds distribution (unconditional): structured hierarchical dynamic model",
+ "hypothesis_ids": [
+  "BB3-H02"
+ ],
+ "task": "count",
+ "baseline": "simple",
+ "primary": "full",
+ "models": {
+  "simple": {
+   "description": "tuned shrunk EW rate x minute nodes x context factor (opponent, pace, environment, usage redistribution), group NB dispersion",
+   "params": {},
+   "complexity": 3
+  },
+  "p2boost": {
+   "description": "Phase II boosted minutes x boosted rate, NB (re-derived walk-forward)",
+   "params": {},
+   "complexity": 8
+  },
+  "p2base": {
+   "description": "Phase II tuned shrunk EW rate x minute nodes, NB, no absence adjustment",
+   "params": {},
+   "complexity": 2
+  },
+  "full": {
+   "description": "Gamma-Poisson local-level filter, role pooling, season discount, context factor, player-specific NB dispersion",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "status": "Inconclusive",
+ "n_variants_tried": 31,
+ "selection_data": "validation seasons 2023-2024 only (walk-forward); test 2025-2027 scored once with frozen spec",
+ "dataset": {
+  "sources": [
+   "Phase II research frame (ESPN-derived player boxes, official NBA injury reports)"
+  ],
+  "n_train": null,
+  "n_val": 88379,
+  "n_test": 104072,
+  "train_period": "walk-forward, 2017..s-1 for hyperparameters, filters burn in from 2015",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027 (previously examined seasons)",
+  "population": "all candidate player-games; unconditional with Phase II p_play and GBM minute nodes shared by all models"
+ },
+ "interpretation": "Test CRPS full minus strong simple -0.00038 [-0.00065, -0.00012]; minus Phase II boost +0.00010 [-0.00026, +0.00044]; minimum 0.008.",
+ "weaknesses": "Test seasons already seen in Phase I/II (not fresh). Minutes model and p_play are Phase II's and shared; context factor and walk-forward refits give the simple baseline the same information. Season 2027 partial. Conditionally independent components in the decomposition. Hyperparameters refit per season (Phase II baselines also walk-forward). Unaudited.",
+ "next_action": "Independent audit; no prospective plugin unless audit and director agree.",
+ "run_command": "uv run python -m labs.basketball.phase3.perf.run_folds <seasons> && ...score <season> && ...experiments",
+ "ablations": [
+  {
+   "removed": "dynamics (delta=1)",
+   "model": "no_dyn",
+   "note": "validation only, see report"
+  }
+ ],
+ "saved_at": "2026-12-15T17:32:24.213980+00:00"
+}

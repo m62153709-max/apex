@@ -1,0 +1,60 @@
+{
+ "id": "MATH-E02",
+ "agent": "apex-mathematics",
+ "sport": "ncaam",
+ "title": "Recalibration of BB-E06 primary (logit_full)",
+ "hypothesis_ids": [
+  "MATH-H01"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_mens_college_basketball_team_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 14173,
+  "n_test": 24535,
+  "train_period": "2013-2019 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2020-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "games where both teams played >=15 games the previous season (Division I proxy), incl. neutral sites"
+ },
+ "models": {
+  "lab_primary": {
+   "description": "BB-E06 primary 'logit_full' as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "platt": {
+   "description": "Platt scaling on logit(p)",
+   "complexity": "low",
+   "params": {
+    "a": -0.03258070703403169,
+    "b": 0.9645881297205634
+   }
+  },
+  "isotonic": {
+   "description": "isotonic regression",
+   "complexity": "low",
+   "params": {}
+  },
+  "beta": {
+   "description": "beta calibration",
+   "complexity": "low",
+   "params": {
+    "a": 0.7929390282550194,
+    "b": 1.0790892040144155,
+    "c": -0.2553176090628598
+   }
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "platt",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline -0.0000 (95% CI -0.0003 to +0.0003); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:47.246150+00:00"
+}

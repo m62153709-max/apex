@@ -1,0 +1,15 @@
+{
+ "id": "MATH-E30",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Own log-loss rescoring.",
+ "checks": [
+  "kf_dyn - Elo -0.00044 [-0.00132,+0.00041]; CI contains both 0 and the -0.001 minimum, so Inconclusive."
+ ],
+ "issues": [
+  "Same caveats as E29.",
+  "All test seasons previously examined; no fresh holdout, so nothing can be Validated."
+ ],
+ "note": "Author status confirmed.",
+ "audited_at": "2026-12-15"
+}

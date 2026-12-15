@@ -1,0 +1,16 @@
+{
+ "id": "TEN-E12",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Code review; rerun; same-information lookup baseline for E13-E16 (ten_baseline.py).",
+ "checks": [
+  "Lab module not rerun by the auditor (code review and rescoring only).",
+  "Own rescoring on test: primary-baseline -0.00065 [-0.00110,-0.00021], date-clustered p=0.0049; Holm over the 34 batch-one primaries p=0.069 (week-clustered 0.088)."
+ ],
+ "issues": [
+  "Gain is below the pre-registered minimum 0.002.",
+  "Test seasons had been seen by earlier APEX work; no clean holdout."
+ ],
+ "note": "Author rejection confirmed.",
+ "audited_at": "2026-12-15"
+}

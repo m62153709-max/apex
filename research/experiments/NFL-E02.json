@@ -1,0 +1,132 @@
+{
+ "id": "NFL-E02",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Home win probability: full logistic model and feature-group ablations",
+ "hypothesis_ids": [
+  "NFL-H04",
+  "NFL-H06",
+  "NFL-H07",
+  "NFL-H08",
+  "NFL-H09"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3198,
+  "n_val": 1083,
+  "n_test": 1341,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "elo": {
+   "description": "Elo with margin-of-victory multiplier and offseason regression",
+   "params": {
+    "k": 20,
+    "hfa": 25,
+    "carry": 0.67
+   },
+   "complexity": "low"
+  },
+  "logit_full": {
+   "description": "logistic on Elo, record, EPA, QB, rest, travel, weather/roof",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "medium"
+  },
+  "logit_no_record": {
+   "description": "logit_full without the record group",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "medium"
+  },
+  "logit_no_epa": {
+   "description": "logit_full without the epa group",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "medium"
+  },
+  "logit_no_qb": {
+   "description": "logit_full without the qb group",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "medium"
+  },
+  "logit_no_rest": {
+   "description": "logit_full without the rest group",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "medium"
+  },
+  "logit_no_travel": {
+   "description": "logit_full without the travel group",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "medium"
+  },
+  "logit_no_weather": {
+   "description": "logit_full without the weather group",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "medium"
+  },
+  "market": {
+   "description": "BENCHMARK ONLY: de-vigged closing moneyline (never a feature)",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "elo",
+ "primary": "logit_full",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference logit_full minus elo: -0.0117 [95% CI -0.0207, -0.0022], n=1341; pre-registered minimum effect -0.005. Status assigned by rule: Preliminary. Ablation log-loss change (positive = group helps): no_record +0.0004 [-0.0011,+0.0019]; no_epa +0.0010 [-0.0017,+0.0037]; no_qb +0.0077 [+0.0018,+0.0132]; no_rest +0.0010 [-0.0011,+0.0033]; no_travel -0.0003 [-0.0007,+0.0001]; no_weather +0.0001 [-0.0009,+0.0011]. Closing-market benchmark minus logit_full: -0.0123 [-0.0211, -0.0039].",
+ "weaknesses": "Starting QB and temperature/wind come from the final schedule file (observed, not forecast). No injury information beyond the starting QB. About five test seasons; games on one day are clustered. Hyperparameters tuned on one 4-season validation window.",
+ "next_action": "Audit; test forecast (not observed) weather.",
+ "run_command": "uv run python -m labs.football.games",
+ "ablations": [
+  {
+   "removed": "record",
+   "model": "logit_no_record",
+   "note": "loss change when group removed"
+  },
+  {
+   "removed": "epa",
+   "model": "logit_no_epa",
+   "note": "loss change when group removed"
+  },
+  {
+   "removed": "qb",
+   "model": "logit_no_qb",
+   "note": "loss change when group removed"
+  },
+  {
+   "removed": "rest",
+   "model": "logit_no_rest",
+   "note": "loss change when group removed"
+  },
+  {
+   "removed": "travel",
+   "model": "logit_no_travel",
+   "note": "loss change when group removed"
+  },
+  {
+   "removed": "weather",
+   "model": "logit_no_weather",
+   "note": "loss change when group removed"
+  }
+ ],
+ "saved_at": "2026-12-14T03:56:42.079186+00:00"
+}

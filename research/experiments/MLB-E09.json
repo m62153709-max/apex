@@ -1,0 +1,168 @@
+{
+ "id": "MLB-E09",
+ "phase": 2,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "Batter hits per game (pre-lineup, unconditional)",
+ "hypothesis_ids": [
+  "MLB-H17"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)",
+   "sportsdataverse-data mlb_statcast 2015-2026 (Baseball Savant)",
+   "Chadwick Bureau register (ids)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 989805,
+  "n_val": 143661,
+  "n_test": 213173,
+  "train_period": "2016-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026",
+  "conditioning": "pre-lineup and unconditional: p(start) from previous games; 0 if absent",
+  "candidate_coverage_of_starters": 0.9830275858913948
+ },
+ "models": {
+  "log5": {
+   "description": "tuned shrunk split rates, log5, park (baseline)",
+   "complexity": "medium",
+   "params": {
+    "p_start": "gbm_d5",
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "multinom": {
+   "description": "multinomial logit PA model with Statcast quality",
+   "complexity": "medium",
+   "params": {
+    "p_start": "gbm_d5",
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "multinom_no_statcast": {
+   "description": "ablation: no Statcast features",
+   "complexity": "medium",
+   "params": {
+    "p_start": "gbm_d5",
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "gbm": {
+   "description": "multiclass boosting PA model",
+   "complexity": "high",
+   "params": {
+    "p_start": "gbm_d5",
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "batter_only": {
+   "description": "ablation: shrunk batter rates and park, ignores the pitcher",
+   "complexity": "medium",
+   "params": {
+    "p_start": "gbm_d5",
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  },
+  "naive_participation": {
+   "description": "ablation: p(start) = share of last 10 team games started",
+   "complexity": "medium",
+   "params": {
+    "p_start": "gbm_d5",
+    "workload": {
+     "ewma": {
+      "half_life_starts": 2,
+      "prior_starts": 1.0,
+      "start_weight": 0.25,
+      "val_crps": 2.021210819459088
+     },
+     "ml": {
+      "max_depth": 4,
+      "val_crps": 1.9031739859776275
+     }
+    }
+   }
+  }
+ },
+ "baseline": "log5",
+ "primary": "multinom",
+ "ablations": [
+  {
+   "removed": "statcast",
+   "model": "multinom_no_statcast",
+   "note": ""
+  },
+  {
+   "removed": "pitcher",
+   "model": "batter_only",
+   "note": ""
+  },
+  {
+   "removed": "participation model",
+   "model": "naive_participation",
+   "note": ""
+  }
+ ],
+ "status": "Inconclusive",
+ "interpretation": "pre-lineup and unconditional: p(start) from previous games; 0 if absent || Test crps multinom minus log5: -0.00038 [-0.00049, -0.00026]; pre-registered minimum effect -0.001.",
+ "weaknesses": "Test seasons 2024-2026 were seen in Phase I. No injury list, transaction or lineup-card feed: players returning after missing 15 team games are not candidates and trades appear only after the first game. Opposing starter assumed announced. PAs treated as independent within a game. Known defect: suspended games are keyed to their original date in workload, participation and team history, so statistics from the later resumption enter as-of features early (36 of 27,619 games; 7 in validation, 8 in test). The workload leakage check fails on this.",
+ "next_action": "Injury-list and posted-lineup archive; prospective 2027 test.",
+ "run_command": "uv run python -m labs.baseball.phase2.pamodel && uv run python -m labs.baseball.phase2.players",
+ "saved_at": "2026-12-15T05:20:17.085560+00:00"
+}

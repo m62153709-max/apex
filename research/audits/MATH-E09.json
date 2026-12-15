@@ -1,0 +1,17 @@
+{
+ "id": "MATH-E09",
+ "status": "Rejected",
+ "replicated": false,
+ "method": "Code review: calibrator fitted on the source's validation rows only, scored on test; tennis fits are orientation-symmetric.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline +0.00165 [+0.00019,+0.00308], p=0.025; Holm over 24 MATH p=0.4, over all 62 primary tests p=0.53 (week-clustered 0.9), BH q(62)=0.037.",
+  "Pre-registered decision rule reapplied: Rejected (matches author). Seasons better 0/2; minimum 0.002 NOT met.",
+  "Rerun and independent rescoring only."
+ ],
+ "issues": [
+  "Calibrator fitted on a block the source lab had already used for model selection; base models are refitted for test."
+ ],
+ "note": "Rejection confirmed: recalibration does not reach the 0.002 threshold.",
+ "audited_at": "2026-12-14"
+}

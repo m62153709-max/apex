@@ -1,0 +1,325 @@
+[
+ {
+  "id": "INT-H01",
+  "title": "Role-weighted NFL injury absences improve home win probability",
+  "sport": "NFL",
+  "mechanism": "Elo lags sudden roster changes",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "nflverse injuries, snap_counts, games",
+  "method": "Chronological train/val/test, linear model over Elo, date-clustered bootstrap",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Preliminary",
+  "experiments": [
+   "INT-E01"
+  ],
+  "finding": "Test delta -0.0069 log loss, CI [-0.0127,-0.0008]; still well behind closing line."
+ },
+ {
+  "id": "INT-H02",
+  "title": "NFL quarterback absences alone add skill",
+  "sport": "NFL",
+  "mechanism": "QB is the largest single-player effect",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "nflverse injuries, snap_counts, games",
+  "method": "Chronological train/val/test, linear model over Elo, date-clustered bootstrap",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Inconclusive",
+  "experiments": [
+   "INT-E01"
+  ],
+  "finding": "QB-only delta -0.0044, CI [-0.0091,+0.0006]."
+ },
+ {
+  "id": "INT-H03",
+  "title": "NFL non-QB absences alone add skill",
+  "sport": "NFL",
+  "mechanism": "Depth losses lower unit quality",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "nflverse injuries, snap_counts, games",
+  "method": "Chronological train/val/test, linear model over Elo, date-clustered bootstrap",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Inconclusive",
+  "experiments": [
+   "INT-E01"
+  ],
+  "finding": "Delta -0.0026, CI [-0.0067,+0.0016]."
+ },
+ {
+  "id": "INT-H04",
+  "title": "Snap-share weighting beats unweighted Out/Doubtful counts (NFL)",
+  "sport": "NFL",
+  "mechanism": "Starters matter more than reserves",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "nflverse injuries, snap_counts, games",
+  "method": "Chronological train/val/test, linear model over Elo, date-clustered bootstrap",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Inconclusive",
+  "experiments": [
+   "INT-E01"
+  ],
+  "finding": "Post-hoc paired delta -0.0046, CI [-0.0088,-0.0001]; marginal, not preregistered as a test. [Audit 2026-12-13: post-hoc comparison; auditor rescoring gives -0.0046, 95% CI -0.0095 to +0.0001.]"
+ },
+ {
+  "id": "INT-H05",
+  "title": "NFL injury absences improve margin forecasts",
+  "sport": "NFL",
+  "mechanism": "As H01",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "nflverse injuries, snap_counts, games",
+  "method": "Chronological train/val/test, linear model over Elo, date-clustered bootstrap",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "crps",
+   "mae"
+  ],
+  "min_effect": "-0.05 CRPS points",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Preliminary",
+  "experiments": [
+   "INT-E02"
+  ],
+  "finding": "Test CRPS delta -0.065, CI [-0.128,-0.006]; 2022 and 2023 showed no gain, effect mostly 2024."
+ },
+ {
+  "id": "INT-H06",
+  "title": "Official NBA injury report improves home win probability",
+  "sport": "NBA",
+  "mechanism": "Star availability moves team strength game to game",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "sportsdataverse NBA official injury report, player game logs, schedules",
+  "method": "Chronological train/val/test, linear model over Elo, date-clustered bootstrap",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Preliminary",
+  "experiments": [
+   "INT-E03"
+  ],
+  "finding": "Test delta -0.0144, CI [-0.0194,-0.0094]; gain in both test seasons."
+ },
+ {
+  "id": "INT-H07",
+  "title": "Minutes/points weighting beats unweighted counts (NBA)",
+  "sport": "NBA",
+  "mechanism": "Role size determines impact",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "sportsdataverse NBA official injury report, player game logs, schedules",
+  "method": "Chronological train/val/test, linear model over Elo, date-clustered bootstrap",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Preliminary",
+  "experiments": [
+   "INT-E03"
+  ],
+  "finding": "Post-hoc paired delta -0.0091, CI [-0.0130,-0.0051]."
+ },
+ {
+  "id": "INT-H08",
+  "title": "Official NBA injury report improves margin forecasts",
+  "sport": "NBA",
+  "mechanism": "As H06",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "sportsdataverse NBA official injury report, player game logs, schedules",
+  "method": "Chronological train/val/test, linear model over Elo, date-clustered bootstrap",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "crps",
+   "mae"
+  ],
+  "min_effect": "-0.05 CRPS points",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Preliminary",
+  "experiments": [
+   "INT-E04"
+  ],
+  "finding": "Test CRPS delta -0.17, CI [-0.228,-0.119]."
+ },
+ {
+  "id": "INT-H09",
+  "title": "Kickoff wind/precipitation forecasts improve NFL total forecasts",
+  "sport": "NFL",
+  "mechanism": "Wind and rain suppress passing and kicking",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "nflverse games, Open-Meteo ERA5 and previous-runs forecasts",
+  "method": "Ridge on scoring ratings plus weather; coefficients from reanalysis applied to day-ahead forecasts",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "stadium, team pace, season month",
+  "metrics": [
+   "crps",
+   "mae"
+  ],
+  "min_effect": "-0.05 CRPS points",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Preliminary",
+  "experiments": [
+   "INT-E05"
+  ],
+  "finding": "Test forecast_day1 minus ratings: -0.0910, 95% CI [-0.1655, -0.0209], n=499."
+ },
+ {
+  "id": "INT-H10",
+  "title": "Beat reports before official designations add information",
+  "sport": "NFL",
+  "mechanism": "Reporters learn availability early",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "data/processed/pregame (from 2026-12-14); reporter posts need a paid or official-API source",
+  "method": "Archive items prospectively with retrieval time, then score",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Proposed",
+  "experiments": [],
+  "finding": "Not tested. No historical timestamped corpus; design and cost in research/reports/monid_inventory.md."
+ },
+ {
+  "id": "INT-H11",
+  "title": "NBA injury gain persists at earlier cutoffs",
+  "sport": "NBA",
+  "mechanism": "Most absences are posted well before tip",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "sportsdataverse NBA official injury report, player game logs, schedules",
+  "method": "Rerun with 6h and 18h cutoffs on a preregistered new window",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Proposed",
+  "experiments": [],
+  "finding": "Post-hoc check (labs.intelligence.sensitivity): win delta -0.0134 at 6h (n=2189), -0.0140 at 18h (n=1801). Needs confirmatory test."
+ },
+ {
+  "id": "INT-H12",
+  "title": "Gameday inactives add skill beyond Friday NFL designations",
+  "sport": "NFL",
+  "mechanism": "Questionable players resolve about 90 minutes before kickoff",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "Timestamped inactives archive",
+  "method": "Compare Friday-only with inactives-updated model",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, market-known news",
+  "metrics": [
+   "log_loss",
+   "brier"
+  ],
+  "min_effect": "-0.003 log loss",
+  "replication": "Independent audit, then prospective seasons with archived reports.",
+  "status": "Proposed",
+  "experiments": [],
+  "finding": "Not tested. Prospective archive now stores lineups and official rows with retrieval times; NFL gameday inactives are not yet collected."
+ },
+ {
+  "id": "INT-H13",
+  "title": "Late injury-report changes add value beyond the report 6h before tip (NBA)",
+  "sport": "NBA",
+  "mechanism": "Availability news resolves close to tip",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "sportsdataverse official report archive",
+  "method": "Early-report model plus late-minus-early features",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, rest, market-known news",
+  "metrics": [
+   "log_loss",
+   "crps"
+  ],
+  "min_effect": "-0.002 log loss / -0.03 CRPS",
+  "replication": "Independent audit, then the prospective archive.",
+  "status": "Inconclusive",
+  "experiments": [
+   "INT-E06",
+   "INT-E07"
+  ],
+  "finding": "Win: Test early_plus_changes minus early_report: -0.0017, 95% CI [-0.0040, +0.0005], n=2503. Margin: Test early_plus_changes minus early_report: -0.0194, 95% CI [-0.0421, +0.0026], n=2503."
+ },
+ {
+  "id": "INT-H14",
+  "title": "Injury-report-informed expected QB beats assuming the previous starter (NFL)",
+  "sport": "NFL",
+  "mechanism": "Official designations reveal some QB changes before kickoff",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "nflverse games, injuries, play-by-play",
+  "method": "QB value of expected starter over Elo",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, rest, market-known news",
+  "metrics": [
+   "log_loss",
+   "crps"
+  ],
+  "min_effect": "-0.002 log loss / -0.03 CRPS",
+  "replication": "Independent audit, then the prospective archive.",
+  "status": "Inconclusive",
+  "experiments": [
+   "INT-E08",
+   "INT-E09"
+  ],
+  "finding": "Win: Test report_starter minus previous_starter: -0.0022, 95% CI [-0.0066, +0.0021], n=852. Margin: Test report_starter minus previous_starter: -0.0193, 95% CI [-0.0529, +0.0087], n=854."
+ },
+ {
+  "id": "INT-H15",
+  "title": "Reporter posts improve participation forecasts for Questionable NBA players",
+  "sport": "NBA",
+  "mechanism": "Reporters observe warmups and hear plans before the next official update",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "X or Bluesky posts (not collected)",
+  "method": "Latest official status vs status plus sourced claims, T-90min",
+  "null": "The information adds no out-of-time skill over the stated baseline.",
+  "confounders": "roster quality, schedule, rest, market-known news",
+  "metrics": [
+   "log_loss"
+  ],
+  "min_effect": "-0.01 log loss",
+  "replication": "Independent audit, then the prospective archive.",
+  "status": "Proposed",
+  "experiments": [],
+  "finding": "Not tested; paid-trial design in monid_inventory.md, founder decision."
+ }
+]

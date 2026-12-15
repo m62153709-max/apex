@@ -1,0 +1,704 @@
+{
+ "sport": "nba",
+ "title": "NBA forecasting",
+ "as_of": "2026-12-15 (Phase II)",
+ "datasets": [
+  {
+   "name": "Game results, team box scores and schedules (sportsdataverse, ESPN-derived)",
+   "source": "github.com/sportsdataverse/sportsdataverse-data releases",
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases",
+   "license": "CC-BY-4.0",
+   "rows": 30022,
+   "coverage": "seasons 2004-2027, 81 parquet files",
+   "limitations": "ESPN-derived; a few games lack box scores (see data/processed/basketball/validation.json)"
+  },
+  {
+   "name": "ESPN public scoreboard JSON",
+   "source": "site.api.espn.com",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/",
+   "license": "ESPN terms; facts only",
+   "rows": 24,
+   "coverage": "Dec 11-22 2026 snapshots",
+   "limitations": "rows = number of daily snapshot files; used for latest results and start times"
+  },
+  {
+   "name": "Player box scores",
+   "source": "sportsdataverse espn_nba_player_boxscores",
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_player_boxscores",
+   "license": "CC-BY-4.0",
+   "rows": 796042,
+   "coverage": "2004-2027 (to 2026-12-12)",
+   "limitations": "no tracking or lineup data used"
+  },
+  {
+   "name": "Official NBA injury reports",
+   "source": "sportsdataverse nba_stats_injury_report",
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_injury_report",
+   "license": "CC-BY-4.0 (repository)",
+   "rows": 1404685,
+   "coverage": "2018-19 to 2026-27",
+   "limitations": "a few reports carry date-only timestamps"
+  }
+ ],
+ "tables": [
+  {
+   "title": "Test-season results (2023-2027)",
+   "columns": [
+    "id",
+    "experiment",
+    "n",
+    "loss",
+    "baseline",
+    "baseline loss",
+    "primary",
+    "primary loss",
+    "delta",
+    "95% CI"
+   ],
+   "rows": [
+    [
+     "BB-E01",
+     "NBA win probability: ratings, context ablations",
+     5651,
+     "log_loss",
+     "elo_mov",
+     0.6199,
+     "logit_full",
+     0.6151,
+     -0.0048,
+     "[-0.0084, -0.0011]"
+    ],
+    [
+     "BB-E02",
+     "NBA margin distribution (Gaussian)",
+     5651,
+     "crps",
+     "elo_linear",
+     7.9038,
+     "ridge_full",
+     7.8111,
+     -0.0927,
+     "[-0.1266, -0.0597]"
+    ],
+    [
+     "BB-E03",
+     "NBA total points distribution (Gaussian)",
+     5651,
+     "crps",
+     "team_rolling10",
+     10.647,
+     "ridge_full",
+     10.3995,
+     -0.2476,
+     "[-0.3088, -0.1824]"
+    ],
+    [
+     "BB-E04",
+     "NBA player points distribution",
+     118304,
+     "crps",
+     "season_avg",
+     3.3181,
+     "gbm_full",
+     3.2054,
+     -0.1127,
+     "[-0.1225, -0.1038]"
+    ],
+    [
+     "BB-E05",
+     "NBA player minutes distribution",
+     118304,
+     "crps",
+     "roll10",
+     3.7873,
+     "gbm_full",
+     3.4256,
+     -0.3616,
+     "[-0.3827, -0.3422]"
+    ],
+    [
+     "BB-E08",
+     "NBA win probability with injury reports",
+     5651,
+     "log_loss",
+     "logit_full",
+     0.6147,
+     "logit_full_plus_injury",
+     0.6112,
+     -0.0035,
+     "[-0.0058, -0.0011]"
+    ]
+   ],
+   "note": "Recomputed by apex.scoring. Negative delta = primary better. Unaudited."
+  },
+  {
+   "title": "Hypotheses",
+   "columns": [
+    "id",
+    "hypothesis",
+    "status",
+    "finding"
+   ],
+   "rows": [
+    [
+     "BB-H01",
+     "Margin-of-victory Elo forecasts better than win/loss Elo",
+     "Preliminary",
+     "Discovery/validation: +0.0038 log-loss gain [95% CI +0.0019, +0.0056], n=4949. Test 2023-2027: +0.0037 log-loss gain [95% CI +0.0019, +0.0053], n=5651 NCAAM test: +0.0092 log-loss gain [95% CI +0.0078, +0.0105], n=24535."
+    ],
+    [
+     "BB-H02",
+     "Opponent-adjusted efficiency/pace ratings improve on MOV-Elo",
+     "Inconclusive",
+     "Discovery/validation: -0.0017 log-loss gain (NBA) [95% CI -0.0050, +0.0015], n=4949. Test 2023-2027: -0.0001 log-loss gain (NBA) [95% CI -0.0030, +0.0028], n=5651 NCAAM test: +0.0049 log-loss gain [95% CI +0.0026, +0.0072], n=24535."
+    ],
+    [
+     "BB-H03",
+     "Back-to-back games cost points",
+     "Preliminary",
+     "Discovery/validation: +1.8470 points [95% CI +1.5235, +2.1705], n=21786. Test 2023-2027: +2.5944 points [95% CI +1.8400, +3.3489], n=5651"
+    ],
+    [
+     "BB-H04",
+     "Longer travel hurts beyond rest",
+     "Inconclusive",
+     "Discovery/validation: +0.0446 points per 1000 miles [95% CI -0.1944, +0.2835], n=21786. Test 2023-2027: +0.4276 points per 1000 miles [95% CI -0.1074, +0.9627], n=5651"
+    ],
+    [
+     "BB-H05",
+     "Eastward time-zone shift hurts the visitor",
+     "Inconclusive",
+     "Discovery/validation: -0.0175 points per hour (visitor, eastward) [95% CI -0.1986, +0.1635], n=21786. Test 2023-2027: +0.2697 points per hour (visitor, eastward) [95% CI -0.1301, +0.6696], n=5651"
+    ],
+    [
+     "BB-H06",
+     "NBA home advantage has declined",
+     "Preliminary",
+     "Test 2023-2027: +1.2120 points of decline [95% CI +0.7360, +1.6879], n=17291 Season slope (decline per season, 2004-2026): +0.0810 points/season [95% CI +0.0552, +0.1068], n=23."
+    ],
+    [
+     "BB-H07",
+     "Altitude venues (Denver, Utah) give extra home advantage",
+     "Inconclusive",
+     "Discovery/validation: +1.3032 points [95% CI +0.6323, +1.9742], n=21786. Test 2023-2027: +0.5260 points [95% CI -0.9928, +2.0447], n=5651"
+    ],
+    [
+     "BB-H08",
+     "Early-season point differential regresses toward the mean",
+     "Preliminary",
+     "Discovery/validation: +0.3623 shrinkage (1-slope) [95% CI +0.3193, +0.4052], n=569. Test 2023-2027: +0.2818 shrinkage (1-slope) [95% CI +0.1932, +0.3704], n=120"
+    ],
+    [
+     "BB-H09",
+     "Last-10 form adds information beyond ratings",
+     "Preliminary",
+     "Discovery/validation: +0.0274 points per point of last-10 margin [95% CI -0.0162, +0.0710], n=21786. Test 2023-2027: +0.1449 points per point of last-10 margin [95% CI +0.0606, +0.2292], n=5651 CAVEAT: not significant in discovery and the BB-E01/E02 form ablations show no forecasting gain."
+    ],
+    [
+     "BB-H10",
+     "Lagged availability proxy predicts margin beyond ratings",
+     "Preliminary",
+     "Discovery/validation: +0.1816 points per availability unit [95% CI +0.1485, +0.2148], n=21786. Test 2023-2027: +0.1407 points per availability unit [95% CI +0.0941, +0.1872], n=5651"
+    ],
+    [
+     "BB-H11",
+     "Knowing who plays is worth at least 0.01 log loss (upper bound)",
+     "Rejected",
+     "Discovery/validation: +0.0039 log-loss gain [95% CI +0.0015, +0.0064], n=4949. Test 2023-2027: +0.0034 log-loss gain [95% CI +0.0007, +0.0060], n=5651 CAVEAT: the played/not-played value sum is a coarse oracle, not a strict upper bound."
+    ],
+    [
+     "BB-H12",
+     "Recent hot 3-point shooting regresses (beyond ratings)",
+     "Preliminary",
+     "Discovery/validation: +0.0485 points per percentage point [95% CI -0.0061, +0.1031], n=21786. Test 2023-2027: +0.1538 points per percentage point [95% CI +0.0209, +0.2867], n=5651 CAVEAT: not significant in discovery; needs replication."
+    ],
+    [
+     "BB-H13",
+     "A multivariate player model beats the season-average points forecast",
+     "Preliminary",
+     "Discovery/validation: +0.0979 CRPS points [95% CI +0.0904, +0.1057], n=102404. Test 2023-2027: +0.1127 CRPS points [95% CI +0.1038, +0.1225], n=118304 vs last-10 average: +0.1465 CRPS points [95% CI +0.1384, +0.1553], n=118304."
+    ],
+    [
+     "BB-H15",
+     "Playoff home advantage differs from regular season",
+     "Preliminary",
+     "Discovery/validation: +1.6054 points [95% CI +0.8752, +2.3355], n=21786. Test 2023-2027: +1.8656 points [95% CI +0.2794, +3.4517], n=5651"
+    ],
+    [
+     "BB-H16",
+     "Official pre-game injury report improves win forecasts",
+     "Preliminary",
+     "Discovery/validation: +0.0060 log-loss gain [95% CI +0.0023, +0.0099], n=1323. Test 2023-2027: +0.0035 log-loss gain [95% CI +0.0011, +0.0058], n=5651"
+    ]
+   ],
+   "note": "Pre-registered rule; test seasons 2023-2027. Hypothesis statuses are the authoring lab's own and were not individually audited."
+  },
+  {
+   "title": "Home margin by season (regular season)",
+   "columns": [
+    "season",
+    "mean home margin (pts)"
+   ],
+   "rows": [
+    [
+     2004,
+     3.6
+    ],
+    [
+     2005,
+     3.13
+    ],
+    [
+     2006,
+     3.37
+    ],
+    [
+     2007,
+     2.99
+    ],
+    [
+     2008,
+     3.41
+    ],
+    [
+     2009,
+     3.25
+    ],
+    [
+     2010,
+     2.73
+    ],
+    [
+     2011,
+     3.17
+    ],
+    [
+     2012,
+     2.82
+    ],
+    [
+     2013,
+     3.24
+    ],
+    [
+     2014,
+     2.61
+    ],
+    [
+     2015,
+     2.42
+    ],
+    [
+     2016,
+     2.7
+    ],
+    [
+     2017,
+     3.14
+    ],
+    [
+     2018,
+     2.13
+    ],
+    [
+     2019,
+     2.72
+    ],
+    [
+     2020,
+     2.21
+    ],
+    [
+     2021,
+     0.94
+    ],
+    [
+     2022,
+     1.72
+    ],
+    [
+     2023,
+     2.52
+    ],
+    [
+     2024,
+     2.14
+    ],
+    [
+     2025,
+     1.69
+    ],
+    [
+     2026,
+     1.73
+    ],
+    [
+     2027,
+     1.2
+    ]
+   ],
+   "note": "Non-neutral games. 2027 is partial."
+  },
+  {
+   "title": "Phase II test results (2025-2027)",
+   "columns": [
+    "id",
+    "experiment",
+    "n",
+    "loss",
+    "baseline",
+    "baseline loss",
+    "primary",
+    "primary loss",
+    "delta",
+    "95% CI",
+    "author status"
+   ],
+   "rows": [
+    [
+     "BB-E09",
+     "NBA player participation probability (official report + history)",
+     104072,
+     "log_loss",
+     "logit_status_recency",
+     0.2886,
+     "xgb",
+     0.2176,
+     -0.071,
+     "[-0.07706, -0.06555]",
+     "Preliminary"
+    ],
+    [
+     "BB-E10",
+     "NBA player points distribution (unconditional)",
+     104072,
+     "crps",
+     "baseline",
+     2.15299,
+     "minutes_rate_boost",
+     2.08769,
+     -0.0653,
+     "[-0.07359, -0.05811]",
+     "Preliminary"
+    ],
+    [
+     "BB-E11",
+     "NBA player rebounds distribution (unconditional)",
+     104072,
+     "crps",
+     "baseline",
+     0.88054,
+     "minutes_rate_boost",
+     0.85913,
+     -0.02141,
+     "[-0.02443, -0.01890]",
+     "Preliminary"
+    ],
+    [
+     "BB-E12",
+     "NBA player assists distribution (unconditional)",
+     104072,
+     "crps",
+     "baseline",
+     0.59184,
+     "minutes_rate_boost",
+     0.57726,
+     -0.01458,
+     "[-0.01627, -0.01306]",
+     "Preliminary"
+    ],
+    [
+     "BB-E13",
+     "NBA player three-pointers made distribution (unconditional)",
+     104072,
+     "crps",
+     "baseline",
+     0.37477,
+     "minutes_rate_boost",
+     0.36878,
+     -0.00599,
+     "[-0.00669, -0.00534]",
+     "Preliminary"
+    ],
+    [
+     "BB-E14",
+     "NBA player three-point attempts distribution (unconditional)",
+     104072,
+     "crps",
+     "baseline",
+     0.70467,
+     "minutes_rate_boost",
+     0.6818,
+     -0.02287,
+     "[-0.02542, -0.02055]",
+     "Preliminary"
+    ],
+    [
+     "BB-E15",
+     "NBA player minutes distribution (unconditional)",
+     104072,
+     "crps",
+     "baseline",
+     1.84274,
+     "minutes_boost",
+     1.71621,
+     -0.12653,
+     "[-0.14220, -0.11322]",
+     "Preliminary"
+    ],
+    [
+     "BB-E16",
+     "NBA player points+rebounds+assists joint distribution",
+     104072,
+     "crps",
+     "independent",
+     2.83459,
+     "shared_minutes_gamma",
+     2.82339,
+     -0.0112,
+     "[-0.01215, -0.01026]",
+     "Inconclusive"
+    ],
+    [
+     "BB-E17",
+     "NBA team win probability: injury adjustment vs roster-aware strength",
+     3013,
+     "log_loss",
+     "full",
+     0.60539,
+     "full_plus_roster_wowy_injury",
+     0.59368,
+     -0.01172,
+     "[-0.01730, -0.00626]",
+     "Preliminary"
+    ],
+    [
+     "BB-E18",
+     "NBA team margin distribution: injury adjustment vs roster-aware strength",
+     3013,
+     "crps",
+     "full",
+     8.02098,
+     "full_plus_roster_wowy_injury",
+     7.86364,
+     -0.15735,
+     "[-0.21403, -0.10143]",
+     "Preliminary"
+    ]
+   ],
+   "note": "Computed by apex.scoring; unaudited. Player scores are unconditional."
+  }
+ ],
+ "assumptions": [
+  "Margin and total are approximately Gaussian with constant spread",
+  "Simulator is an additive linear approximation of the scored models and was not itself scored",
+  "Team ratings carry over between seasons with shrinkage"
+ ],
+ "limitations": [
+  "Player margin_impact is a box-score value proxy scaled by an injury-report regression: an estimate, not a causal or RAPM measure; long-absent players are already reflected in team ratings",
+  "13 prospective nba forecasts recorded in the ledger; none scored yet",
+  "Audit verdicts per experiment are in research/audits/ and apply to backtests only, not to the simulator.",
+  "The simulator does not know today's injuries unless the user marks players out; Phase II ledger forecasts use the official injury report",
+  "Phase I player experiments are conditional on appearing; Phase II player experiments are unconditional with a participation model"
+ ],
+ "simulator": {
+  "kind": "margin",
+  "teams": [
+   {
+    "id": "24",
+    "name": "San Antonio Spurs",
+    "rating": 7.79
+   },
+   {
+    "id": "2",
+    "name": "Boston Celtics",
+    "rating": 6.98
+   },
+   {
+    "id": "10",
+    "name": "Houston Rockets",
+    "rating": 6.24
+   },
+   {
+    "id": "16",
+    "name": "Minnesota Timberwolves",
+    "rating": 5.52
+   },
+   {
+    "id": "8",
+    "name": "Detroit Pistons",
+    "rating": 4.27
+   },
+   {
+    "id": "18",
+    "name": "New York Knicks",
+    "rating": 3.56
+   },
+   {
+    "id": "13",
+    "name": "Los Angeles Lakers",
+    "rating": 3.5
+   },
+   {
+    "id": "25",
+    "name": "Oklahoma City Thunder",
+    "rating": 3.29
+   },
+   {
+    "id": "1",
+    "name": "Atlanta Hawks",
+    "rating": 2.59
+   },
+   {
+    "id": "14",
+    "name": "Miami Heat",
+    "rating": 2.38
+   },
+   {
+    "id": "22",
+    "name": "Portland Trail Blazers",
+    "rating": 2.35
+   },
+   {
+    "id": "29",
+    "name": "Memphis Grizzlies",
+    "rating": 2.2
+   },
+   {
+    "id": "28",
+    "name": "Toronto Raptors",
+    "rating": 1.06
+   },
+   {
+    "id": "19",
+    "name": "Orlando Magic",
+    "rating": 0.41
+   },
+   {
+    "id": "7",
+    "name": "Denver Nuggets",
+    "rating": 0.19
+   },
+   {
+    "id": "20",
+    "name": "Philadelphia 76ers",
+    "rating": -0.06
+   },
+   {
+    "id": "6",
+    "name": "Dallas Mavericks",
+    "rating": -0.14
+   },
+   {
+    "id": "9",
+    "name": "Golden State Warriors",
+    "rating": -0.44
+   },
+   {
+    "id": "11",
+    "name": "Indiana Pacers",
+    "rating": -1.37
+   },
+   {
+    "id": "21",
+    "name": "Phoenix Suns",
+    "rating": -1.87
+   },
+   {
+    "id": "12",
+    "name": "LA Clippers",
+    "rating": -2.26
+   },
+   {
+    "id": "5",
+    "name": "Cleveland Cavaliers",
+    "rating": -2.32
+   },
+   {
+    "id": "30",
+    "name": "Charlotte Hornets",
+    "rating": -3.52
+   },
+   {
+    "id": "4",
+    "name": "Chicago Bulls",
+    "rating": -3.74
+   },
+   {
+    "id": "26",
+    "name": "Utah Jazz",
+    "rating": -4.24
+   },
+   {
+    "id": "3",
+    "name": "New Orleans Pelicans",
+    "rating": -5.12
+   },
+   {
+    "id": "17",
+    "name": "Brooklyn Nets",
+    "rating": -5.61
+   },
+   {
+    "id": "27",
+    "name": "Washington Wizards",
+    "rating": -6.07
+   },
+   {
+    "id": "15",
+    "name": "Milwaukee Bucks",
+    "rating": -7.18
+   },
+   {
+    "id": "23",
+    "name": "Sacramento Kings",
+    "rating": -8.38
+   }
+  ],
+  "home_adv": 1.85,
+  "sigma_margin": 12.75,
+  "total_mean": 225.2,
+  "sigma_total": 18.25,
+  "adjustments": [
+   {
+    "key": "back_to_back",
+    "label": "Back-to-back (home minus away)",
+    "unit": "flag",
+    "coef_margin": -2.022,
+    "coef_total": -0.342,
+    "min": -1,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "evidence": "estimated",
+    "note": "Regression coefficient controlling for ratings; observational."
+   },
+   {
+    "key": "altitude",
+    "label": "Altitude venue (Denver/Utah host)",
+    "unit": "flag",
+    "coef_margin": 1.093,
+    "coef_total": 0.555,
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "evidence": "estimated",
+    "note": "On top of normal home advantage."
+   },
+   {
+    "key": "travel",
+    "label": "Travel since last game (home minus away)",
+    "unit": "1000 miles",
+    "coef_margin": -0.113,
+    "coef_total": -0.522,
+    "min": -3,
+    "max": 3,
+    "step": 0.25,
+    "default": 0,
+    "evidence": "estimated",
+    "note": "Effect of this size may not be distinguishable from zero; see BB-H04."
+   }
+  ]
+ }
+}

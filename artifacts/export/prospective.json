@@ -1,0 +1,553 @@
+{
+ "as_of": "2026-12-15T23:54:42.373914+00:00",
+ "n_forecasts": 1178,
+ "n_outcomes": 198,
+ "n_pending": 959,
+ "summary": [
+  {
+   "sport": "nba",
+   "model_version": "basketball-nba-logit+ridge-v1",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "margin",
+   "n": 11,
+   "crps": 7.792824317478417,
+   "mae": 10.306363636363638,
+   "coverage50": 0.5454545454545454,
+   "coverage80": 0.7272727272727273,
+   "coverage90": 0.9090909090909091
+  },
+  {
+   "sport": "nba",
+   "model_version": "basketball-nba-logit+ridge-v1",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "total",
+   "n": 11,
+   "crps": 8.998500485165353,
+   "mae": 12.12818181818182,
+   "coverage50": 0.6363636363636364,
+   "coverage80": 0.9090909090909091,
+   "coverage90": 0.9090909090909091
+  },
+  {
+   "sport": "nba",
+   "model_version": "basketball-nba-logit+ridge-v1",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "win",
+   "n": 11,
+   "log_loss": 0.6198848079471925,
+   "brier": 0.21402628272727273,
+   "accuracy": 0.6363636363636364,
+   "ece": 0.24006363636363634,
+   "calibration": [
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 2,
+     "mean_p": 0.3306,
+     "freq": 0.0,
+     "freq_lo": 0.0,
+     "freq_hi": 0.6576197760453506
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 2,
+     "mean_p": 0.42995,
+     "freq": 1.0,
+     "freq_lo": 0.3423802239546494,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 2,
+     "mean_p": 0.56995,
+     "freq": 0.5,
+     "freq_lo": 0.09453120463920084,
+     "freq_hi": 0.9054687953607992
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 1,
+     "mean_p": 0.6138,
+     "freq": 1.0,
+     "freq_lo": 0.2065493117918027,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 4,
+     "mean_p": 0.828325,
+     "freq": 0.75,
+     "freq_lo": 0.3006418400969081,
+     "freq_hi": 0.954412739704631
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "game",
+   "target": "margin",
+   "n": 11,
+   "crps": 7.775238142235991,
+   "mae": 10.143636363636363,
+   "coverage50": 0.5454545454545454,
+   "coverage80": 0.7272727272727273,
+   "coverage90": 0.9090909090909091
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "game",
+   "target": "total",
+   "n": 11,
+   "crps": 9.000905616805026,
+   "mae": 12.13,
+   "coverage50": 0.6363636363636364,
+   "coverage80": 0.9090909090909091,
+   "coverage90": 0.9090909090909091
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "game",
+   "target": "win",
+   "n": 11,
+   "log_loss": 0.6120924044469264,
+   "brier": 0.21121670272727275,
+   "accuracy": 0.5454545454545454,
+   "ece": 0.2974090909090909,
+   "calibration": [
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 2,
+     "mean_p": 0.3271,
+     "freq": 0.0,
+     "freq_lo": 0.0,
+     "freq_hi": 0.6576197760453506
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 3,
+     "mean_p": 0.4634666666666667,
+     "freq": 1.0,
+     "freq_lo": 0.43850296436068037,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 1,
+     "mean_p": 0.5735,
+     "freq": 0.0,
+     "freq_lo": 0.0,
+     "freq_hi": 0.7934506882081973
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 1,
+     "mean_p": 0.6074,
+     "freq": 1.0,
+     "freq_lo": 0.2065493117918027,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 4,
+     "mean_p": 0.7604,
+     "freq": 0.75,
+     "freq_lo": 0.3006418400969081,
+     "freq_hi": 0.954412739704631
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "player",
+   "target": "p_play",
+   "n": 175,
+   "log_loss": 0.09722887768466774,
+   "brier": 0.023567890342857143,
+   "accuracy": 0.9714285714285714,
+   "ece": 0.005861142857142699,
+   "calibration": [
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 2,
+     "mean_p": 0.5649,
+     "freq": 0.5,
+     "freq_lo": 0.09453120463920084,
+     "freq_hi": 0.9054687953607992
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 3,
+     "mean_p": 0.6463333333333333,
+     "freq": 0.6666666666666666,
+     "freq_lo": 0.2076595988078242,
+     "freq_hi": 0.9385080559790691
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 2,
+     "mean_p": 0.75675,
+     "freq": 1.0,
+     "freq_lo": 0.3423802239546494,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 2,
+     "mean_p": 0.8673,
+     "freq": 1.0,
+     "freq_lo": 0.3423802239546494,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 166,
+     "mean_p": 0.9824277108433733,
+     "freq": 0.9819277108433735,
+     "freq_lo": 0.9482199585868664,
+     "freq_hi": 0.9938350676351216
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "player",
+   "target": "stat:ast",
+   "n": 170,
+   "crps": 0.9982500000000001,
+   "mae": 1.456529411764706,
+   "coverage50": 0.6764705882352942,
+   "coverage80": 0.8823529411764706,
+   "coverage90": 0.9588235294117647
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "player",
+   "target": "stat:fg3a",
+   "n": 170,
+   "crps": 1.1751470588235295,
+   "mae": 1.7523529411764704,
+   "coverage50": 0.6235294117647059,
+   "coverage80": 0.8823529411764706,
+   "coverage90": 0.9529411764705882
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "player",
+   "target": "stat:fg3m",
+   "n": 170,
+   "crps": 0.6925147058823529,
+   "mae": 1.0672941176470587,
+   "coverage50": 0.7235294117647059,
+   "coverage80": 0.9,
+   "coverage90": 0.9647058823529412
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "player",
+   "target": "stat:min",
+   "n": 170,
+   "crps": 2.767951470588236,
+   "mae": 3.9238823529411766,
+   "coverage50": 0.5235294117647059,
+   "coverage80": 0.8588235294117647,
+   "coverage90": 0.9235294117647059
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "player",
+   "target": "stat:pts",
+   "n": 170,
+   "crps": 3.7687205882352934,
+   "mae": 5.338882352941176,
+   "coverage50": 0.49411764705882355,
+   "coverage80": 0.7941176470588235,
+   "coverage90": 0.8647058823529412
+  },
+  {
+   "sport": "nba",
+   "model_version": "nba-v2.0",
+   "horizon": "T-6h",
+   "kind": "player",
+   "target": "stat:reb",
+   "n": 170,
+   "crps": 1.3838823529411763,
+   "mae": 1.9709999999999996,
+   "coverage50": 0.6705882352941176,
+   "coverage80": 0.8764705882352941,
+   "coverage90": 0.9176470588235294
+  },
+  {
+   "sport": "ncaam",
+   "model_version": "basketball-ncaam-logit+ridge-v1",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "margin",
+   "n": 11,
+   "crps": 6.928262476271098,
+   "mae": 9.270000000000001,
+   "coverage50": 0.45454545454545453,
+   "coverage80": 0.7272727272727273,
+   "coverage90": 0.9090909090909091
+  },
+  {
+   "sport": "ncaam",
+   "model_version": "basketball-ncaam-logit+ridge-v1",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "total",
+   "n": 11,
+   "crps": 8.169956730616677,
+   "mae": 12.014545454545454,
+   "coverage50": 0.5454545454545454,
+   "coverage80": 0.9090909090909091,
+   "coverage90": 0.9090909090909091
+  },
+  {
+   "sport": "ncaam",
+   "model_version": "basketball-ncaam-logit+ridge-v1",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "win",
+   "n": 11,
+   "log_loss": 0.613979588607196,
+   "brier": 0.21626336727272724,
+   "accuracy": 0.8181818181818182,
+   "ece": 0.38610909090909096,
+   "calibration": [
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 1,
+     "mean_p": 0.2046,
+     "freq": 1.0,
+     "freq_lo": 0.2065493117918027,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 2,
+     "mean_p": 0.43695,
+     "freq": 0.0,
+     "freq_lo": 0.0,
+     "freq_hi": 0.6576197760453506
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 2,
+     "mean_p": 0.54965,
+     "freq": 1.0,
+     "freq_lo": 0.3423802239546494,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 2,
+     "mean_p": 0.649,
+     "freq": 1.0,
+     "freq_lo": 0.3423802239546494,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 1,
+     "mean_p": 0.8354,
+     "freq": 0.0,
+     "freq_lo": 0.0,
+     "freq_hi": 0.7934506882081973
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 3,
+     "mean_p": 0.9533999999999999,
+     "freq": 1.0,
+     "freq_lo": 0.43850296436068037,
+     "freq_hi": 1.0
+    }
+   ]
+  },
+  {
+   "sport": "ncaam",
+   "model_version": "ncaam-v2.0",
+   "horizon": "T-6h",
+   "kind": "game",
+   "target": "margin",
+   "n": 10,
+   "crps": 7.34652204752364,
+   "mae": 10.019000000000002,
+   "coverage50": 0.4,
+   "coverage80": 0.7,
+   "coverage90": 0.9
+  },
+  {
+   "sport": "ncaam",
+   "model_version": "ncaam-v2.0",
+   "horizon": "T-6h",
+   "kind": "game",
+   "target": "total",
+   "n": 10,
+   "crps": 8.539514522387494,
+   "mae": 12.759,
+   "coverage50": 0.5,
+   "coverage80": 0.9,
+   "coverage90": 0.9
+  },
+  {
+   "sport": "ncaam",
+   "model_version": "ncaam-v2.0",
+   "horizon": "T-6h",
+   "kind": "game",
+   "target": "win",
+   "n": 10,
+   "log_loss": 0.6234674244020613,
+   "brier": 0.22150470900000002,
+   "accuracy": 0.8,
+   "ece": 0.38425000000000004,
+   "calibration": [
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 1,
+     "mean_p": 0.2046,
+     "freq": 1.0,
+     "freq_lo": 0.2065493117918027,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 1,
+     "mean_p": 0.4691,
+     "freq": 0.0,
+     "freq_lo": 0.0,
+     "freq_hi": 0.7934506882081973
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 2,
+     "mean_p": 0.54955,
+     "freq": 1.0,
+     "freq_lo": 0.3423802239546494,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 2,
+     "mean_p": 0.649,
+     "freq": 1.0,
+     "freq_lo": 0.3423802239546494,
+     "freq_hi": 1.0
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 1,
+     "mean_p": 0.8353,
+     "freq": 0.0,
+     "freq_lo": 0.0,
+     "freq_hi": 0.7934506882081973
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 3,
+     "mean_p": 0.9533999999999999,
+     "freq": 1.0,
+     "freq_lo": 0.43850296436068037,
+     "freq_hi": 1.0
+    }
+   ]
+  },
+  {
+   "sport": "nfl",
+   "model_version": "nfl-gamemodel-v1.0",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "margin",
+   "n": 1,
+   "crps": 7.625720723135979,
+   "mae": 12.719999999999999,
+   "coverage50": 0.0,
+   "coverage80": 1.0,
+   "coverage90": 1.0
+  },
+  {
+   "sport": "nfl",
+   "model_version": "nfl-gamemodel-v1.0",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "total",
+   "n": 1,
+   "crps": 4.79674295954145,
+   "mae": 7.579999999999998,
+   "coverage50": 1.0,
+   "coverage80": 1.0,
+   "coverage90": 1.0
+  },
+  {
+   "sport": "nfl",
+   "model_version": "nfl-gamemodel-v1.0",
+   "horizon": "unspecified",
+   "kind": "game",
+   "target": "win",
+   "n": 1,
+   "log_loss": 0.3555327393599554,
+   "brier": 0.08952064000000001,
+   "accuracy": 1.0,
+   "ece": 0.2992,
+   "calibration": [
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 1,
+     "mean_p": 0.7008,
+     "freq": 1.0,
+     "freq_lo": 0.2065493117918027,
+     "freq_hi": 1.0
+    }
+   ]
+  }
+ ],
+ "scored_games": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "INT-E01",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun; future-perturbation test on injury features and Elo.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.00689 [-0.01291,-0.00092], p=0.022, Holm-adjusted p=0.15 (week-clustered 0.12), BH q=0.026, over 38 primary tests.",
+  "Seasons better than baseline: 3/3; pre-registered minimum 0.003 met.",
+  "labs/audit/nfl.py: injury over Elo+rest -0.0066 [-0.0131,-0.0002]; over Elo+rest+point differential+starting QB -0.0031 [-0.0071,+0.0007]; over closing market -0.0003."
+ ],
+ "issues": [
+  "Fails Holm (p=0.15).",
+  "Gain mostly from 2024; disappears against a QB-aware baseline.",
+  "date_modified is a retrospective last-modified stamp.",
+  "Validation CI included 0."
+ ],
+ "note": "Point estimate reproduced against the same weak baseline, but the claim is not secure.",
+ "audited_at": "2026-12-13"
+}

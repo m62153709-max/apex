@@ -1,0 +1,19 @@
+{
+ "id": "TEN-E02",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; experiments/iid rerun from the lab's feature tables; lab leakage tests pass.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.01867 [-0.02330,-0.01402], p=5.6e-15, Holm-adjusted p=1.4e-13 (week-clustered 7e-13), BH q=1.5e-14, over 38 primary tests.",
+  "Seasons better than baseline: 3/3; pre-registered minimum 0.003 met.",
+  "Own stronger Elo: -0.0103; Elo+rank+points+age: -0.0027 [-0.0048,-0.0006], under the 0.003 threshold."
+ ],
+ "issues": [
+  "About 55% of the gain survives a stronger Elo.",
+  "WTA 2015 serve totals agree with the mirror in only 53% of matches (training data).",
+  "Non-commercial data terms."
+ ],
+ "note": "Reproduced; a fair simple baseline nearly closes the gap.",
+ "audited_at": "2026-12-13"
+}

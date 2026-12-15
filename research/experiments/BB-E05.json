@@ -1,0 +1,86 @@
+{
+ "id": "BB-E05",
+ "agent": "basketball",
+ "sport": "nba",
+ "title": "NBA player minutes distribution",
+ "hypothesis_ids": [
+  "BB-H13"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_team_boxscores / player_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 102404,
+  "n_test": 118304,
+  "train_period": "2006-2018 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2019-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "player-games with minutes>0 and >=5 prior appearances; CONDITIONAL on the player appearing (not knowable pre-game)"
+ },
+ "models": {
+  "season_avg": {
+   "description": "season-to-date mean shrunk to previous season",
+   "params": {},
+   "complexity": 1
+  },
+  "roll10": {
+   "description": "last-10 appearance mean",
+   "params": {},
+   "complexity": 1
+  },
+  "ewma": {
+   "description": "exponentially weighted mean of past appearances",
+   "params": {},
+   "complexity": 2
+  },
+  "ridge": {
+   "description": "ridge on pre-game features",
+   "params": {},
+   "complexity": 5
+  },
+  "gbm_full": {
+   "description": "xgboost on pre-game features",
+   "params": {
+    "n_estimators": 400,
+    "max_depth": 4,
+    "learning_rate": 0.03,
+    "min_child_weight": 50,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0
+   },
+   "complexity": 8
+  },
+  "gbm_plus_injury": {
+   "description": "gbm_full + injury report (own status, teammate minutes listed out); 2019+",
+   "params": {
+    "n_estimators": 400,
+    "max_depth": 4,
+    "learning_rate": 0.03,
+    "min_child_weight": 50,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0
+   },
+   "complexity": 9
+  }
+ },
+ "baseline": "roll10",
+ "primary": "gbm_full",
+ "status": "Preliminary",
+ "interpretation": "Player distribution forecasts against rolling and season averages.",
+ "weaknesses": "Scored only for players who appeared; Gaussian approximation to a non-negative, discrete, skewed outcome; no confirmed starting lineups.",
+ "next_action": "Quantile or count distributions; unconditional (availability x minutes) model.",
+ "run_command": "uv run python -m labs.basketball.exp_player",
+ "ablations": [
+  {
+   "added": "injury report",
+   "model": "gbm_plus_injury",
+   "note": "vs gbm_full"
+  }
+ ],
+ "saved_at": "2026-12-14T04:24:52.418388+00:00"
+}

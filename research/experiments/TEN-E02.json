@@ -1,0 +1,262 @@
+{
+ "id": "TEN-E02",
+ "agent": "tennis",
+ "sport": "tennis",
+ "title": "WTA match win probability",
+ "hypothesis_ids": [
+  "TEN-H01",
+  "TEN-H02",
+  "TEN-H03",
+  "TEN-H04",
+  "TEN-H05",
+  "TEN-H06",
+  "TEN-H07",
+  "TEN-H08",
+  "TEN-H13",
+  "TEN-H14"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; personal/educational/non-commercial research only, no commercial use)",
+   "Integrity cross-check: Aneeshers/tennis-sackmann-archive mirror (CC BY-NC-SA 4.0, Jeff Sackmann)"
+  ],
+  "n_train": 42860,
+  "n_val": 7925,
+  "n_test": 7814,
+  "train_period": "2005-2020 (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-22",
+  "tuned": {
+   "elo": {
+    "k_overall": 200,
+    "k_surface": 200,
+    "w_surface": 0.3
+   },
+   "serve_return": {
+    "prior": 800,
+    "half_life": 180,
+    "surface_prior": 5000
+   },
+   "ml": {
+    "logit_c": 0.1,
+    "gbm": {
+     "max_depth": 3,
+     "n_estimators": 600
+    }
+   }
+  }
+ },
+ "baseline": "elo",
+ "primary": "logit",
+ "models": {
+  "rank": {
+   "description": "Logistic regression on log ranking ratio",
+   "params": {},
+   "complexity": 1
+  },
+  "elo": {
+   "description": "Overall Elo, K=k0/(n+5)^0.4",
+   "params": {},
+   "complexity": 2
+  },
+  "surface_elo": {
+   "description": "Surface-only Elo",
+   "params": {},
+   "complexity": 2
+  },
+  "blend_elo": {
+   "description": "Weighted overall + surface Elo (weight chosen on val)",
+   "params": {},
+   "complexity": 3
+  },
+  "logit": {
+   "description": "Symmetric logistic regression on all pre-match feature groups",
+   "params": {},
+   "complexity": 15
+  },
+  "gbm": {
+   "description": "Orientation-symmetrised XGBoost on all features",
+   "params": {},
+   "complexity": 100
+  },
+  "logit_core": {
+   "description": "Logistic regression on Elo and Elo x best-of-5 only",
+   "params": {},
+   "complexity": 2
+  },
+  "logit_no_rank": {
+   "description": "logit without the rank group",
+   "params": {},
+   "complexity": 14
+  },
+  "gbm_no_rank": {
+   "description": "gbm without the rank group",
+   "params": {},
+   "complexity": 14
+  },
+  "logit_no_surface": {
+   "description": "logit without the surface group",
+   "params": {},
+   "complexity": 14
+  },
+  "gbm_no_surface": {
+   "description": "gbm without the surface group",
+   "params": {},
+   "complexity": 14
+  },
+  "logit_no_serve_return": {
+   "description": "logit without the serve_return group",
+   "params": {},
+   "complexity": 14
+  },
+  "gbm_no_serve_return": {
+   "description": "gbm without the serve_return group",
+   "params": {},
+   "complexity": 14
+  },
+  "logit_no_form": {
+   "description": "logit without the form group",
+   "params": {},
+   "complexity": 14
+  },
+  "gbm_no_form": {
+   "description": "gbm without the form group",
+   "params": {},
+   "complexity": 14
+  },
+  "logit_no_fatigue": {
+   "description": "logit without the fatigue group",
+   "params": {},
+   "complexity": 14
+  },
+  "gbm_no_fatigue": {
+   "description": "gbm without the fatigue group",
+   "params": {},
+   "complexity": 14
+  },
+  "logit_no_rest": {
+   "description": "logit without the rest group",
+   "params": {},
+   "complexity": 14
+  },
+  "gbm_no_rest": {
+   "description": "gbm without the rest group",
+   "params": {},
+   "complexity": 14
+  },
+  "logit_no_age": {
+   "description": "logit without the age group",
+   "params": {},
+   "complexity": 14
+  },
+  "gbm_no_age": {
+   "description": "gbm without the age group",
+   "params": {},
+   "complexity": 14
+  },
+  "logit_no_h2h": {
+   "description": "logit without the h2h group",
+   "params": {},
+   "complexity": 14
+  },
+  "gbm_no_h2h": {
+   "description": "gbm without the h2h group",
+   "params": {},
+   "complexity": 14
+  }
+ },
+ "status": "Preliminary",
+ "interpretation": "Test log-loss difference logit minus elo: -0.0187 (95% date-clustered CI -0.0234 to -0.0141).",
+ "weaknesses": [
+  "Source gives tournament start dates only: rest and load are coarse, and schedules of concurrent events are ordered by round, not by clock time.",
+  "No injury, withdrawal-risk, weather, ball or altitude information; qualifying and lower-tier matches excluded, so newcomers are poorly rated.",
+  "Third-party compiled data; cross-checked against a Sackmann mirror but not against official records.",
+  "Test-fold ML and calibration fits use 2005-2023; hyper-parameters were chosen on 2021-2023."
+ ],
+ "next_action": "Independent audit; add qualifying/Challenger history and match-day timestamps.",
+ "run_command": "uv run python -m labs.tennis.download && uv run python -m labs.tennis.pipeline && uv run python -m labs.tennis.experiments --stage test",
+ "ablations": [
+  {
+   "removed": "rank",
+   "model": "logit_no_rank",
+   "note": "leave-one-group-out from logit"
+  },
+  {
+   "removed": "rank",
+   "model": "gbm_no_rank",
+   "note": "leave-one-group-out from gbm"
+  },
+  {
+   "removed": "surface",
+   "model": "logit_no_surface",
+   "note": "leave-one-group-out from logit"
+  },
+  {
+   "removed": "surface",
+   "model": "gbm_no_surface",
+   "note": "leave-one-group-out from gbm"
+  },
+  {
+   "removed": "serve_return",
+   "model": "logit_no_serve_return",
+   "note": "leave-one-group-out from logit"
+  },
+  {
+   "removed": "serve_return",
+   "model": "gbm_no_serve_return",
+   "note": "leave-one-group-out from gbm"
+  },
+  {
+   "removed": "form",
+   "model": "logit_no_form",
+   "note": "leave-one-group-out from logit"
+  },
+  {
+   "removed": "form",
+   "model": "gbm_no_form",
+   "note": "leave-one-group-out from gbm"
+  },
+  {
+   "removed": "fatigue",
+   "model": "logit_no_fatigue",
+   "note": "leave-one-group-out from logit"
+  },
+  {
+   "removed": "fatigue",
+   "model": "gbm_no_fatigue",
+   "note": "leave-one-group-out from gbm"
+  },
+  {
+   "removed": "rest",
+   "model": "logit_no_rest",
+   "note": "leave-one-group-out from logit"
+  },
+  {
+   "removed": "rest",
+   "model": "gbm_no_rest",
+   "note": "leave-one-group-out from gbm"
+  },
+  {
+   "removed": "age",
+   "model": "logit_no_age",
+   "note": "leave-one-group-out from logit"
+  },
+  {
+   "removed": "age",
+   "model": "gbm_no_age",
+   "note": "leave-one-group-out from gbm"
+  },
+  {
+   "removed": "h2h",
+   "model": "logit_no_h2h",
+   "note": "leave-one-group-out from logit"
+  },
+  {
+   "removed": "h2h",
+   "model": "gbm_no_h2h",
+   "note": "leave-one-group-out from gbm"
+  }
+ ],
+ "saved_at": "2026-12-14T04:24:56.696727+00:00"
+}

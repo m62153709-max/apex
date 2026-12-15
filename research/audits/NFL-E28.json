@@ -1,0 +1,24 @@
+{
+ "id": "NFL-E28",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer with corrected quantile-level weights; day/week/game/player clusters); independent strong baseline (nfl_strong_baseline.py: lab's frozen tuned mean x walk-forward Poisson context adjustment); lab's own leak test read, pre-registration order from file times. The 5-season structural simulation (about 1.5 min/season) and the 421-evaluation baseline tuning were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=2609: structural minus tuned -0.06542 [-0.10758,-0.02243] (day-clustered); CIs by cluster: day -0.10758..-0.02243, week -0.10924..-0.01726, game -0.10527..-0.02530, player -0.11232..-0.01847; widest [-0.11232,-0.01726].",
+  "By season: 2022 -0.06248, 2023 -0.02129, 2024 -0.08978, 2025 -0.08469, 2026 -0.07303.",
+  "Holm within NFL_workload_E23-29 (widest-cluster p 0.01): adjusted 0.07.",
+  "Own strong baseline (lab tuned mean x Poisson context adjustment, walk-forward): tuned_plus_context 4.9758 vs tuned 4.8042 (adjustment +0.1715); structural minus it -0.2369 [-0.2896,-0.1814]. Recomputed tuned predictions equal the saved ones (max abs diff 5.0e-04).",
+  "Stronger comparator: Phase II primary (NFL-E18 blend) remains better than structural: p2prim minus tuned -0.0760 vs structural minus tuned -0.0654, so structural minus p2prim is about +0.023 (worse).",
+  "The lab reports Holm p=0.028 using date clusters; with the widest cluster (player, p=0.01) Holm over the seven conditional primaries is 0.07, i.e. not significant at 0.05. Point effect -1.36% passes the 1% minimum.",
+  "Gain is stable by season (all five negative)."
+ ],
+ "issues": [
+  "Author status Preliminary downgraded: not robust to the widest-cluster Holm test, and not better than the best APEX model for this target.",
+  "The structural volume model sees game-script covariates (Elo margin, points, weather, QB change) that the tuned baseline lacks; a naive Poisson context adjustment of the tuned mean made things worse (4.976 vs 4.804), so the information explanation is not demonstrated either way.",
+  "Phase III workload has no FROZEN.md hash listing (PROTOCOL_HOLDOUT section 1); acceptable only because no prospective proposal is made.",
+  "Structural simulator uses game-context team-volume inputs (pre-game Elo margin, points for/against, weather, QB change/out) that the tuned baseline does not; where it loses anyway this is moot, where it wins (pass attempts) the information advantage is a confounder.",
+  "Test seasons were already seen in Phase I/II; no fresh holdout, so nothing here can be Validated."
+ ],
+ "note": "Reproduced (-0.065), but it is the only structural gain, it is behind Phase II qgb/mc, and it does not clear Holm with the widest cluster.",
+ "audited_at": "2026-12-15"
+}

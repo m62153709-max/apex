@@ -1,0 +1,741 @@
+{
+ "sport": "mlb",
+ "title": "MLB: game, run, plate-appearance and batted-ball models",
+ "as_of": "2026-09-27",
+ "datasets": [
+  {
+   "name": "Game logs",
+   "source": "Retrosheet",
+   "rows": 27620,
+   "url": "https://www.retrosheet.org/downloads/csvdownloads.html",
+   "license": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+   "coverage": "2015-2026 regular season",
+   "limitations": "Temperature/wind are one scorer entry per game."
+  },
+  {
+   "name": "Pitching lines",
+   "source": "Retrosheet",
+   "rows": 236613,
+   "url": "https://www.retrosheet.org/downloads/csvdownloads.html",
+   "license": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+   "coverage": "2015-2026 regular season",
+   "limitations": "Temperature/wind are one scorer entry per game."
+  },
+  {
+   "name": "Plate appearances (modelled: excl. IBB, sac bunt, interference)",
+   "source": "Retrosheet",
+   "rows": 1890461,
+   "url": "https://www.retrosheet.org/downloads/csvdownloads.html",
+   "license": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+   "coverage": "2016-2026 (2015 history only)",
+   "limitations": "Temperature/wind are one scorer entry per game."
+  },
+  {
+   "name": "Statcast batted balls",
+   "source": "sportsdataverse-data mlb_statcast (Baseball Savant)",
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_statcast",
+   "license": "Public release asset; underlying data MLB Advanced Media",
+   "coverage": "2016-2026",
+   "rows": 1256164,
+   "limitations": "Some launch data imputed; tracking system changed in 2020."
+  },
+  {
+   "name": "Schedule and venues",
+   "source": "MLB Stats API",
+   "url": "https://statsapi.mlb.com/api/v1/schedule",
+   "license": "MLB Advanced Media terms",
+   "coverage": "2015-2026",
+   "rows": 27622,
+   "limitations": "Used for game ids, venues, times and a score cross-check."
+  },
+  {
+   "name": "Park dimensions",
+   "source": "sportsdataverse-data mlb_parks",
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_parks",
+   "license": "Public release asset (MLB Stats API venues)",
+   "coverage": "2001-2026",
+   "rows": 1503,
+   "limitations": "Fence distances only; no wall heights."
+  },
+  {
+   "name": "Hourly weather (venue-seasons)",
+   "source": "Open-Meteo historical archive",
+   "url": "https://archive-api.open-meteo.com/v1/archive",
+   "license": "CC BY 4.0",
+   "coverage": "2016-2026",
+   "rows": 332,
+   "limitations": "Reanalysis grid, not in-stadium; rows = venue-season files."
+  }
+ ],
+ "tables": [
+  {
+   "title": "Chronological test results (2024-2026)",
+   "columns": [
+    "id",
+    "experiment",
+    "n",
+    "loss",
+    "baseline",
+    "baseline loss",
+    "primary",
+    "primary loss",
+    "primary - baseline [95% CI]",
+    "audit status"
+   ],
+   "rows": [
+    [
+     "MLB-E01",
+     "Home-team win probability: records, Elo, starter, bullpen, rest, park",
+     7280,
+     "log_loss",
+     "elo",
+     0.68151,
+     "logit_full",
+     0.67892,
+     "-0.00259 [-0.00418, -0.00094]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E02",
+     "Team runs: Poisson vs NegBin vs base-out simulation",
+     14560,
+     "crps",
+     "poisson",
+     1.78176,
+     "negbin",
+     1.73442,
+     "-0.04734 [-0.05131, -0.04343]",
+     "Validated"
+    ],
+    [
+     "MLB-E03",
+     "Game total over 8.5 runs from team run distributions",
+     7280,
+     "log_loss",
+     "poisson",
+     0.69313,
+     "negbin",
+     0.68571,
+     "-0.00742 [-0.01036, -0.00458]",
+     "Validated"
+    ],
+    [
+     "MLB-E04",
+     "Plate-appearance strikeout probability: rates, log5, logistic, boosting",
+     545647,
+     "log_loss",
+     "log5",
+     0.52021,
+     "logit",
+     0.51924,
+     "-0.00096 [-0.00109, -0.00083]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E05",
+     "Plate-appearance walk probability: rates, log5, logistic, boosting",
+     545647,
+     "log_loss",
+     "log5",
+     0.28064,
+     "logit",
+     0.28005,
+     "-0.00059 [-0.00069, -0.00049]",
+     "Replicated"
+    ],
+    [
+     "MLB-E06",
+     "Home-run probability from launch data: do air density and wind add value?",
+     368299,
+     "log_loss",
+     "geom",
+     0.04507,
+     "geom_air_wind",
+     0.04387,
+     "-0.00120 [-0.00145, -0.00093]",
+     "Replicated"
+    ],
+    [
+     "MLB-E07",
+     "Fly-ball distance from launch data: air density and wind",
+     84539,
+     "crps",
+     "geom",
+     9.52518,
+     "geom_air_wind",
+     9.22255,
+     "-0.30263 [-0.34418, -0.26204]",
+     "Inconclusive"
+    ]
+   ],
+   "note": "Computed by apex.scoring from saved predictions."
+  },
+  {
+   "title": "Team-run distributions, discrete scores (test)",
+   "columns": [
+    "model",
+    "CRPS",
+    "log score",
+    "PIT cov 50",
+    "PIT cov 80",
+    "PIT cov 95"
+   ],
+   "rows": [
+    [
+     "league_nb",
+     1.7315,
+     2.4623,
+     0.489,
+     0.794,
+     0.948
+    ],
+    [
+     "poisson",
+     1.7657,
+     2.6486,
+     0.351,
+     0.611,
+     0.823
+    ],
+    [
+     "negbin",
+     1.7058,
+     2.4486,
+     0.487,
+     0.787,
+     0.946
+    ],
+    [
+     "markov",
+     1.7056,
+     2.4477,
+     0.491,
+     0.79,
+     0.947
+    ],
+    [
+     "negbin_no_weather",
+     1.7091,
+     2.4506,
+     0.486,
+     0.788,
+     0.947
+    ],
+    [
+     "negbin_no_starter",
+     1.71,
+     2.451,
+     0.486,
+     0.789,
+     0.946
+    ],
+    [
+     "negbin_no_bullpen",
+     1.7058,
+     2.4486,
+     0.487,
+     0.789,
+     0.947
+    ],
+    [
+     "negbin_no_park",
+     1.7067,
+     2.449,
+     0.488,
+     0.789,
+     0.947
+    ]
+   ],
+   "note": "Exact discrete CRPS from each model's probability mass function."
+  },
+  {
+   "title": "Phase II: player, matchup and weather tests (2024-2026 seen test seasons)",
+   "columns": [
+    "id",
+    "experiment",
+    "n test",
+    "loss",
+    "baseline",
+    "baseline loss",
+    "primary",
+    "primary loss",
+    "primary - baseline [95% CI]",
+    "audit status"
+   ],
+   "rows": [
+    [
+     "MLB-E08",
+     "Starting pitcher strikeouts: workload x matchup distribution",
+     14574,
+     "crps",
+     "rate_x_bf",
+     1.24158,
+     "multinom_lineup",
+     1.21702,
+     "-0.02456 [-0.03053, -0.01827]",
+     "Replicated"
+    ],
+    [
+     "MLB-E09",
+     "Batter hits per game (pre-lineup, unconditional)",
+     213173,
+     "crps",
+     "log5",
+     0.33205,
+     "multinom",
+     0.33168,
+     "-0.00038 [-0.00049, -0.00026]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E10",
+     "Batter walks per game (pre-lineup, unconditional)",
+     213173,
+     "crps",
+     "log5",
+     0.16611,
+     "multinom",
+     0.16588,
+     "-0.00024 [-0.00032, -0.00015]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E11",
+     "Batter tb per game (pre-lineup, unconditional)",
+     213173,
+     "crps",
+     "log5",
+     0.60885,
+     "multinom",
+     0.60821,
+     "-0.00065 [-0.00087, -0.00041]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E12",
+     "Batter hits per game (actual lineup)",
+     131166,
+     "crps",
+     "log5",
+     0.45264,
+     "multinom",
+     0.45176,
+     "-0.00088 [-0.00109, -0.00066]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E13",
+     "Batter walks per game (actual lineup)",
+     131166,
+     "crps",
+     "log5",
+     0.2474,
+     "multinom",
+     0.24682,
+     "-0.00059 [-0.00075, -0.00042]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E14",
+     "Batter tb per game (actual lineup)",
+     131166,
+     "crps",
+     "log5",
+     0.87047,
+     "multinom",
+     0.86911,
+     "-0.00137 [-0.00179, -0.00093]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E15",
+     "PA outcome (K, BB, 1B, 2B, 3B, HR, out): hierarchical log5 vs multinomial with Statcast quality",
+     549224,
+     "log_score",
+     "log5",
+     1.41223,
+     "multinom",
+     1.41,
+     "-0.00223 [-0.00247, -0.00199]",
+     "Replicated"
+    ],
+    [
+     "MLB-E16",
+     "Home win: value of the announced starter over a rotation-aware baseline",
+     7280,
+     "log_loss",
+     "no_announcement",
+     0.68105,
+     "with_starter",
+     0.67893,
+     "-0.00212 [-0.00347, -0.00079]",
+     "Inconclusive"
+    ],
+    [
+     "MLB-E17",
+     "Team runs: value of the opposing announced starter over a rotation-aware baseline",
+     14560,
+     "crps",
+     "negbin_no_announcement",
+     1.71252,
+     "negbin_with_starter",
+     1.70678,
+     "-0.00574 [-0.00805, -0.00353]",
+     "Replicated"
+    ],
+    [
+     "MLB-E18",
+     "Team runs: day-ahead forecast weather versus observed weather",
+     9708,
+     "crps",
+     "none",
+     1.729,
+     "forecast",
+     1.72622,
+     "-0.00277 [-0.00435, -0.00121]",
+     "Replicated"
+    ],
+    [
+     "MLB-E19",
+     "Team hits: correlated game simulation vs independent player distributions (actual lineup)",
+     14574,
+     "crps",
+     "independent",
+     1.88436,
+     "simulation",
+     1.85543,
+     "-0.02892 [-0.03277, -0.02517]",
+     "Inconclusive"
+    ]
+   ],
+   "note": "apex.scoring on saved predictions; E15 uses the multiclass log score. Unaudited."
+  }
+ ],
+ "assumptions": [
+  "Starting pitchers are assumed announced before the game (actual starters were used).",
+  "Temperature and wind are observed game-time values.",
+  "Team and pitcher states are as of the end of the 2026 regular season.",
+  "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711."
+ ],
+ "limitations": [
+  "Temperature coefficient 0.00359 (se 0.00031) per deg F and wind-out coefficient 0.00302 (se 0.00058) per mph are Poisson GLM estimates on 50,316 team-games 2016-2026; observational, game-clustered errors, not causal.",
+  "Weather improved test team-run CRPS only marginally (see hypothesis MLB-H14); treat as estimated, not validated.",
+  "Rosters, injuries, lineups and off-season transactions after 2026 are not modelled.",
+  "Run multipliers are regressions on team and starter rates; home/away scores are drawn independently.",
+  "Not betting advice.",
+  "Audit verdicts per experiment are in research/audits/ and apply to backtests only, not to the simulator.",
+  "Phase II player distributions are backtests only; batter forecasts before lineups use a participation model, strikeout forecasts are conditional on starting. Not betting advice."
+ ],
+ "simulator": {
+  "kind": "runs",
+  "teams": [
+   {
+    "id": "ANA",
+    "name": "Los Angeles Angels",
+    "off_mult": 0.9295,
+    "def_mult": 1.0145
+   },
+   {
+    "id": "ARI",
+    "name": "Arizona Diamondbacks",
+    "off_mult": 1.0273,
+    "def_mult": 1.0082
+   },
+   {
+    "id": "ATH",
+    "name": "Athletics",
+    "off_mult": 0.9765,
+    "def_mult": 1.1431
+   },
+   {
+    "id": "ATL",
+    "name": "Atlanta Braves",
+    "off_mult": 0.9984,
+    "def_mult": 0.9464
+   },
+   {
+    "id": "BAL",
+    "name": "Baltimore Orioles",
+    "off_mult": 0.9904,
+    "def_mult": 1.0038
+   },
+   {
+    "id": "BOS",
+    "name": "Boston Red Sox",
+    "off_mult": 0.9774,
+    "def_mult": 0.9257
+   },
+   {
+    "id": "CHA",
+    "name": "Chicago White Sox",
+    "off_mult": 1.037,
+    "def_mult": 1.0038
+   },
+   {
+    "id": "CHN",
+    "name": "Chicago Cubs",
+    "off_mult": 1.1046,
+    "def_mult": 0.9795
+   },
+   {
+    "id": "CIN",
+    "name": "Cincinnati Reds",
+    "off_mult": 0.951,
+    "def_mult": 1.0707
+   },
+   {
+    "id": "CLE",
+    "name": "Cleveland Guardians",
+    "off_mult": 0.9696,
+    "def_mult": 0.9635
+   },
+   {
+    "id": "COL",
+    "name": "Colorado Rockies",
+    "off_mult": 1.0081,
+    "def_mult": 1.167
+   },
+   {
+    "id": "DET",
+    "name": "Detroit Tigers",
+    "off_mult": 1.0083,
+    "def_mult": 0.9532
+   },
+   {
+    "id": "HOU",
+    "name": "Houston Astros",
+    "off_mult": 1.0025,
+    "def_mult": 1.012
+   },
+   {
+    "id": "KCA",
+    "name": "Kansas City Royals",
+    "off_mult": 0.9773,
+    "def_mult": 1.0482
+   },
+   {
+    "id": "LAN",
+    "name": "Los Angeles Dodgers",
+    "off_mult": 1.0565,
+    "def_mult": 0.9172
+   },
+   {
+    "id": "MIA",
+    "name": "Miami Marlins",
+    "off_mult": 0.9932,
+    "def_mult": 1.0001
+   },
+   {
+    "id": "MIL",
+    "name": "Milwaukee Brewers",
+    "off_mult": 1.093,
+    "def_mult": 0.9325
+   },
+   {
+    "id": "MIN",
+    "name": "Minnesota Twins",
+    "off_mult": 0.9986,
+    "def_mult": 1.0443
+   },
+   {
+    "id": "NYA",
+    "name": "New York Yankees",
+    "off_mult": 1.0206,
+    "def_mult": 0.9237
+   },
+   {
+    "id": "NYN",
+    "name": "New York Mets",
+    "off_mult": 1.0014,
+    "def_mult": 1.0095
+   },
+   {
+    "id": "PHI",
+    "name": "Philadelphia Phillies",
+    "off_mult": 1.0,
+    "def_mult": 0.9655
+   },
+   {
+    "id": "PIT",
+    "name": "Pittsburgh Pirates",
+    "off_mult": 1.0016,
+    "def_mult": 0.9968
+   },
+   {
+    "id": "SDN",
+    "name": "San Diego Padres",
+    "off_mult": 1.0188,
+    "def_mult": 0.9712
+   },
+   {
+    "id": "SEA",
+    "name": "Seattle Mariners",
+    "off_mult": 0.9658,
+    "def_mult": 1.0082
+   },
+   {
+    "id": "SFN",
+    "name": "San Francisco Giants",
+    "off_mult": 0.9594,
+    "def_mult": 1.023
+   },
+   {
+    "id": "SLN",
+    "name": "St. Louis Cardinals",
+    "off_mult": 0.9886,
+    "def_mult": 1.0214
+   },
+   {
+    "id": "TBA",
+    "name": "Tampa Bay Rays",
+    "off_mult": 1.0066,
+    "def_mult": 0.9394
+   },
+   {
+    "id": "TEX",
+    "name": "Texas Rangers",
+    "off_mult": 0.9639,
+    "def_mult": 0.9937
+   },
+   {
+    "id": "TOR",
+    "name": "Toronto Blue Jays",
+    "off_mult": 0.9507,
+    "def_mult": 0.9789
+   },
+   {
+    "id": "WAS",
+    "name": "Washington Nationals",
+    "off_mult": 1.052,
+    "def_mult": 1.0536
+   }
+  ],
+  "parks": [
+   {
+    "name": "American Family Field",
+    "factor": 0.9815
+   },
+   {
+    "name": "Angel Stadium",
+    "factor": 0.9829
+   },
+   {
+    "name": "Busch Stadium",
+    "factor": 0.9631
+   },
+   {
+    "name": "Chase Field",
+    "factor": 1.0076
+   },
+   {
+    "name": "Citi Field",
+    "factor": 0.9887
+   },
+   {
+    "name": "Citizens Bank Park",
+    "factor": 1.0436
+   },
+   {
+    "name": "Comerica Park",
+    "factor": 0.999
+   },
+   {
+    "name": "Coors Field",
+    "factor": 1.098
+   },
+   {
+    "name": "Daikin Park",
+    "factor": 0.9908
+   },
+   {
+    "name": "Fenway Park",
+    "factor": 1.0119
+   },
+   {
+    "name": "Globe Life Field",
+    "factor": 0.9349
+   },
+   {
+    "name": "Great American Ball Park",
+    "factor": 1.0059
+   },
+   {
+    "name": "Kauffman Stadium",
+    "factor": 1.0273
+   },
+   {
+    "name": "Nationals Park",
+    "factor": 1.0178
+   },
+   {
+    "name": "Oracle Park",
+    "factor": 0.9747
+   },
+   {
+    "name": "Oriole Park at Camden Yards",
+    "factor": 0.9841
+   },
+   {
+    "name": "PNC Park",
+    "factor": 1.0324
+   },
+   {
+    "name": "Petco Park",
+    "factor": 0.9687
+   },
+   {
+    "name": "Progressive Field",
+    "factor": 1.0207
+   },
+   {
+    "name": "Rate Field",
+    "factor": 0.9812
+   },
+   {
+    "name": "Rogers Centre",
+    "factor": 1.0119
+   },
+   {
+    "name": "Sutter Health Park",
+    "factor": 1.0797
+   },
+   {
+    "name": "T-Mobile Park",
+    "factor": 0.9219
+   },
+   {
+    "name": "Target Field",
+    "factor": 1.0173
+   },
+   {
+    "name": "Tropicana Field",
+    "factor": 1.0077
+   },
+   {
+    "name": "Truist Park",
+    "factor": 0.9945
+   },
+   {
+    "name": "UNIQLO Field at Dodger Stadium",
+    "factor": 1.0021
+   },
+   {
+    "name": "Wrigley Field",
+    "factor": 0.9618
+   },
+   {
+    "name": "Yankee Stadium",
+    "factor": 1.0033
+   },
+   {
+    "name": "loanDepot park",
+    "factor": 1.0004
+   }
+  ],
+  "base_runs": 4.3954,
+  "home_mult": 1.0203,
+  "dispersion_r": 3.686,
+  "temp_coef": 0.003587,
+  "wind_out_coef": 0.00302
+ }
+}

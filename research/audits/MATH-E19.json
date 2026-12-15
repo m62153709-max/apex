@@ -1,0 +1,20 @@
+{
+ "id": "MATH-E19",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review: all games of a date predicted before any result of that date is absorbed; tuning stops at the last validation date.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline -0.03944 [-0.05939,-0.01901], p=0.00016; Holm over 24 MATH p=0.0036, over all 62 primary tests p=0.0059 (week-clustered 0.01), BH q(62)=0.00038.",
+  "Pre-registered decision rule reapplied: Inconclusive (matches author). Seasons better 4/5; minimum 0.05 NOT met.",
+  "labs/audit/phase2/math_kalman.py (own filter, raw ESPN release files, 5 late games absent, own tuning reaches the same validation loss 0.62947; randomising later margins leaves earlier predictions unchanged). CRPS vs elo_linear -0.03979 [-0.05980,-0.01976]; vs Elo+trailing home margin -0.00925 [-0.02309,+0.00449]; vs Elo fitted on the last two seasons -0.02363 [-0.04092,-0.00628]."
+ ],
+ "issues": [
+  "Below the pre-registered 0.05-point threshold.",
+  "About three quarters of the gain disappears when the Elo baseline is given a trailing home-margin input (elo_linear carries a stale home-advantage bias); the remainder is not distinguishable from 0.",
+  "Worse than elo_linear in 2023.",
+  "Kalman CRPS (7.86) is also worse than the lab's validated BB-E02 ridge_full."
+ ],
+ "note": "Passes Holm, but it is mostly a baseline defect and misses the minimum effect.",
+ "audited_at": "2026-12-14"
+}

@@ -1,0 +1,74 @@
+{
+ "id": "BB-E19",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 3,
+ "title": "NBA participation: hierarchical EB features vs Phase II xgb and absence-aware logistic",
+ "hypothesis_ids": [
+  "BB-M1",
+  "BB-M2",
+  "BB-M3"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "Phase II research frames (sportsdataverse box scores, official NBA injury reports)"
+  ],
+  "n_train": null,
+  "n_val": 88379,
+  "n_test": 104072,
+  "train_period": "walk-forward; participation from 2019, minutes from 2020",
+  "val_period": "2023-2024 (all selection)",
+  "test_period": "2025-2027 (previously examined seasons; evaluated once with the frozen spec)",
+  "population": "all candidate player-games, did-not-play = 0"
+ },
+ "models": {
+  "phase2_xgb": {
+   "description": "Phase II xgb (BB-E09)",
+   "params": {},
+   "complexity": 5
+  },
+  "logit_absence": {
+   "description": "logistic: status, recency, teammate absences, tuned C",
+   "params": {},
+   "complexity": 5
+  },
+  "phase2_logit": {
+   "description": "Phase II logistic (BB-E09 baseline)",
+   "params": {},
+   "complexity": 5
+  },
+  "hb_glm": {
+   "description": "class-interacted hierarchical logistic (EB rates)",
+   "params": {},
+   "complexity": 5
+  },
+  "hb_noEB": {
+   "description": "boosted, no empirical-Bayes hierarchy features (ablation)",
+   "params": {},
+   "complexity": 5
+  },
+  "hb_xgb": {
+   "description": "boosted on hierarchical EB features + workload + Kalman state",
+   "params": {},
+   "complexity": 5
+  }
+ },
+ "baseline": "logit_absence",
+ "primary": "hb_xgb",
+ "status": "Preliminary",
+ "interpretation": "Test log-loss difference hb_xgb minus logit_absence -0.07722 [-0.08361, -0.07139]; minus Phase II xgb -0.01288 [-0.01426, -0.01156]; EB ablation -0.00188. Minimum 0.005 against both.",
+ "weaknesses": "Seasons previously examined; n_variants_tried=33 (selection_data: validation 2023-24 only). Author status only; availability p for conservation slack is out-of-fold from the same walk-forward scheme; candidate set misses unlisted newcomers.",
+ "next_action": "Independent audit; no prospective plugin change proposed unless gain exceeds minimum.",
+ "run_command": "uv run python -m labs.basketball.phase3.minutes.final_run predict && ... save",
+ "n_variants_tried": 33,
+ "selection_data": "validation seasons 2023-2024 walk-forward",
+ "ablations": [
+  {
+   "removed": "empirical-Bayes hierarchy features",
+   "model": "hb_noEB",
+   "note": "vs hb_xgb"
+  }
+ ],
+ "saved_at": "2026-12-15T17:31:54.011052+00:00"
+}

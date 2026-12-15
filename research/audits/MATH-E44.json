@@ -1,0 +1,15 @@
+{
+ "id": "MATH-E44",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Own CRPS/log-loss rescoring of the saved plug-in and mixture forecasts (stored mixture is moment-matched Gaussian), day-cluster bootstrap; Laplace sd of the hyperparameters reproduced for NBA/NFL/ATP/WTA.",
+ "checks": [
+  "mix - plug -0.000056 [-0.000098,-0.000017] from the saved moment-matched forecasts (lab headline uses exact mixture CRPS: -0.00006 [-0.00010,-0.00002])."
+ ],
+ "issues": [
+  "Latent-state uncertainty is inside the filter variance in both arms; only hyperparameter uncertainty differs, so the null is expected.",
+  "All test seasons previously examined; no fresh holdout, so nothing can be Validated."
+ ],
+ "note": "Significant (raw p 0.005) but 9x below the 0.0005 minimum.",
+ "audited_at": "2026-12-15"
+}

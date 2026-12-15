@@ -1,0 +1,17 @@
+{
+ "id": "BB-E05",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; full basketball pipeline rerun from raw; future-perturbation tests on ratings, schedule and availability features (no earlier row changed).",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.36161 [-0.38230,-0.34120], p=3.3e-256, Holm-adjusted p=1.3e-254 (week-clustered 2.4e-81), BH q=1.3e-254, over 38 primary tests.",
+  "Seasons better than baseline: 5/5; pre-registered minimum 0.1 met.",
+  "Own reimplementation: minutes CRPS -0.283 [-0.298,-0.268] vs rolling-10, all 5 seasons."
+ ],
+ "issues": [
+  "Population conditioned on appearance; DNPs, the largest minutes risk, are excluded."
+ ],
+ "note": "Robust conditional result; not Validated because of the conditioning.",
+ "audited_at": "2026-12-13"
+}

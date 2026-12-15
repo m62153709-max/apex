@@ -1,0 +1,48 @@
+{
+ "id": "BB-E46",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 3,
+ "title": "Lineup synergy: low-rank pairwise offence interaction on stint residuals",
+ "hypothesis_ids": [
+  "BB-H-LU5"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "espn_nba_pbp stints (CC-BY-4.0)"
+  ],
+  "n_train": 415837,
+  "n_val": 0,
+  "n_test": 2966,
+  "train_period": "2018-2024 stints",
+  "val_period": "2024 (rank/mu selection)",
+  "test_period": "2025-2027 games (stint-weighted mean points per 100 possessions)",
+  "population": "games with reconstructed stints"
+ },
+ "models": {
+  "main": {
+   "description": "ridge RAPM main effects only (frozen at 2024-08)",
+   "params": {},
+   "complexity": 1
+  },
+  "lowrank": {
+   "description": "main + low-rank synergy rank 1, ridge mu 30000",
+   "params": {
+    "rank": 1,
+    "mu": 30000.0
+   },
+   "complexity": 3
+  }
+ },
+ "baseline": "main",
+ "primary": "lowrank",
+ "status": "Inconclusive",
+ "interpretation": "Stint weighted MSE (per-obs) change lowrank-main +1.4792 [+0.7341, +2.2294] (base MSE 4222.7); validation grid: {'val_r1_mu30000': 3927.298350040543, 'val_r1_mu300000': 3927.674578399101, 'val_r1_mu3e+06': 3927.674578400684, 'val_r2_mu30000': 3927.9208473676003, 'val_r2_mu300000': 3927.6745783919573, 'val_r2_mu3e+06': 3927.6745784006844, 'val_r4_mu30000': 3927.373252355505, 'val_r4_mu300000': 3927.6745783860165, 'val_r4_mu3e+06': 3927.6745784006844}",
+ "weaknesses": "Previously examined seasons for game-level aggregation; n_variants_tried=9 (rank x mu); in-sample lineups (stint outcomes, not forecasts); offence only. Rows are game-level weighted means; CRPS here is a rough summary.",
+ "next_action": "None unless gain.",
+ "run_command": "uv run python -m labs.basketball.phase3.lineup.interact",
+ "n_variants_tried": 9,
+ "selection_data": "season 2024 stints",
+ "saved_at": "2026-12-15T13:46:41.343046+00:00"
+}

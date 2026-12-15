@@ -1,0 +1,46 @@
+{
+ "id": "NFL-E21",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 2,
+ "title": "Correlated QB-receiver outcomes: joint exceedance",
+ "hypothesis_ids": [
+  "NFL-H24"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "nflverse snap_counts",
+   "nflverse injuries",
+   "nflverse schedules/games.csv",
+   "nflverse players"
+  ],
+  "n_train": 1067,
+  "n_val": 2176,
+  "n_test": 2613,
+  "train_period": "2013-2017 (walk-forward)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (seasons previously seen by the lab for some targets)"
+ },
+ "models": {
+  "independent": {
+   "description": "product of marginal exceedance rates",
+   "params": {},
+   "complexity": "low"
+  },
+  "copula": {
+   "description": "Gaussian copula, correlation from earlier seasons",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "independent",
+ "primary": "copula",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference copula minus independent: -0.0177 [-0.0237,-0.0116], n=2613; minimum effect -0.0030. Correlation of normal scores used for 2026: 0.411.",
+ "weaknesses": "Single pair per team (top recent-target receiver) and one joint event; marginals are the E12/E14 forecasts.",
+ "next_action": "Model full joint team passing outcomes.",
+ "run_command": "uv run python -m labs.football.phase2.players",
+ "saved_at": "2026-12-15T03:49:43.305792+00:00"
+}

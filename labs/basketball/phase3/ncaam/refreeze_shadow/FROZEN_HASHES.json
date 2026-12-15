@@ -1,0 +1,33 @@
+{
+ "frozen_at_utc": "2026-12-15T23:24:47.612465+00:00",
+ "files": {
+  "data/processed/basketball_p3/ncaam/kfp_frozen_params.json": "399b62140da4d28e0ee58c44c68227fa754b7f562bd615ddb058a31b111f2c10",
+  "data/processed/basketball_p3/ncaam/n_variants.json": "64e8aa7a0ff27734cc2d33d38e06d1e454d29bc2aa76d7a345e3637b1810abc4",
+  "data/processed/basketball_p3/ncaam/tune_elo.json": "1ee14abb1558d1b599521219e121908de53ee57cccbbc2a12eac8947e7a5d159",
+  "data/processed/basketball_p3/ncaam/tune_kf.json": "0252a90e0bcf121b5d3b20a1f4f3c114f9388088848db749397deb046aa9cedf",
+  "data/processed/basketball_p3/ncaam/tune_kfp.json": "b6e5e81f5fe7054c821adcf53bc74838a10e04dddc36332792369b155daec7a5",
+  "data/processed/basketball_p3/ncaam/tune_rho_c.json": "25d4d0f33d08d1ab30c657a755cd0853319c88637a0aaf9e263e0759f9b1ef8b",
+  "labs/basketball/phase3/ncaam/ablate_sig.py": "7d2151ddcf6c61f878e8e06676fa5d1385660317bf85fb9a2473b4fc7aa52e54",
+  "labs/basketball/phase3/ncaam/acquire.py": "400401e08f5cf6a030d193edcdf46b9b354b221f5f51d33f6d4040012dbecc92",
+  "labs/basketball/phase3/ncaam/analysis.py": "a88b18b949f6093b9ea890fc53ace85a5194131d4388162cf415b0498c8aaa93",
+  "labs/basketball/phase3/ncaam/continuity.py": "ada366376d74bba87c07fe3dfaa0f84c1008598938ef0261b002a1596319392f",
+  "labs/basketball/phase3/ncaam/data.py": "343f5f47016b0c4d08ecfbfe3700df5a5088c1536f9d817bd24d860ae7f4b046",
+  "labs/basketball/phase3/ncaam/elo2.py": "93d94dcaea8351c083e24911219b4d9b6b5b38a1ac6170a336997263afdbde18",
+  "labs/basketball/phase3/ncaam/evalkit.py": "189aa27d7bf7039d075142c640ed6fa99561d9980da4684d3966f448a77fad5e",
+  "labs/basketball/phase3/ncaam/heads.py": "975f36e546e4dce3e36277bcec853f01e6d9199f1c50a612514b4186c132527c",
+  "labs/basketball/phase3/ncaam/holdout_data.py": "5ec4884c28311ca3e2b3fd3321c61319f25d93c25e2886cc73e25b7639a7a307",
+  "labs/basketball/phase3/ncaam/hybrid.py": "d5008e5a8e3fee8e3625b44ce8b56a5b8ffec4e093b18c9f85989d584549e2ef",
+  "labs/basketball/phase3/ncaam/kf.py": "b8a9e77d0c957bf90a7c939240fec2d0da0b94adc280036c256a64b1600946b2",
+  "labs/basketball/phase3/ncaam/kfp.py": "153839b8fa1813c97e666d3d42e60fd23ddcaa5d371be31d9cdf955706d89d13",
+  "labs/basketball/phase3/ncaam/run_holdout.py": "c7bc511d8b872d39629ba3d2cc8cc9cff4a42fb9f0b185cfa013eec658fa5add",
+  "labs/basketball/phase3/ncaam/run_test.py": "813d4cd99e342ece713d8df7725dc11e62acddf85d8fa354f5ec2a69ba85a3b8",
+  "labs/basketball/phase3/ncaam/shadow.py": "3d043a607f37397a35c9d1b4499e90d78e874c1533f0d00c7edf2ce8bf28629c",
+  "labs/basketball/phase3/ncaam/signals.py": "57fc2096a70746d051dd37cbe90a0a2150f4a33706bd59719ba2204926383793",
+  "labs/basketball/phase3/ncaam/stage.py": "a9de7407d027dd222acfe33fa0162f5b7f95039cfcb0a5a6575045c68358d514",
+  "labs/basketball/phase3/ncaam/tune.py": "067f233f5e5ea07b598f504559d0c2dc4dc8253953f2c091103b2e773770c622",
+  "labs/basketball/phase3/ncaam/tune_ext.py": "31e7b34edb19e8c23fbead4d8e580132980f1af1b5911e2494477e119e5d7b2d",
+  "labs/basketball/phase3/ncaam/tune_kfp.py": "290b552167a695d0649241e3150438b9a62aefc8eae06b8caa528a861aa67710",
+  "tests/test_bb_ncaam_shadow.py": "1923e4fa2ca7d827927eb5817338fd9303f2c115185514e7adba16bcf872931a"
+ },
+ "spec_hash": "20ae1cae29e7c792a666acc36ca98f18115db7357d0464b9b6d4dadc210d2622"
+}

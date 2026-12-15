@@ -1,0 +1,54 @@
+{
+ "id": "REP-E21",
+ "agent": "replication-b",
+ "phase": 2,
+ "sport": "mlb",
+ "title": "Pythagorean expectation (Miller 2006) as a second-half forecaster",
+ "hypothesis_ids": [],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "Retrosheet game logs (see Retrosheet notice in data/manifests/mlb.jsonl)"
+  ],
+  "n_train": 150,
+  "n_val": 150,
+  "n_test": 600,
+  "train_period": "2000-2004",
+  "val_period": "2000-2004",
+  "test_period": "2005-2025"
+ },
+ "models": {
+  "wpct": {
+   "description": "first-half win pct",
+   "params": {},
+   "complexity": 0
+  },
+  "pythag": {
+   "description": "Pythagorean 1.82 on first-half runs",
+   "params": {},
+   "complexity": 0
+  },
+  "wpct_shrunk": {
+   "description": "win pct shrunk to .500",
+   "params": {
+    "k": 44
+   },
+   "complexity": 1
+  },
+  "pythag_shrunk": {
+   "description": "Pythagorean shrunk to .500",
+   "params": {
+    "k": 22
+   },
+   "complexity": 1
+  }
+ },
+ "baseline": "wpct",
+ "primary": "pythag",
+ "status": "Inconclusive",
+ "interpretation": "See research/replications/LIT-B01.md and labs/replication/b/results/pythag.json.",
+ "weaknesses": "Team-season level, 30 teams per season; schedule strength and roster changes ignored; the paper itself is a derivation and fit, not a forecasting claim; 2020 omitted.",
+ "next_action": "Audit.",
+ "run_command": "uv run python -m labs.replication.b.pythag",
+ "saved_at": "2026-12-14T22:39:52.248196+00:00"
+}

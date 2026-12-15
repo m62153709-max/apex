@@ -1,0 +1,184 @@
+{
+ "as_of": "2026-12-15T11:00:00+00:00",
+ "assumptions": [
+  "SYNTHETIC DEMONSTRATION DATA - not real forecasts"
+ ],
+ "datasets": [
+  {
+   "coverage": "none: fictional",
+   "license": "CC0",
+   "limitations": [
+    "Not real data"
+   ],
+   "name": "Synthetic schedule",
+   "rows": 0,
+   "source": "ops/release/make_demo_data.py"
+  }
+ ],
+ "limitations": [
+  "Illustrates the simulator; ratings are random."
+ ],
+ "simulator": {
+  "adjustments": [
+   {
+    "coef_margin": 0.2,
+    "coef_total": 0,
+    "default": 0,
+    "evidence": "synthetic",
+    "key": "rest_diff",
+    "label": "Rest advantage (home minus away)",
+    "max": 7,
+    "min": -7,
+    "note": "Synthetic coefficient.",
+    "step": 1,
+    "unit": "days"
+   },
+   {
+    "coef_margin": 0,
+    "coef_total": -0.25,
+    "default": 0,
+    "evidence": "synthetic",
+    "key": "wind",
+    "label": "Wind above 8 mph",
+    "max": 25,
+    "min": -8,
+    "note": "Synthetic coefficient.",
+    "step": 1,
+    "unit": "mph"
+   }
+  ],
+  "home_adv": 2.0,
+  "kind": "margin",
+  "players": [
+   {
+    "evidence": "synthetic",
+    "id": "p0",
+    "margin_impact": 3.38,
+    "name": "Orin Valtek (QB)",
+    "team": "T1"
+   },
+   {
+    "evidence": "synthetic",
+    "id": "p1",
+    "margin_impact": 2.94,
+    "name": "Dax Melrose (QB)",
+    "team": "T2"
+   },
+   {
+    "evidence": "synthetic",
+    "id": "p2",
+    "margin_impact": 4.54,
+    "name": "Tavian Holt (QB)",
+    "team": "T3"
+   },
+   {
+    "evidence": "synthetic",
+    "id": "p3",
+    "margin_impact": 1.96,
+    "name": "Rhys Ondrak (QB)",
+    "team": "T4"
+   },
+   {
+    "evidence": "synthetic",
+    "id": "p4",
+    "margin_impact": 0.3,
+    "name": "Kellan Brask (QB)",
+    "team": "T5"
+   },
+   {
+    "evidence": "synthetic",
+    "id": "p5",
+    "margin_impact": 2.36,
+    "name": "Joren Pike (QB)",
+    "team": "T6"
+   },
+   {
+    "evidence": "synthetic",
+    "id": "p6",
+    "margin_impact": 4.18,
+    "name": "Maddox Veil (QB)",
+    "team": "T7"
+   },
+   {
+    "evidence": "synthetic",
+    "id": "p7",
+    "margin_impact": 3.95,
+    "name": "Iven Sorrel (QB)",
+    "team": "T8"
+   }
+  ],
+  "sigma_margin": 13.2,
+  "sigma_total": 13.4,
+  "teams": [
+   {
+    "id": "T1",
+    "name": "Aldergate",
+    "rating": 7.16
+   },
+   {
+    "id": "T2",
+    "name": "Bayshore",
+    "rating": -3.0
+   },
+   {
+    "id": "T3",
+    "name": "Cinder Falls",
+    "rating": -2.55
+   },
+   {
+    "id": "T4",
+    "name": "Dunmoor",
+    "rating": 5.9
+   },
+   {
+    "id": "T5",
+    "name": "Eastfield",
+    "rating": -4.53
+   },
+   {
+    "id": "T6",
+    "name": "Fairhaven",
+    "rating": 0.89
+   },
+   {
+    "id": "T7",
+    "name": "Granite Peak",
+    "rating": 8.02
+   },
+   {
+    "id": "T8",
+    "name": "Highmere",
+    "rating": 2.24
+   }
+  ],
+  "total_mean": 45.5
+ },
+ "sport": "nfl",
+ "tables": [
+  {
+   "columns": [
+    "experiment",
+    "model",
+    "n",
+    "log_loss"
+   ],
+   "note": "SYNTHETIC DEMONSTRATION DATA - not real forecasts",
+   "rows": [
+    [
+     "DEMO-E05",
+     "elo_baseline",
+     1200,
+     0.661
+    ],
+    [
+     "DEMO-E05",
+     "elo_qb",
+     1200,
+     0.659
+    ]
+   ],
+   "title": "Synthetic test-period scores"
+  }
+ ],
+ "title": "Synthetic football lab (demonstration)"
+}

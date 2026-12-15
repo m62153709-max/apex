@@ -1,0 +1,57 @@
+{
+ "id": "NFL-E34",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Honest starting-QB information: P(QB starts) mixture vs same-information Elo",
+ "hypothesis_ids": [
+  "NFL-H27"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse games 1999-2026 (market columns dropped)",
+   "nflverse pbp 2006-2026",
+   "players (draft pick)"
+  ],
+  "n_train": 3200,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 (filter burn-in 1999-2005)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined seasons)"
+ },
+ "models": {
+  "elo_cf": {
+   "description": "Elo with carry-forward QB mixture",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ssm_cf": {
+   "description": "state space with carry-forward QB mixture",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ssm_gauss": {
+   "description": "oracle QB reference",
+   "params": {},
+   "complexity": "medium"
+  },
+  "elo_wide": {
+   "description": "oracle QB Elo reference",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "elo_cf",
+ "primary": "ssm_cf",
+ "status": "Rejected",
+ "interpretation": "Test log-loss difference ssm_cf minus elo_cf: +0.0031 [-0.0039,+0.0105], season-week cluster bootstrap, n=1341; minimum effect -0.004; MDE(80%) 0.0103. Cost of not knowing the starter: ssm_cf minus ssm oracle +0.0036; elo_cf minus elo oracle +0.0064. Mixture weights {'new': np.float64(-0.458), 'opener': np.float64(-1.604), 'long': np.float64(0.902), 'short': np.float64(-0.541), 'b_share': 0.493, 'intercept': 2.117}.",
+ "weaknesses": "Seen test seasons 2022-26; oracle starting QB unless stated; observed weather; parameters frozen at 2006-2017 (no refit), type-II ML by L-BFGS with finite differences; MDE reported in interpretation.",
+ "next_action": "Independent audit; no prospective proposal unless a primary clears its minimum.",
+ "run_command": "uv run python -m labs.football.phase3.team.final",
+ "n_variants_tried": 32,
+ "selection_data": "validation 2018-2021 only; parameters frozen at <=2017 fits; test run once",
+ "minimum_effect": "-0.004",
+ "saved_at": "2026-12-15T22:56:14.746329+00:00"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "MLB-E06",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; full baseball pipeline rerun; future-perturbation tests on game features and plate-appearance rates.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.00120 [-0.00147,-0.00093], p=3.5e-18, Holm-adjusted p=9.4e-17 (week-clustered 2e-06), BH q=1.1e-17, over 38 primary tests.",
+  "Seasons better than baseline: 3/3; pre-registered minimum 0.0005 met.",
+  "labs/audit/others.py mlbhr: air density and wind over EV/LA/spray/park -0.00076 [-0.00103,-0.00051]; density alone -0.00033 (below threshold)."
+ ],
+ "issues": [
+  "Conditional on contact: not a pre-game forecast.",
+  "Observed game-time wind from the scorer.",
+  "Validation block is one season."
+ ],
+ "note": "Reproduced physics effect; material caveats block Validated.",
+ "audited_at": "2026-12-13"
+}

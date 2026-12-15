@@ -1,0 +1,17 @@
+{
+ "id": "NFL-E21",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); future-perturbation test of the player table (nfl_leak.py: no pre-cut column changed); scratch-copy rerun (E10, E11, E12, E20 only; others not rerun for lack of compute).",
+ "checks": [
+  "Own rescoring, test: copula minus independent -0.01768 [-0.02353,-0.01168] (date-clustered); widest-cluster CI [-0.02384,-0.01138], Holm over 24 primaries p=0.012.",
+  "By season: 2022 -0.01535, 2023 -0.02682, 2024 -0.01317, 2025 -0.00421, 2026 -0.03392.",
+  "Both models are constants per season (product of marginal rates vs a copula with rho), so the test only confirms positive dependence."
+ ],
+ "issues": [
+  "Trivial baseline; narrow claim.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Reproduced; says QB and top-receiver yards are positively dependent, nothing more.",
+ "audited_at": "2026-12-15"
+}

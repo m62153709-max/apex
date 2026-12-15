@@ -1,0 +1,18 @@
+{
+ "id": "TEN-E01",
+ "status": "Validated",
+ "replicated": true,
+ "method": "Code review; experiments/iid rerun from the lab's feature tables; lab leakage tests pass.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.02440 [-0.03046,-0.01836], p=7.1e-15, Holm-adjusted p=1.7e-13 (week-clustered 2.6e-10), BH q=1.8e-14, over 38 primary tests.",
+  "Seasons better than baseline: 3/3; pre-registered minimum 0.003 met.",
+  "labs/audit/tennis.py: lab logistic beats own stronger (margin-aware, validation-tuned, calibrated) Elo by -0.0175; beats Elo+rank+points by -0.0082 and +age by -0.0057 [-0.0079,-0.0034]."
+ ],
+ "issues": [
+  "Pre-registered Elo baseline is weak: about 72% of the gain survives a stronger Elo and about 23% a stronger simple model.",
+  "Single third-party compilation, non-commercial terms; tournament-start dates only."
+ ],
+ "note": "Validated for 'beats Elo'; quote -0.018 or smaller, not -0.024.",
+ "audited_at": "2026-12-13"
+}

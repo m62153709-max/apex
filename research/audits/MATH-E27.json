@@ -1,0 +1,19 @@
+{
+ "id": "MATH-E27",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "As E26, plus refit of NFL kf_dyn (fit B) with the current two-start code, because the saved E27 run (07:55 UTC) predates the 12:57 local change to statespace.py and exp_dynamic.py.",
+ "checks": [
+  "kf_dyn - Elo +0.00876 [-0.00176,+0.01889], reproduces +0.0088; vs stronger val Elo (Elo-CRPS) +0.0095.",
+  "Refit with default, seasonal-start and polished starts: nll 20523.46-20523.59 vs saved 20523.6 (no better optimum); refit test CRPS 7.1967 vs saved 7.1962.",
+  "kf_dyn - kf_seasonal -0.0221 [-0.0365,-0.0076]; the near identity with NBA (-0.0221) is a coincidence of different data (n 1345 vs 5651), the files differ.",
+  "Perturbation test: no earlier prediction moves; saved test mu and sigma reproduced exactly (max abs diff 0)."
+ ],
+ "issues": [
+  "E27 was produced by the pre-fix code and not rerun; my refit shows no effect on the result.",
+  "p0 is unidentified (floor 1e-3 or 14 give the same likelihood).",
+  "All test seasons previously examined; no fresh holdout, so nothing can be Validated."
+ ],
+ "note": "Dynamic filter is not better than tuned Elo in NFL (nominally worse).",
+ "audited_at": "2026-12-15"
+}

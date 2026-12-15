@@ -1,0 +1,24 @@
+{
+ "id": "TEN-E19",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (day/week/tournament clusters); future-perturbation test of the Elo and dynamic filters (ten_leak.py); independent re-tuning of the Elo baseline (continued search from the lab optimum plus a perturbed restart, 200 evaluations each, ten_baseline.py); FROZEN hashes recomputed. The 220-evaluation filter searches and the stack/totals/sets validation grids were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=8786: dyn_cal minus e3_cal -0.00385 [-0.00715,-0.00053] (day-clustered); CIs by cluster: day -0.00715..-0.00053, week -0.00730..-0.00043, tourney -0.00731..-0.00036; widest [-0.00731,-0.00036].",
+  "By season: 2024 -0.00447, 2025 -0.00157, 2026 -0.00554.",
+  "Holm within TEN (widest-cluster p 0.033): adjusted 0.198.",
+  "Filter future-perturbation test (ten_leak.json): winners/losers, ranks, ages, scores flipped/permuted for all 2024+ matches; Elo and dynamic filter outputs for pre-cut matches change by 0.0 on both tours.",
+  "Independent baseline re-tune (200 further evaluations from the lab optimum and from a perturbed start, same window 2014-2023): Elo tuning loss 0.60051 -> 0.60048 / 0.60051; test log loss 0.6213 -> 0.6212 / 0.6213; dynamic filter 0.6175. The Elo baseline is not under-tuned; the lab's test numbers reproduce exactly (0.6213/0.6175 ATP, 0.6130/0.6095 WTA).",
+  "The dynamic filter has 16 tuned hyper-parameters against 9 for Elo (same 220-evaluation budget), a capacity difference; the tuning-window gain (0.0046 ATP, 0.0039 WTA) is similar to the test gain, i.e. no sign of overfitting."
+ ],
+ "issues": [
+  "FROZEN hash check: 14 of 15 files in FROZEN.md recompute to the listed SHA-256; research/hypotheses/phase3_tennis.json was edited after freezing (code, configs, ratings and the prereg are unchanged).",
+  "n_variants_tried differs between report (about 720 per tour) and the experiment JSONs (480/481).",
+  "Ablations (TEN-H24) were not run; dynamic components are untested.",
+  "ATP eta (volatility) at its bound with the wrong sign: volatility structure inactive.",
+  "Test seasons were already seen in Phase I/II; no fresh holdout, so nothing here can be Validated.",
+  "Stand-alone only: no gain inside the stack (E17/E18)."
+ ],
+ "note": "Author Preliminary downgraded: effect reproduces and exceeds the 0.002 minimum, but the unadjusted p (0.02-0.03) does not survive Holm over the ten pre-registered primaries; the stand-alone result is nevertheless supported by E25 on ATP and by the in-window tuning gain.",
+ "audited_at": "2026-12-15"
+}

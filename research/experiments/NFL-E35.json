@@ -1,0 +1,47 @@
+{
+ "id": "NFL-E35",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Margin CRPS: state space vs Phase II ridge",
+ "hypothesis_ids": [
+  "NFL-H26"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "nflverse games 1999-2026 (market columns dropped)",
+   "nflverse pbp 2006-2026",
+   "players (draft pick)"
+  ],
+  "n_train": 3200,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 (filter burn-in 1999-2005)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined seasons)"
+ },
+ "models": {
+  "ridge": {
+   "description": "Phase II ridge Gaussian (NFL-E05/E06)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ssm_gauss": {
+   "description": "state space, discretised Gaussian mixture",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "ridge",
+ "primary": "ssm_gauss",
+ "status": "Rejected",
+ "interpretation": "Test difference ssm_gauss minus ridge in the primary metric: +0.0783 [+0.0176,+0.1368], n=1345, minimum effect -0.1, MDE(80%) 0.0851. Total CRPS vs ridge_total +0.0591.",
+ "weaknesses": "Seen test seasons 2022-26; oracle starting QB unless stated; observed weather; parameters frozen at 2006-2017 (no refit), type-II ML by L-BFGS with finite differences; MDE reported in interpretation.",
+ "next_action": "Independent audit; no prospective proposal unless a primary clears its minimum.",
+ "run_command": "uv run python -m labs.football.phase3.team.final",
+ "n_variants_tried": 32,
+ "selection_data": "validation 2018-2021 only; parameters frozen at <=2017 fits; test run once",
+ "minimum_effect": "-0.1",
+ "saved_at": "2026-12-15T22:56:14.786245+00:00"
+}

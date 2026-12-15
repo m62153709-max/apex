@@ -1,0 +1,82 @@
+{
+ "id": "MLB-E23",
+ "phase": 3,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "Team hits: correlated game simulation vs independent player distributions (actual lineup)",
+ "hypothesis_ids": [
+  "MLB-H21"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)",
+   "sportsdataverse-data mlb_statcast 2015-2026 (Baseball Savant)",
+   "Chadwick Bureau register (ids)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 0,
+  "n_val": 9705,
+  "n_test": 14559,
+  "train_period": "2016-2021 (transitions)",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026",
+  "conditioning": "actual lineup"
+ },
+ "models": {
+  "independent": {
+   "description": "convolution of nine independent lineup slots (baseline)",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.0,
+    "simulations": 2000,
+    "home_8_innings_share": 0.47267004452633193
+   }
+  },
+  "independent_shared_effect": {
+   "description": "same with a shared game effect",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.3,
+    "simulations": 2000,
+    "home_8_innings_share": 0.47267004452633193
+   }
+  },
+  "simulation": {
+   "description": "base-out game simulation with shared game effect",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.1,
+    "simulations": 2000,
+    "home_8_innings_share": 0.47267004452633193
+   }
+  },
+  "simulation_no_effect": {
+   "description": "base-out game simulation, no game effect",
+   "complexity": "medium",
+   "params": {
+    "game_effect_sd": 0.0,
+    "simulations": 2000,
+    "home_8_innings_share": 0.47267004452633193
+   }
+  }
+ },
+ "baseline": "independent",
+ "primary": "simulation",
+ "ablations": [
+  {
+   "removed": "shared game effect",
+   "model": "simulation_no_effect",
+   "note": ""
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "Does base-out dependence improve the team total? Phase III rerun of MLB-E19 on suspended-game-corrected tables.",
+ "weaknesses": "Conditional on the actual lineup. Extra innings, walk-offs, steals and pinch hitters are not simulated explicitly. Test seasons seen in Phase I.",
+ "next_action": "Joint two-team simulation with score-dependent innings.",
+ "run_command": "uv run python -m labs.baseball.phase3.rerun_corrected players",
+ "rerun_of": "MLB-E19",
+ "n_variants_tried": 0,
+ "selection_data": "validation 2022-2023 only (as Phase II); configuration unchanged",
+ "saved_at": "2026-12-15T17:53:15.826856+00:00"
+}

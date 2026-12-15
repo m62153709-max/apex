@@ -1,0 +1,45 @@
+{
+ "agent": "apex-mathematics",
+ "phase": 3,
+ "run_command": "uv run python -m labs.mathematics.phase3.exp_conformal",
+ "id": "MATH-E40",
+ "sport": "all",
+ "title": "Conformal (shift + scale) recalibration of Gaussian margin/total forecasts",
+ "hypothesis_ids": [
+  "MATH-H15"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "artifacts/predictions of BB-E02, BB-E03, BB-E04, BB-E05, BB-E07, BB-E18, BB-E39, BB-E41, BB-E42, INT-E02, INT-E04, INT-E05, INT-E07, INT-E09, MATH-E17, MATH-E19, MATH-E20, MATH-E21, MATH-E24, MLB-E02, MLB-E07, NFL-E05, NFL-E06, NFL-E08, NFL-E09, REP-E01, REP-E02, REP-E03, REP-E04, TEN-E05, TEN-E06"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 468045,
+  "train_period": "n/a",
+  "val_period": "each source's validation rows (calibration only)",
+  "test_period": "each source's test rows (previously examined seasons)"
+ },
+ "models": {
+  "orig": {
+   "description": "source primary mu, sigma",
+   "params": {},
+   "complexity": "n/a"
+  },
+  "conf": {
+   "description": "median residual shift and conformal sigma scale from validation",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "orig",
+ "primary": "conf",
+ "status": "Preliminary",
+ "n_variants_tried": 1,
+ "selection_data": "none",
+ "min_effect": 0.005,
+ "interpretation": "Pooled relative CRPS -0.0099 [-0.0108, -0.0090] over 31 experiments; min -0.005.",
+ "weaknesses": "Global (not per-subgroup) correction; Gaussian shape retained; seasons drift between val and test.",
+ "next_action": "None.",
+ "saved_at": "2026-12-15T17:43:20.220041+00:00"
+}

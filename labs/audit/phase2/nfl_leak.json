@@ -1,0 +1,8 @@
+{
+ "cut": "2023-10-01 00:00:00+00:00",
+ "rows_before_cut": 19077,
+ "rows_after_cut": 31735,
+ "same_row_set": true,
+ "columns_changed_before_cut": {},
+ "perturbation_did_change_later_outcomes": true
+}

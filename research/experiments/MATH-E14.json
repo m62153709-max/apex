@@ -1,0 +1,88 @@
+{
+ "id": "MATH-E14",
+ "agent": "apex-mathematics",
+ "sport": "tennis",
+ "title": "ATP ensemble of 8 lab win models",
+ "hypothesis_ids": [
+  "MATH-H02"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; personal/educational/non-commercial research only, no commercial use)",
+   "Integrity cross-check: Aneeshers/tennis-sackmann-archive mirror (CC BY-NC-SA 4.0, Jeff Sackmann)"
+  ],
+  "n_train": 46613,
+  "n_val": 8588,
+  "n_test": 8786,
+  "train_period": "2005-2020 (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-29",
+  "tuned": {
+   "elo": {
+    "k_overall": 150,
+    "k_surface": 150,
+    "w_surface": 0.4
+   },
+   "serve_return": {
+    "prior": 800,
+    "half_life": 180,
+    "surface_prior": 5000
+   },
+   "ml": {
+    "logit_c": 0.01,
+    "gbm": {
+     "max_depth": 3,
+     "n_estimators": 600
+    }
+   }
+  }
+ },
+ "models": {
+  "lab_primary": {
+   "description": "TEN-E01:logit as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "log_pool": {
+   "description": "log-opinion pool, val-fitted non-negative weights",
+   "complexity": "medium",
+   "params": {
+    "weights": {
+     "TEN-E01:rank": 0.0,
+     "TEN-E01:elo": 0.0,
+     "TEN-E01:surface_elo": 0.0,
+     "TEN-E01:blend_elo": 0.0,
+     "TEN-E01:logit": 0.4011,
+     "TEN-E01:gbm": 0.5023,
+     "TEN-E01:logit_core": 0.0,
+     "TEN-E03:markov": 0.0263
+    }
+   }
+  },
+  "stack": {
+   "description": "logistic stacking C=1",
+   "complexity": "medium",
+   "params": {
+    "coef": {
+     "TEN-E01:rank": -0.1336,
+     "TEN-E01:elo": -0.0363,
+     "TEN-E01:surface_elo": -0.1115,
+     "TEN-E01:blend_elo": -0.0664,
+     "TEN-E01:logit": 0.5946,
+     "TEN-E01:gbm": 0.5124,
+     "TEN-E01:logit_core": -0.0453,
+     "TEN-E03:markov": 0.122
+    }
+   }
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "log_pool",
+ "status": "Inconclusive",
+ "interpretation": "Test log loss primary minus baseline -0.0014 (95% CI -0.0025 to -0.0004); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:48.424686+00:00"
+}

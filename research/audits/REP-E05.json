@@ -1,0 +1,16 @@
+{
+ "id": "REP-E05",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report. Independent check in rep_replicate.py.",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.08119 [-0.09512,-0.06770], date-clustered p=1.5e-31; Holm over the 34 batch-one primaries p=3.6e-30 (week-clustered 1.7e-31).",
+  "Independent: market minus home rate -0.08119 [-0.09481,-0.06739]."
+ ],
+ "issues": [
+  "Benchmark only; says the closing market is informative, not that APEX has skill."
+ ],
+ "note": "Reproduced.",
+ "audited_at": "2026-12-15"
+}

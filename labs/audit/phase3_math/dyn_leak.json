@@ -1,0 +1,15 @@
+{
+ "nfl": {
+  "max_diff_pre_test_kf_mean": 0.0,
+  "max_diff_pre_test_elo": 0.0,
+  "max_diff_pre_test_var": 0.0,
+  "saved_vs_recomputed_mu_kf_dyn_maxabs": 0.0,
+  "saved_vs_recomputed_sig_kf_dyn_maxabs": 0.0
+ },
+ "atp": {
+  "max_diff_pre_test_kf_mean": 0.0,
+  "max_diff_pre_test_elo": 0.0,
+  "max_diff_pre_test_var": 0.0,
+  "saved_vs_recomputed_p_kf_dyn_maxabs": 0.0
+ }
+}

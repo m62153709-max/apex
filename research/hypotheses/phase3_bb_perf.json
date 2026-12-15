@@ -1,0 +1,77 @@
+[
+ {
+  "id": "BB3-H01",
+  "title": "Points and 3PM are better modelled as attempts x Beta-Binomial make probabilities than as a direct count",
+  "sport": "nba",
+  "mechanism": "Points are chunky sums of FT, 2P, 3P makes; make probabilities are shrinkable binomial parameters with slow dynamics, attempts are overdispersed counts per minute.",
+  "literature": "Gamma-Poisson discount filters (Harvey-Fernandes, West-Harrison); empirical-Bayes beta-binomial shooting",
+  "data": "ESPN-derived NBA player boxes 2015-2027, official injury reports",
+  "method": "labs/basketball/phase3/perf: FTA/2PA/3PA NB filters, FT/2P/3P Beta-Binomial filters, convolved over minute nodes",
+  "null": "no CRPS gain over strong simple model",
+  "confounders": "shared minutes and p_play models; seen test seasons",
+  "metrics": "unconditional CRPS, log score (apex.metrics.pmf_scores)",
+  "min_effect": "0.02 CRPS pts, 0.003 3PM",
+  "replication": "none",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E29",
+   "BB-E33"
+  ],
+  "finding": "Pts: -0.0159 [-0.0179,-0.0137] vs strong simple, -0.0193 vs Phase II boost on 2025-27 (below minimum 0.02; conditional gap -0.032 vs simple). 3PM: -0.0012 vs simple, -0.0002 vs boost (below minimum)."
+ },
+ {
+  "id": "BB3-H02",
+  "title": "A hierarchical dynamic Gamma-Poisson filter with context factor beats a tuned shrunk EW rate for reb, ast, 3PA",
+  "sport": "nba",
+  "mechanism": "Estimated drift and role pooling should track ability better than fixed exponential weights.",
+  "literature": "as above",
+  "data": "as above",
+  "method": "fit_gp in core.py",
+  "null": "no gain",
+  "confounders": "baseline given the same context factor",
+  "metrics": "unconditional CRPS",
+  "min_effect": "reb 0.008, ast 0.006, 3PA 0.007",
+  "replication": "none",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E30",
+   "BB-E31",
+   "BB-E32"
+  ],
+  "finding": "Gains vs strong simple on 2025-27: reb -0.0004, ast -0.0013, 3PA -0.0024; vs Phase II boost +0.0001, -0.0007, -0.0009. All far below minimum effects."
+ },
+ {
+  "id": "BB3-H03",
+  "title": "A Gaussian copula over pts, reb, ast, 3PM improves the joint pts+reb+ast distribution and reproduces observed correlations",
+  "sport": "nba",
+  "mechanism": "Within-game dependence from shared pace/minutes/usage.",
+  "literature": "Nelsen copulas",
+  "data": "as above",
+  "method": "copula.py, correlation estimated on 2023 only",
+  "null": "independence is as good",
+  "confounders": "sample-based CRPS (300 draws)",
+  "metrics": "PRA CRPS, correlation recovery",
+  "min_effect": "0.03 (Phase II BB-E16 minimum)",
+  "replication": "none",
+  "status": "Inconclusive",
+  "experiments": [],
+  "finding": "PRA CRPS 2025/26/27: copula 2.8445/2.7999/2.7065, independent 2.8595/2.8118/2.7185, Phase II direct total 2.8527/2.8121/2.7269. Gain over independence 0.012-0.015, below minimum. Observed pts-3PM correlation (2025, played) 0.67; copula 0.59, independent 0.34. Not a saved experiment (no pmf)."
+ },
+ {
+  "id": "BB3-H04",
+  "title": "Usage redistribution (shares sum to one) and opponent effects add to a per-minute rate model",
+  "sport": "nba",
+  "mechanism": "Teammate absence raises remaining usage.",
+  "literature": "BB-H17",
+  "data": "as above",
+  "method": "log usage ratio coefficient in context GLM; ablation",
+  "null": "no value",
+  "confounders": "minutes shared",
+  "metrics": "CRPS",
+  "min_effect": "n/a",
+  "replication": "none",
+  "status": "Inconclusive",
+  "experiments": [],
+  "finding": "Validation 2023/2024 conditional pts CRPS: removing usage +0.0109/+0.0079, removing opponent/pace/environment +0.0053/+0.0097; raw vacancy features beat the structural ratio slightly (2.6107 vs 2.6141; 2.5630 vs 2.5645). Removing dynamics is the only large loss (+0.14/+0.13)."
+ }
+]

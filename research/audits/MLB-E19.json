@@ -1,0 +1,20 @@
+{
+ "id": "MLB-E19",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); suspended-game exclusion analysis (mlb_susp_compare.py). A full scratch rerun with suspended games removed was started but abandoned because machine load made it infeasible.",
+ "checks": [
+  "Own rescoring, test: simulation minus independent -0.02892 [-0.03294,-0.02496] (date-clustered); widest-cluster CI [-0.03297,-0.02490], Holm over 24 primaries p=0.012.",
+  "By season: 2024 -0.02613, 2025 -0.03094, 2026 -0.02970.",
+  "Suspended-game exclusion (231 test rows in open windows removed): delta -0.02892 -> -0.02900.",
+  "Own scoring: simulation vs independent convolution with a shared game effect -0.00684 [-0.00970,-0.00405] (below the -0.01 minimum); simulation vs simulation with no effect +0.00033 [-0.00088,+0.00161]. Validation: 1.82838 (independent+effect) vs 1.82781 (simulation)."
+ ],
+ "issues": [
+  "Attribution to a shared game effect is not supported: the effect-free simulation scores the same as the simulation, and a shared effect on independent slots already delivers 76% of the gain.",
+  "The baseline is under-dispersed (80% coverage 0.753) and the independent-plus-effect model chose its effect sd 0.3 at the edge of the grid (max 0.3).",
+  "Conditional on the actual lineup.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Pre-registered comparison reproduces, but against a fair comparator the gain is below the minimum and the stated mechanism is not what the data show.",
+ "audited_at": "2026-12-15"
+}

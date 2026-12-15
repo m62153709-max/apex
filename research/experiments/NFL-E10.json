@@ -1,0 +1,71 @@
+{
+ "id": "NFL-E10",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 2,
+ "title": "Tuned QB-aware Elo vs Phase I QB-Elo",
+ "hypothesis_ids": [
+  "NFL-H15"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse schedules/games.csv",
+   "nflverse pbp",
+   "nflverse injuries",
+   "nflverse snap_counts",
+   "nflverse players"
+  ],
+  "n_train": 3204,
+  "n_val": 1083,
+  "n_test": 1341,
+  "train_period": "2006-2017",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously seen)"
+ },
+ "models": {
+  "elo_qb_v1": {
+   "description": "Phase I Elo plus QB change (NFL-E04)",
+   "params": {},
+   "complexity": "low"
+  },
+  "qbelo_tuned": {
+   "description": "QB-aware Elo: draft-position QB priors, adaptive home field, rest, playoff scaling",
+   "params": {
+    "k": 10,
+    "hfa": 35,
+    "carry": 0.6,
+    "c": 500,
+    "clev": 550,
+    "beta": 0.0,
+    "qb_hl": 32,
+    "qb_k": 250,
+    "qb_prior": 0.0,
+    "draft": 0.04,
+    "rest": 3,
+    "hfa_lr": 3.0,
+    "playoff": 0.85,
+    "mov": true
+   },
+   "complexity": "low"
+  },
+  "logit_full_v1": {
+   "description": "Phase I full logistic (NFL-E02)",
+   "params": {},
+   "complexity": "low"
+  },
+  "market": {
+   "description": "BENCHMARK ONLY: de-vigged closing moneyline",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "elo_qb_v1",
+ "primary": "qbelo_tuned",
+ "status": "Rejected",
+ "interpretation": "Test log-loss difference qbelo_tuned minus elo_qb_v1: +0.0026 [-0.0059,+0.0115], n=1341; minimum effect -0.005. qbelo_tuned minus logit_full_v1 +0.0070 [+0.0003,+0.0140]; qbelo_tuned minus market +0.0194 [+0.0093,+0.0297]. 448 validation evaluations.",
+ "weaknesses": "Test seasons 2022-2026 were already seen in Phase I. Starting QB is the schedule file's (announced-starter assumption). About 14 Elo parameters tuned on one 4-season validation window.",
+ "next_action": "Use as the game baseline in later experiments.",
+ "run_command": "uv run python -m labs.football.phase2.games",
+ "saved_at": "2026-12-14T22:27:18.457402+00:00"
+}

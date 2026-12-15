@@ -1,0 +1,17 @@
+{
+ "id": "NFL-E06",
+ "status": "Validated",
+ "replicated": true,
+ "method": "Code review; games/players rerun; future-perturbation test on team_features/Elo.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.28024 [-0.37340,-0.18542], p=4.3e-09, Holm-adjusted p=8.2e-08 (week-clustered 9.8e-09), BH q=8.2e-09, over 38 primary tests.",
+  "Seasons better than baseline: 5/5; pre-registered minimum 0.1 met.",
+  "Own features vs league average -0.23 [-0.34,-0.12]; lab no-weather variant still -0.225 [-0.315,-0.134]."
+ ],
+ "issues": [
+  "Primary includes observed (not forecast) wind; about 20% of the gain depends on weather/roof."
+ ],
+ "note": "Validated: effect exceeds the threshold without weather.",
+ "audited_at": "2026-12-13"
+}

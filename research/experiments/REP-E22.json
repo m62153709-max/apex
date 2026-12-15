@@ -1,0 +1,50 @@
+{
+ "id": "REP-E22",
+ "agent": "replication-b",
+ "phase": 2,
+ "sport": "mlb",
+ "title": "Time-through-the-order: continuous decline vs step terms, next-season forecast of PA wOBA",
+ "hypothesis_ids": [],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2011-2025 (see Retrosheet notice in data/manifests/mlb.jsonl)"
+  ],
+  "n_train": 359522,
+  "n_val": 695541,
+  "n_test": 468794,
+  "train_period": "previous season, starts reaching a 19th batter",
+  "val_period": "2013-2019",
+  "test_period": "2021-2025"
+ },
+ "models": {
+  "continuous": {
+   "description": "multinomial logit, linear batter-sequence number",
+   "params": {},
+   "complexity": 1
+  },
+  "step": {
+   "description": "plus 2TTO and 3TTO indicators (Brill et al. model)",
+   "params": {},
+   "complexity": 2
+  },
+  "tto_only": {
+   "description": "indicators only, no slope",
+   "params": {},
+   "complexity": 1
+  },
+  "no_order": {
+   "description": "no within-game term",
+   "params": {},
+   "complexity": 0
+  }
+ },
+ "baseline": "step",
+ "primary": "continuous",
+ "status": "Rejected",
+ "interpretation": "The linear-trend-only model (primary) is worse than the model with step terms on 2021-2025: the step model's squared error is lower by about 3.5e-5 (0.014%), with an interval excluding zero. No such difference in 2013-2019. The effect is real but negligible for forecasting. See research/replications/LIT-019.md.",
+ "weaknesses": "MAP with a Laplace approximation, not the authors' MCMC; switch hitters excluded as in the paper; squared error of wOBA has very low power for differences this small.",
+ "next_action": "Audit.",
+ "run_command": "uv run python -m labs.replication.b.ttop",
+ "saved_at": "2026-12-15T03:19:20.270966+00:00"
+}

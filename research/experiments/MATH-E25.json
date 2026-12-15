@@ -1,0 +1,50 @@
+{
+ "agent": "apex-mathematics",
+ "phase": 3,
+ "run_command": "uv run python -m labs.mathematics.phase3.exp_sim",
+ "id": "MATH-E25",
+ "sport": "simulation",
+ "title": "Simulation recovery: dynamic-strength state-space filter vs Elo (NBA-like world)",
+ "hypothesis_ids": [
+  "MATH-H11"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "synthetic, labs.mathematics.phase3.exp_sim"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 24600,
+  "train_period": "simulated seasons 1-4",
+  "val_period": "none",
+  "test_period": "simulated seasons 5-6"
+ },
+ "models": {
+  "kf_dyn": {
+   "description": "ML-estimated dynamic filter",
+   "params": {},
+   "complexity": "medium"
+  },
+  "kf_seasonal": {
+   "description": "q=0 filter",
+   "params": {},
+   "complexity": "low"
+  },
+  "elo": {
+   "description": "tuned Elo",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "elo",
+ "primary": "kf_dyn",
+ "status": "Preliminary",
+ "n_variants_tried": 3,
+ "selection_data": "simulated training seasons",
+ "min_effect": 0.02,
+ "interpretation": "Dynamic world (q=0.10): q_hat mean 0.090 (sd 0.033); kf_dyn minus elo CRPS -0.0345 [-0.0429,-0.0263]. Static world q_hat mean 0.005. Simulation: no real-data claim.",
+ "weaknesses": "10 replicates per world; one parameter set; simulated games are exchangeable pairs (no schedule structure); day clusters synthetic.",
+ "next_action": "none",
+ "saved_at": "2026-12-15T23:03:03.458812+00:00"
+}

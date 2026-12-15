@@ -1,0 +1,165 @@
+{
+ "id": "MLB-E15",
+ "phase": 2,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "PA outcome (K, BB, 1B, 2B, 3B, HR, out): hierarchical log5 vs multinomial with Statcast quality",
+ "hypothesis_ids": [
+  "MLB-H15",
+  "MLB-H16"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)",
+   "sportsdataverse-data mlb_statcast 2015-2026 (Baseball Savant)",
+   "Chadwick Bureau register (ids)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 989805,
+  "n_val": 366156,
+  "n_test": 549224,
+  "train_period": "2016-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026"
+ },
+ "models": {
+  "league": {
+   "description": "trailing league rates",
+   "params": {},
+   "complexity": "constant"
+  },
+  "log5": {
+   "description": "tuned shrunk split rates, log5, park",
+   "params": {},
+   "complexity": "low"
+  },
+  "multinom": {
+   "description": "multinomial logit on rates, handedness, context, park, Statcast quality",
+   "params": {
+    "rates(side,outcome)->(half_life_days,n0,split_mult)": {
+     "bat_out": [
+      365,
+      60,
+      10
+     ],
+     "bat_k": [
+      365,
+      30,
+      10
+     ],
+     "bat_bb": [
+      365,
+      250,
+      1
+     ],
+     "bat_1b": [
+      730,
+      250,
+      10
+     ],
+     "bat_2b": [
+      1500,
+      1000,
+      10
+     ],
+     "bat_3b": [
+      730,
+      500,
+      10
+     ],
+     "bat_hr": [
+      365,
+      120,
+      10
+     ],
+     "pit_out": [
+      365,
+      250,
+      1
+     ],
+     "pit_k": [
+      365,
+      120,
+      1
+     ],
+     "pit_bb": [
+      365,
+      120,
+      3
+     ],
+     "pit_1b": [
+      730,
+      500,
+      1
+     ],
+     "pit_2b": [
+      730,
+      1000,
+      10
+     ],
+     "pit_3b": [
+      1500,
+      4000,
+      3
+     ],
+     "pit_hr": [
+      730,
+      1000,
+      1
+     ]
+    },
+    "park_weight": 0.5,
+    "C": 0.003,
+    "C_no_statcast": 0.003,
+    "C_weather": 0.003,
+    "gbm_rounds": 265,
+    "classes": [
+     "out",
+     "k",
+     "bb",
+     "1b",
+     "2b",
+     "3b",
+     "hr"
+    ]
+   },
+   "complexity": "medium"
+  },
+  "multinom_no_statcast": {
+   "description": "ablation: no Statcast features",
+   "params": {},
+   "complexity": "medium"
+  },
+  "multinom_obs_weather": {
+   "description": "ablation: plus observed game temperature and wind (upper bound)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "gbm": {
+   "description": "multiclass boosting with log5 as base margin",
+   "params": {},
+   "complexity": "high"
+  }
+ },
+ "baseline": "log5",
+ "primary": "multinom",
+ "ablations": [
+  {
+   "removed": "statcast",
+   "model": "multinom_no_statcast",
+   "note": "batted-ball and pitch quality"
+  },
+  {
+   "added": "observed weather",
+   "model": "multinom_obs_weather",
+   "note": "upper bound"
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "Multiclass log score is the pre-registered loss. || Test multiclass log score multinom minus log5: -0.00223 [-0.00247, -0.00199]; pre-registered minimum effect -0.001.",
+ "weaknesses": "Test seasons 2024-2026 were seen in Phase I. Matchup is known at the start of the PA, so this is not a pre-game forecast. Class order is arbitrary, so the scorer's CRPS column is only indicative. No catcher or umpire. Known defect: suspended games are keyed to their original date in workload, participation and team history, so statistics from the later resumption enter as-of features early (36 of 27,619 games; 7 in validation, 8 in test). The workload leakage check fails on this.",
+ "next_action": "Catcher and umpire effects; pitch-mix interaction.",
+ "run_command": "uv run python -m labs.baseball.phase2.pamodel",
+ "saved_at": "2026-12-15T05:20:51.551216+00:00"
+}

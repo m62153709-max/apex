@@ -1,0 +1,68 @@
+{
+ "id": "MATH-E16",
+ "agent": "apex-mathematics",
+ "sport": "nfl",
+ "title": "Kalman margin rating vs tuned Elo (NFL win probability)",
+ "hypothesis_ids": [
+  "MATH-H03"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3198,
+  "n_val": 1083,
+  "n_test": 1341,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "elo": {
+   "description": "NFL-E01 elo as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "kalman": {
+   "description": "Kalman/Bayesian dynamic margin rating",
+   "complexity": "medium",
+   "params": {
+    "obs_sd": 15.3985,
+    "drift_var_per_day": 0.28526,
+    "season_carry": 1.0,
+    "season_sd": 3.26344,
+    "prior_sd": 0.00376,
+    "cap": 21.0,
+    "val_log_loss": 0.63488
+   }
+  },
+  "elo_platt": {
+   "description": "lab Elo with val-fitted Platt map",
+   "complexity": "low",
+   "params": {}
+  },
+  "kalman_static": {
+   "description": "same filter with no drift or season reversion (static partial pooling)",
+   "complexity": "low",
+   "params": {}
+  }
+ },
+ "baseline": "elo",
+ "primary": "kalman",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline +0.0034 (95% CI -0.0028 to +0.0097); pre-set minimum improvement 0.002.",
+ "weaknesses": "Test blocks already scored for the Elo comparators by the source labs. Gaussian margin assumption; no roster, QB or rest information (same inputs as margin Elo). Kalman tuning budget (continuous optimiser) exceeds the Elo grid search.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.statespace",
+ "ablations": [
+  {
+   "removed": "rating drift and season reversion",
+   "model": "kalman_static",
+   "note": "vs kalman"
+  }
+ ],
+ "saved_at": "2026-12-14T04:44:44.601039+00:00"
+}

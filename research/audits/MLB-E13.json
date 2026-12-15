@@ -1,0 +1,18 @@
+{
+ "id": "MLB-E13",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); suspended-game exclusion analysis (mlb_susp_compare.py). A full scratch rerun with suspended games removed was started but abandoned because machine load made it infeasible.",
+ "checks": [
+  "Own rescoring, test: multinom minus log5 -0.00059 [-0.00075,-0.00042] (date-clustered); widest-cluster CI [-0.00078,-0.00041], Holm over 24 primaries p=0.012.",
+  "By season: 2024 -0.00083, 2025 -0.00050, 2026 -0.00043.",
+  "Suspended-game exclusion (2079 test rows in open windows removed): delta -0.00059 -> -0.00059."
+ ],
+ "issues": [
+  "Pooled gain exceeds the -0.0005 minimum by 0.00009 only; 2026 alone (-0.00043) is below it; about 0.24% of CRPS.",
+  "Author status was Preliminary; downgraded as practically negligible and marginal.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Statistically nonzero, not credible as a material effect.",
+ "audited_at": "2026-12-15"
+}

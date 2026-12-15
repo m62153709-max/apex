@@ -1,0 +1,58 @@
+{
+ "id": "NFL-E20",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 2,
+ "title": "Participation probability p(play)",
+ "hypothesis_ids": [
+  "NFL-H23"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "nflverse snap_counts",
+   "nflverse injuries",
+   "nflverse schedules/games.csv",
+   "nflverse players"
+  ],
+  "n_train": 39740,
+  "n_val": 33923,
+  "n_test": 42286,
+  "train_period": "2013-2017 (walk-forward)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (seasons previously seen by the lab for some targets)"
+ },
+ "models": {
+  "baseline": {
+   "description": "logistic on recent games/snap share and report status",
+   "params": {},
+   "complexity": "low"
+  },
+  "xgb_full": {
+   "description": "xgboost on roles, depth, report and practice status",
+   "params": {},
+   "complexity": "medium"
+  },
+  "xgb_noreport": {
+   "description": "xgboost without injury-report features (early-week forecasts)",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "baseline",
+ "primary": "xgb_full",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference xgb_full minus baseline: -0.0498 [-0.0565,-0.0421], n=42286; minimum effect -0.0050. Report features: xgb_full minus xgb_noreport -0.0751 [-0.0836,-0.0634].",
+ "weaknesses": "Candidates exclude new arrivals with no snap for the team in its last four games. Weather is observed, not forecast. 2025-26 injury rows have no timestamp. Stats are conditional on playing; participation is modelled separately. Quantile-based CRPS (nine levels). Test seasons were partly seen in Phase I.",
+ "next_action": "Archive practice reports with retrieval times.",
+ "run_command": "uv run python -m labs.football.phase2.players",
+ "ablations": [
+  {
+   "removed": "injury report",
+   "model": "xgb_noreport",
+   "note": "compare with xgb_full"
+  }
+ ],
+ "saved_at": "2026-12-15T03:17:19.575569+00:00"
+}

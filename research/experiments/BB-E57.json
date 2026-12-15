@@ -1,0 +1,51 @@
+{
+ "id": "BB-E57",
+ "agent": "basketball",
+ "phase": 3,
+ "workstream": "bb_ncaam",
+ "sport": "ncaam",
+ "title": "NCAAM out-of-era holdout 2008-2010 (single look): frozen filter vs tuned Elo vs Phase I logit",
+ "hypothesis_ids": [
+  "BB-H57"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data ESPN-derived NCAAM 2005-2010 (CC-BY-4.0), never modelled before"
+  ],
+  "n_train": null,
+  "n_val": 0,
+  "n_test": 15634,
+  "train_period": "2006-2007 expanding (heads, Phase I logit)",
+  "val_period": "none",
+  "test_period": "2008-2010",
+  "population": "both teams >=15 games previous season"
+ },
+ "models": {
+  "kf_G0": {
+   "description": "kf_G0",
+   "params": {},
+   "complexity": 5
+  },
+  "elo_tuned_G0": {
+   "description": "elo_tuned_G0",
+   "params": {},
+   "complexity": 5
+  },
+  "phase1_logit_full": {
+   "description": "phase1_logit_full",
+   "params": {},
+   "complexity": 5
+  }
+ },
+ "baseline": "elo_tuned_G0",
+ "primary": "kf_G0",
+ "status": "Preliminary",
+ "interpretation": "Backward-in-time robustness of the frozen specification; second baseline phase1_logit_full in the same file.",
+ "weaknesses": "Hyper-parameters selected on 2017-22 (later era); short in-window training; sparser neutral flags and possession data pre-2011; not prospective.",
+ "next_action": "none",
+ "run_command": "uv run python -m labs.basketball.phase3.ncaam.run_holdout",
+ "n_variants_tried": 669,
+ "selection_data": "seasons 2017-2022; holdout looked at once",
+ "saved_at": "2026-12-15T18:26:45.254040+00:00"
+}

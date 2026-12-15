@@ -1,0 +1,99 @@
+{
+ "id": "BB-E56",
+ "agent": "basketball",
+ "phase": 3,
+ "workstream": "bb_ncaam",
+ "sport": "ncaam",
+ "title": "NCAAM margin distribution: possession model and continuity variants",
+ "hypothesis_ids": [
+  "BB-H52",
+  "BB-H54"
+ ],
+ "task": "quantile",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data ESPN-derived NCAAM schedules/team box (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results)"
+  ],
+  "n_train": null,
+  "n_val": 14173,
+  "n_test": 24535,
+  "train_period": "2013-2019 (+ all earlier seasons; heads refit every season); ratings warm-up 2011-12",
+  "val_period": "2020-2022 (rolling-origin selection 2017-2022)",
+  "test_period": "2023-2027 (previously examined seasons; 2027 partial to 2026-12-13)",
+  "population": "games where both teams played >=15 games the previous season (Phase I Division I proxy)"
+ },
+ "models": {
+  "phase1_ridge_full": {
+   "description": "phase1 ridge full",
+   "params": {},
+   "complexity": 5
+  },
+  "kf_T1v": {
+   "description": "kf T1v",
+   "params": {},
+   "complexity": 5
+  },
+  "kfp_T1v": {
+   "description": "kfp T1v",
+   "params": {},
+   "complexity": 5
+  },
+  "kfc_T1v": {
+   "description": "kfc T1v",
+   "params": {},
+   "complexity": 5
+  }
+ },
+ "baseline": "kf_T1v",
+ "primary": "kfp_T1v",
+ "status": "Preliminary",
+ "interpretation": "Predictive quantiles at 39 levels; CRPS via apex.",
+ "weaknesses": "Previously examined seasons (2023-27 scored in Phase I): not clean evidence. Ratings are not tuned on them but Phase I baselines were. 2027 is partial (early season, large mismatches). No injuries/rosters except the continuity ablation.",
+ "next_action": "see research/reports/bb_ncaam_phase3.md",
+ "run_command": "uv run python -m labs.basketball.phase3.ncaam.run_test",
+ "n_variants_tried": 669,
+ "selection_data": "seasons 2017-2022 only (rolling-origin); test 2023-2027 scored once",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.075,
+  0.1,
+  0.125,
+  0.15,
+  0.175,
+  0.2,
+  0.225,
+  0.25,
+  0.275,
+  0.3,
+  0.325,
+  0.35,
+  0.375,
+  0.4,
+  0.425,
+  0.45,
+  0.475,
+  0.5,
+  0.525,
+  0.55,
+  0.575,
+  0.6,
+  0.625,
+  0.65,
+  0.675,
+  0.7,
+  0.725,
+  0.75,
+  0.775,
+  0.8,
+  0.825,
+  0.85,
+  0.875,
+  0.9,
+  0.925,
+  0.95,
+  0.975
+ ],
+ "saved_at": "2026-12-15T18:26:10.182284+00:00"
+}

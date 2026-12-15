@@ -1,0 +1,19 @@
+{
+ "id": "INT-E03",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; rerun; future-perturbation test on injury features and Elo.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.01437 [-0.01926,-0.00938], p=7.5e-09, Holm-adjusted p=1.4e-07 (week-clustered 3.7e-05), BH q=1.4e-08, over 38 primary tests.",
+  "Seasons better than baseline: 2/2; pre-registered minimum 0.003 met.",
+  "labs/audit/nba.py: over Elo+back-to-back -0.0071 [-0.0102,-0.0040]; over richer context -0.0057; 24 h cutoff -0.0031."
+ ],
+ "issues": [
+  "About half of the lab's -0.0144 is due to a weak Elo baseline.",
+  "Retrospectively compiled archive.",
+  "Only two test seasons."
+ ],
+ "note": "Sign and significance reproduced; archive caveat blocks Validated.",
+ "audited_at": "2026-12-13"
+}

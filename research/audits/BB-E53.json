@@ -1,0 +1,17 @@
+{
+ "id": "BB-E53",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Own rescoring on test (n=24535): primary 'kf_T1v' minus baseline 'kf_G0' +0.00021 [-0.00011,+0.00052] (date-clustered; game-clustered [-0.00012,+0.00053]), p=0.2.",
+  "Pre-registered minimum 0.002: NOT met. Holm over the 9 ncaam primaries: 0.86."
+ ],
+ "issues": [
+  "Test seasons were already examined (Phase I/II); nothing here is clean evidence. Not Validated.",
+  "Phase I baselines were tuned on the seen seasons; filter and Elo hyper-parameters only on 2017-22.",
+  "FROZEN_HASHES.json hashes the shared manifest data/manifests/ncaam.jsonl, which has changed since freezing (append-only shared file); run_holdout.py, evalkit.py, analysis.py and holdout_data.py are not in the hash."
+ ],
+ "note": "Below the pre-registered minimum or interval covers zero; author status confirmed.",
+ "audited_at": "2026-12-15"
+}

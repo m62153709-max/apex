@@ -1,0 +1,136 @@
+{
+ "id": "INT-E01",
+ "agent": "intelligence",
+ "sport": "NFL",
+ "title": "Timestamped injury reports over Elo (home win)",
+ "hypothesis_ids": [
+  "INT-H01",
+  "INT-H02",
+  "INT-H03",
+  "INT-H04"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse injuries",
+   "nflverse snap_counts",
+   "nflverse/nfldata games.csv"
+  ],
+  "n_train": 1602,
+  "n_val": 818,
+  "n_test": 852,
+  "train_period": "2013-2018",
+  "val_period": "2019-2021",
+  "test_period": "2022-2024",
+  "injury_row_audit": {
+   "status_rows": 38887,
+   "no_game_match": 2,
+   "missing_timestamp": 0,
+   "at_or_after_kickoff": 11,
+   "rows_used": 38872
+  }
+ },
+ "models": {
+  "elo": {
+   "description": "linear model on elo, rest",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    }
+   },
+   "complexity": 2
+  },
+  "inj_role": {
+   "description": "linear model on elo, rest, d_qb, d_off, d_def",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    }
+   },
+   "complexity": 5
+  },
+  "inj_fresh": {
+   "description": "linear model on elo, rest, d_qb_fresh, d_off_fresh, d_def_fresh",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    }
+   },
+   "complexity": 5
+  },
+  "inj_qb_only": {
+   "description": "linear model on elo, rest, d_qb_fresh",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    }
+   },
+   "complexity": 3
+  },
+  "inj_nonqb_only": {
+   "description": "linear model on elo, rest, d_off_fresh, d_def_fresh",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    }
+   },
+   "complexity": 4
+  },
+  "inj_counts_unweighted": {
+   "description": "linear model on elo, rest, d_count_out",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    }
+   },
+   "complexity": 3
+  },
+  "market_close_benchmark": {
+   "description": "closing line, benchmark only (never a feature)",
+   "params": {},
+   "complexity": 0
+  }
+ },
+ "baseline": "elo",
+ "primary": "inj_role",
+ "ablations": [
+  {
+   "added": "QB absences",
+   "model": "inj_qb_only",
+   "note": "vs elo"
+  },
+  {
+   "added": "non-QB absences",
+   "model": "inj_nonqb_only",
+   "note": "vs elo"
+  },
+  {
+   "added": "unweighted Out+Doubtful count",
+   "model": "inj_counts_unweighted",
+   "note": "no role weights"
+  },
+  {
+   "removed": "freshness weighting",
+   "model": "inj_fresh",
+   "note": ""
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "see research/reports/intelligence.md",
+ "weaknesses": "date_modified is a last-modified stamp from a retrospective release, not an archived snapshot; IR/PUP players are absent from injury reports; no 2025-26 timestamps; fixed status weights; Elo baseline has no QB rating, weaker than the market.",
+ "next_action": "independent audit; archive live reports prospectively",
+ "run_command": "uv run python -m labs.intelligence.nfl test",
+ "saved_at": "2026-12-14T03:58:10.663657+00:00"
+}

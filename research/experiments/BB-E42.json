@@ -1,0 +1,63 @@
+{
+ "id": "BB-E42",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 3,
+ "title": "NBA total points: possession-based RAPM roster strength vs injury-aware ridge",
+ "hypothesis_ids": [
+  "BB-H-LU4"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data NBA player box/team box/schedules (CC-BY-4.0, ESPN-derived)",
+   "sportsdataverse nba_stats_injury_report (official NBA reports)",
+   "ESPN public scoreboard and game summaries",
+   "sportsdataverse-data espn_nba_pbp stints"
+  ],
+  "n_train": null,
+  "n_val": 3962,
+  "n_test": 3013,
+  "train_period": "2019 onward, walk-forward",
+  "val_period": "2022-2024",
+  "test_period": "2025-2027 (previously examined)",
+  "population": "all NBA games"
+ },
+ "models": {
+  "ridge_E03": {
+   "description": "ridge on BB-E03 total features",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_injury_box": {
+   "description": "ridge on BB-E03 total features + box-score roster sums (injury aware)",
+   "params": {},
+   "complexity": 6
+  },
+  "poss_ridge": {
+   "description": "ridge on BB-E03 total features + box-score roster sums (injury aware) + pace x RAPM off/def",
+   "params": {},
+   "complexity": 6
+  },
+  "poss_bpm": {
+   "description": "ridge on BB-E03 total features + box-score roster sums (injury aware) + pace x RAPM off/def",
+   "params": {},
+   "complexity": 6
+  },
+  "poss_kalman": {
+   "description": "ridge on BB-E03 total features + box-score roster sums (injury aware) + pace x RAPM off/def",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "baseline": "ridge_injury_box",
+ "primary": "poss_bpm",
+ "status": "Inconclusive",
+ "interpretation": "poss_bpm minus ridge_injury_box: -0.01348 [-0.03509, +0.00903] (min 0.03); vs BB-E03 ridge -0.10354 [-0.15292, -0.05021].",
+ "weaknesses": "Previously examined test seasons; n_variants_tried=5; selection on validation 2022-2024; lineup pace effects not modelled (team pace from rolling efficiency features).",
+ "next_action": "Audit if any gain.",
+ "run_command": "uv run python -m labs.basketball.phase3.lineup.exp_total",
+ "n_variants_tried": 5,
+ "selection_data": "validation 2022-2024",
+ "saved_at": "2026-12-15T13:46:21.266988+00:00"
+}

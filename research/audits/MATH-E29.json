@@ -1,0 +1,16 @@
+{
+ "id": "MATH-E29",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Own log-loss rescoring; ATP perturbation and reproduction test (saved p reproduced exactly).",
+ "checks": [
+  "kf_dyn - Elo -0.00021 [-0.00067,+0.00026]; minimum 0.001, upper bound on the gain about 0.0007.",
+  "Elo and filter log-likelihoods on train+val: 33486.5 vs 33485.4."
+ ],
+ "issues": [
+  "No surface information and no existing APEX tennis model in this comparison.",
+  "All test seasons previously examined; no fresh holdout, so nothing can be Validated."
+ ],
+ "note": "Null, replicated.",
+ "audited_at": "2026-12-15"
+}

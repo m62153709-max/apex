@@ -1,0 +1,20 @@
+{
+ "id": "BB-E15",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; rerun; future-perturbation tests (bb_leak.py); own stronger baselines (bb_baseline.py); for E09/E10/E15/E17/E18 an independent reimplementation (bb_replicate.py).",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.17364 [-0.19235,-0.15733], date-clustered p=3.6e-81; Holm over the 34 batch-one primaries p=1.1e-79 (week-clustered 2.3e-31).",
+  "Against the auditor's stronger simple baseline (teammate availability added): -0.10077 [-0.11289,-0.08994]; pre-registered minimum 0.1 met.",
+  "Independent reimplementation, boosted-with-absences minus simple: -0.12248 [-0.14379,-0.10641]."
+ ],
+ "issues": [
+  "The lab baseline ignores teammate absences, so part of the headline gain is information, not modelling.",
+  "Test seasons had been seen by earlier APEX work; no clean holdout.",
+  "Injury reports are a retrospective archive; publication times cannot be proven.",
+  "apex.metrics.quantile_crps_each weights unequal quantile levels equally, so the lab's CRPS is not CRPS; the figures above use proper level weights."
+ ],
+ "note": "Effect holds against a fairer baseline, smaller than claimed. Not Validated: no fresh holdout.",
+ "audited_at": "2026-12-15"
+}

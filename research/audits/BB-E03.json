@@ -1,0 +1,17 @@
+{
+ "id": "BB-E03",
+ "status": "Validated",
+ "replicated": true,
+ "method": "Code review; full basketball pipeline rerun from raw; future-perturbation tests on ratings, schedule and availability features (no earlier row changed).",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.24756 [-0.30684,-0.18572], p=2.5e-15, Holm-adjusted p=6.6e-14 (week-clustered 2.7e-13), BH q=7.4e-15, over 38 primary tests.",
+  "Seasons better than baseline: 5/5; pre-registered minimum 0.1 met.",
+  "labs/audit/others.py: own pace/efficiency features over rolling-10 totals -0.192 [-0.248,-0.135], all 5 seasons."
+ ],
+ "issues": [
+  "Baseline (team rolling-10) is simple."
+ ],
+ "note": "Validated for the stated baseline.",
+ "audited_at": "2026-12-13"
+}

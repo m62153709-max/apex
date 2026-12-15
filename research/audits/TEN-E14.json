@@ -1,0 +1,17 @@
+{
+ "id": "TEN-E14",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun; same-information lookup baseline for E13-E16 (ten_baseline.py).",
+ "checks": [
+  "Lab module not rerun by the auditor (code review and rescoring only).",
+  "Own rescoring on test: primary-baseline -0.03211 [-0.04247,-0.02219], date-clustered p=6.4e-10; Holm over the 34 batch-one primaries p=1.4e-08 (week-clustered 1.8e-08).",
+  "Against a lookup baseline given the same win probability and serve level: -0.01135 [-0.01942,-0.00320]."
+ ],
+ "issues": [
+  "The pre-registered baseline lacked the primary's win probability and serve strengths; the headline gain is mostly that information.",
+  "Test seasons had been seen by earlier APEX work; no clean holdout."
+ ],
+ "note": "A small gain survives, below the pre-registered minimum.",
+ "audited_at": "2026-12-15"
+}

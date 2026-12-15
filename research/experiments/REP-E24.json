@@ -1,0 +1,73 @@
+{
+ "id": "REP-E24",
+ "agent": "replication-b",
+ "phase": 2,
+ "sport": "tennis",
+ "title": "Replication of Angelini et al. (2022): games-weighted Elo vs Elo",
+ "hypothesis_ids": [],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP match files (data/raw/tennis/tmlweb), non-commercial research use"
+  ],
+  "n_train": 16196,
+  "n_val": 20862,
+  "n_test": 14716,
+  "train_period": "2005-07 to 2011",
+  "val_period": "2012-2020",
+  "test_period": "2021-2026"
+ },
+ "models": {
+  "elo": {
+   "description": "Elo with K=250/(N+5)^0.4",
+   "params": {},
+   "complexity": 1
+  },
+  "welo_games": {
+   "description": "update times games share",
+   "params": {},
+   "complexity": 1
+  },
+  "welo_sets": {
+   "description": "update times sets share",
+   "params": {},
+   "complexity": 1
+  },
+  "elo_smallk": {
+   "description": "Elo with K scaled by mean games share",
+   "params": {
+    "mult": 0.6182486082404542
+   },
+   "complexity": 1
+  },
+  "elo_tunedk": {
+   "description": "Elo with K multiplier tuned 2005-2011",
+   "params": {
+    "mult": 0.6
+   },
+   "complexity": 1
+  },
+  "welo_tunedk": {
+   "description": "WElo with K multiplier tuned 2005-2011",
+   "params": {
+    "effective": 0.5
+   },
+   "complexity": 1
+  }
+ },
+ "baseline": "elo",
+ "primary": "welo_games",
+ "status": "Preliminary",
+ "interpretation": "Games-weighted Elo beats Elo at K=250/(N+5)^0.4, but plain Elo with a smaller K gains as much; no detectable scoreline information. See research/replications/LIT-069.md.",
+ "weaknesses": "Source is TML not tennis-data.co.uk (403); player i for accuracy is the better-ranked player, not the B365 favourite; >=10 match filter uses the whole sample as the published package does.",
+ "next_action": "Audit.",
+ "run_command": "uv run python -m labs.replication.b.tennis",
+ "ablations": [
+  {
+   "removed": "scoreline weighting (same mean step)",
+   "model": "elo_smallk",
+   "note": "isolates scoreline information from a smaller K"
+  }
+ ],
+ "saved_at": "2026-12-14T22:37:00.914810+00:00"
+}

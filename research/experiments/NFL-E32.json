@@ -1,0 +1,67 @@
+{
+ "id": "NFL-E32",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Equal-effort wide-grid QB-aware Elo vs Phase I/II QB Elo",
+ "hypothesis_ids": [
+  "NFL-H25"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse games 1999-2026 (market columns dropped)",
+   "nflverse pbp 2006-2026",
+   "players (draft pick)"
+  ],
+  "n_train": 3200,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 (filter burn-in 1999-2005)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined seasons)"
+ },
+ "models": {
+  "elo_qb": {
+   "description": "Phase I QB Elo (NFL-E04, nfl-gamemodel-v1.0 family)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "qbelo_tuned": {
+   "description": "Phase II tuned QB Elo (NFL-E10)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "elo_wide": {
+   "description": "QB-aware Elo, wide grid, 654 evaluations, tuned 2008-2017",
+   "params": {
+    "k": 18,
+    "hfa": 60,
+    "carry": 0.6,
+    "c": 400,
+    "clev": 300,
+    "beta": 0.05,
+    "qb_hl": 2000,
+    "qb_k": 250,
+    "qb_prior": -0.1,
+    "draft": 0.0,
+    "rest": 5,
+    "hfa_lr": 0.0,
+    "playoff": 0.85,
+    "mov": true
+   },
+   "complexity": "medium"
+  }
+ },
+ "baseline": "qbelo_tuned",
+ "primary": "elo_wide",
+ "status": "Inconclusive",
+ "interpretation": "Test log-loss difference elo_wide minus qbelo_tuned: -0.0016 [-0.0083,+0.0049], season-week cluster bootstrap, n=1341; minimum effect -0.003; MDE(80%) 0.0094. vs Phase I elo_qb: +0.0010 [-0.0069,+0.0089]. Edge params at natural zero: draft, hfa_lr; qb_hl flat out to 2000.",
+ "weaknesses": "Seen test seasons 2022-26; oracle starting QB unless stated; observed weather; parameters frozen at 2006-2017 (no refit), type-II ML by L-BFGS with finite differences; MDE reported in interpretation.",
+ "next_action": "Independent audit; no prospective proposal unless a primary clears its minimum.",
+ "run_command": "uv run python -m labs.football.phase3.team.final",
+ "n_variants_tried": 32,
+ "selection_data": "validation 2018-2021 only; parameters frozen at <=2017 fits; test run once",
+ "minimum_effect": "-0.003",
+ "saved_at": "2026-12-15T22:56:14.735534+00:00"
+}

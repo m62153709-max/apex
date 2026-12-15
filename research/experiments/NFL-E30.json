@@ -1,0 +1,55 @@
+{
+ "id": "NFL-E30",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Unconditional workload distributions: p(play) mixture",
+ "hypothesis_ids": [
+  "NFL-H30"
+ ],
+ "task": "quantile",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "dataset": {
+  "sources": [
+   "nflverse"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 103174,
+  "train_period": "2013-(s-1)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined)",
+  "selection_data": "validation 2018-2021"
+ },
+ "models": {
+  "tuned": {
+   "description": "Phase III tuned baseline: wide half-life grid, absence renormalisation, own/opponent volume blend",
+   "params": {},
+   "complexity": "medium"
+  },
+  "structural": {
+   "description": "team-game generative simulation (see prereg)",
+   "params": {},
+   "complexity": "high"
+  }
+ },
+ "baseline": "tuned",
+ "primary": "structural",
+ "status": "Inconclusive",
+ "interpretation": "Unconditional (point mass at zero via Phase II p(play), n=103174), standardised CRPS tuned 0.2975, structural 0.2975; difference -0.0001 [-0.0019,+0.0021] (minimum -0.0030). Per stat: carries +0.0016, rec -0.0003, rec_yds -0.0001, rush_yds +0.0013, targets -0.0014. The Phase II unconditional predictions were not saved, so that comparator is absent.",
+ "weaknesses": "Test seasons 2022-2026 are previously examined (seen in Phase I and II); selection used 2018-2021 only (sf in {0.15,0}; baseline coordinate descent). 2026 week 14 excluded (frozen raw files lack week-14 snaps; 402 rows mislabelled did-not-play). Candidates exclude new arrivals without a snap in the team's last four games (as Phase II). Weather is observed wind/dome/cold, no precipitation. Yardage per event is iid given player mean (no player-specific boom/bust beyond the mean tilt). QB passing yards and receiver yards are simulated separately (shared volume only), not constrained to sum. Phase II p(play) is reused. n_variants_tried=428. Players' p(play) from final Friday report, not gameday inactives.",
+ "next_action": "Report with E23-E27.",
+ "run_command": "uv run python -m labs.football.phase3.workload.experiments",
+ "n_variants_tried": 428,
+ "saved_at": "2026-12-15T17:32:15.120931+00:00"
+}

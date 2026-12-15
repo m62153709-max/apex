@@ -1,0 +1,488 @@
+[
+ {
+  "tour": "atp",
+  "year": 2000,
+  "tml_rows": 3340,
+  "mirror_rows": 3340,
+  "matched": 3273,
+  "score_agreement": 0.9924,
+  "serve_points_agreement": 0.9947
+ },
+ {
+  "tour": "atp",
+  "year": 2001,
+  "tml_rows": 3269,
+  "mirror_rows": 3265,
+  "matched": 3226,
+  "score_agreement": 0.9919,
+  "serve_points_agreement": 0.9948
+ },
+ {
+  "tour": "atp",
+  "year": 2002,
+  "tml_rows": 3172,
+  "mirror_rows": 3172,
+  "matched": 3144,
+  "score_agreement": 0.9917,
+  "serve_points_agreement": 0.9942
+ },
+ {
+  "tour": "atp",
+  "year": 2003,
+  "tml_rows": 3174,
+  "mirror_rows": 3174,
+  "matched": 3140,
+  "score_agreement": 0.9936,
+  "serve_points_agreement": 0.9953
+ },
+ {
+  "tour": "atp",
+  "year": 2004,
+  "tml_rows": 3258,
+  "mirror_rows": 3258,
+  "matched": 3226,
+  "score_agreement": 0.9941,
+  "serve_points_agreement": 0.9965
+ },
+ {
+  "tour": "atp",
+  "year": 2005,
+  "tml_rows": 3225,
+  "mirror_rows": 3226,
+  "matched": 3202,
+  "score_agreement": 0.9963,
+  "serve_points_agreement": 0.9961
+ },
+ {
+  "tour": "atp",
+  "year": 2006,
+  "tml_rows": 3229,
+  "mirror_rows": 3229,
+  "matched": 3195,
+  "score_agreement": 0.995,
+  "serve_points_agreement": 0.9965
+ },
+ {
+  "tour": "atp",
+  "year": 2007,
+  "tml_rows": 3153,
+  "mirror_rows": 3153,
+  "matched": 3118,
+  "score_agreement": 0.9917,
+  "serve_points_agreement": 0.996
+ },
+ {
+  "tour": "atp",
+  "year": 2008,
+  "tml_rows": 3094,
+  "mirror_rows": 3094,
+  "matched": 3065,
+  "score_agreement": 0.9941,
+  "serve_points_agreement": 0.9952
+ },
+ {
+  "tour": "atp",
+  "year": 2009,
+  "tml_rows": 3046,
+  "mirror_rows": 3046,
+  "matched": 2986,
+  "score_agreement": 0.995,
+  "serve_points_agreement": 0.9954
+ },
+ {
+  "tour": "atp",
+  "year": 2010,
+  "tml_rows": 2987,
+  "mirror_rows": 2987,
+  "matched": 2932,
+  "score_agreement": 0.9993,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "atp",
+  "year": 2011,
+  "tml_rows": 2971,
+  "mirror_rows": 2971,
+  "matched": 2897,
+  "score_agreement": 0.9997,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "atp",
+  "year": 2012,
+  "tml_rows": 2969,
+  "mirror_rows": 2969,
+  "matched": 2856,
+  "score_agreement": 0.9993,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "atp",
+  "year": 2013,
+  "tml_rows": 2918,
+  "mirror_rows": 2918,
+  "matched": 2831,
+  "score_agreement": 0.9986,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "atp",
+  "year": 2014,
+  "tml_rows": 2872,
+  "mirror_rows": 2874,
+  "matched": 2730,
+  "score_agreement": 0.9985,
+  "serve_points_agreement": 0.9996
+ },
+ {
+  "tour": "atp",
+  "year": 2015,
+  "tml_rows": 2909,
+  "mirror_rows": 2908,
+  "matched": 2801,
+  "score_agreement": 0.9993,
+  "serve_points_agreement": 0.9964
+ },
+ {
+  "tour": "atp",
+  "year": 2016,
+  "tml_rows": 2924,
+  "mirror_rows": 2897,
+  "matched": 2754,
+  "score_agreement": 0.9946,
+  "serve_points_agreement": 0.9996
+ },
+ {
+  "tour": "atp",
+  "year": 2017,
+  "tml_rows": 2890,
+  "mirror_rows": 2870,
+  "matched": 2764,
+  "score_agreement": 0.9931,
+  "serve_points_agreement": 0.9996
+ },
+ {
+  "tour": "atp",
+  "year": 2018,
+  "tml_rows": 2893,
+  "mirror_rows": 2864,
+  "matched": 2787,
+  "score_agreement": 0.995,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "atp",
+  "year": 2019,
+  "tml_rows": 2787,
+  "mirror_rows": 2787,
+  "matched": 2711,
+  "score_agreement": 0.9956,
+  "serve_points_agreement": 0.9826
+ },
+ {
+  "tour": "atp",
+  "year": 2020,
+  "tml_rows": 1455,
+  "mirror_rows": 1452,
+  "matched": 1402,
+  "score_agreement": 0.9907,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "atp",
+  "year": 2021,
+  "tml_rows": 2703,
+  "mirror_rows": 2703,
+  "matched": 2598,
+  "score_agreement": 0.9877,
+  "serve_points_agreement": 0.994
+ },
+ {
+  "tour": "atp",
+  "year": 2022,
+  "tml_rows": 2880,
+  "mirror_rows": 2880,
+  "matched": 2747,
+  "score_agreement": 0.9964,
+  "serve_points_agreement": 0.9992
+ },
+ {
+  "tour": "atp",
+  "year": 2023,
+  "tml_rows": 2966,
+  "mirror_rows": 2957,
+  "matched": 2828,
+  "score_agreement": 0.994,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "atp",
+  "year": 2024,
+  "tml_rows": 3049,
+  "mirror_rows": 3049,
+  "matched": 2942,
+  "score_agreement": 0.9874,
+  "serve_points_agreement": 0.9979
+ },
+ {
+  "tour": "atp",
+  "year": 2025,
+  "tml_rows": 2908,
+  "mirror_rows": 2908,
+  "matched": 2758,
+  "score_agreement": 0.9884,
+  "serve_points_agreement": 0.9933
+ },
+ {
+  "tour": "atp",
+  "year": 2026,
+  "tml_rows": 2797,
+  "mirror_rows": 1433,
+  "matched": 1268,
+  "score_agreement": 0.9905,
+  "serve_points_agreement": 0.9776
+ },
+ {
+  "tour": "wta",
+  "year": 2000,
+  "tml_rows": 2324,
+  "mirror_rows": 2848,
+  "matched": 2324,
+  "score_agreement": 0.9923,
+  "serve_points_agreement": NaN
+ },
+ {
+  "tour": "wta",
+  "year": 2001,
+  "tml_rows": 2849,
+  "mirror_rows": 3045,
+  "matched": 2849,
+  "score_agreement": 0.9947,
+  "serve_points_agreement": NaN
+ },
+ {
+  "tour": "wta",
+  "year": 2002,
+  "tml_rows": 2878,
+  "mirror_rows": 3077,
+  "matched": 2878,
+  "score_agreement": 0.9892,
+  "serve_points_agreement": NaN
+ },
+ {
+  "tour": "wta",
+  "year": 2003,
+  "tml_rows": 2684,
+  "mirror_rows": 2881,
+  "matched": 2684,
+  "score_agreement": 0.9914,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "wta",
+  "year": 2004,
+  "tml_rows": 2778,
+  "mirror_rows": 2778,
+  "matched": 2778,
+  "score_agreement": 0.9946,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "wta",
+  "year": 2005,
+  "tml_rows": 2818,
+  "mirror_rows": 2818,
+  "matched": 2818,
+  "score_agreement": 0.9947,
+  "serve_points_agreement": 0.9945
+ },
+ {
+  "tour": "wta",
+  "year": 2006,
+  "tml_rows": 2756,
+  "mirror_rows": 2756,
+  "matched": 2756,
+  "score_agreement": 0.9895,
+  "serve_points_agreement": 0.9863
+ },
+ {
+  "tour": "wta",
+  "year": 2007,
+  "tml_rows": 2773,
+  "mirror_rows": 2743,
+  "matched": 2743,
+  "score_agreement": 0.9905,
+  "serve_points_agreement": 0.9892
+ },
+ {
+  "tour": "wta",
+  "year": 2008,
+  "tml_rows": 2764,
+  "mirror_rows": 2764,
+  "matched": 2764,
+  "score_agreement": 0.9953,
+  "serve_points_agreement": 0.9943
+ },
+ {
+  "tour": "wta",
+  "year": 2009,
+  "tml_rows": 2699,
+  "mirror_rows": 2699,
+  "matched": 2699,
+  "score_agreement": 0.9981,
+  "serve_points_agreement": 0.9991
+ },
+ {
+  "tour": "wta",
+  "year": 2010,
+  "tml_rows": 2750,
+  "mirror_rows": 2750,
+  "matched": 2750,
+  "score_agreement": 0.9982,
+  "serve_points_agreement": 0.9981
+ },
+ {
+  "tour": "wta",
+  "year": 2011,
+  "tml_rows": 2780,
+  "mirror_rows": 2780,
+  "matched": 2780,
+  "score_agreement": 0.9978,
+  "serve_points_agreement": 0.9976
+ },
+ {
+  "tour": "wta",
+  "year": 2012,
+  "tml_rows": 2835,
+  "mirror_rows": 2835,
+  "matched": 2835,
+  "score_agreement": 0.9989,
+  "serve_points_agreement": 0.9995
+ },
+ {
+  "tour": "wta",
+  "year": 2013,
+  "tml_rows": 2686,
+  "mirror_rows": 2686,
+  "matched": 2686,
+  "score_agreement": 0.9974,
+  "serve_points_agreement": 0.9995
+ },
+ {
+  "tour": "wta",
+  "year": 2014,
+  "tml_rows": 2758,
+  "mirror_rows": 2758,
+  "matched": 2758,
+  "score_agreement": 0.9975,
+  "serve_points_agreement": 0.9959
+ },
+ {
+  "tour": "wta",
+  "year": 2015,
+  "tml_rows": 2620,
+  "mirror_rows": 2620,
+  "matched": 2620,
+  "score_agreement": 0.9977,
+  "serve_points_agreement": 0.5318
+ },
+ {
+  "tour": "wta",
+  "year": 2016,
+  "tml_rows": 2909,
+  "mirror_rows": 2909,
+  "matched": 2909,
+  "score_agreement": 0.9962,
+  "serve_points_agreement": 0.9971
+ },
+ {
+  "tour": "wta",
+  "year": 2017,
+  "tml_rows": 2815,
+  "mirror_rows": 2846,
+  "matched": 2815,
+  "score_agreement": 0.9972,
+  "serve_points_agreement": 0.9968
+ },
+ {
+  "tour": "wta",
+  "year": 2018,
+  "tml_rows": 2741,
+  "mirror_rows": 2741,
+  "matched": 2739,
+  "score_agreement": 0.9978,
+  "serve_points_agreement": 0.9978
+ },
+ {
+  "tour": "wta",
+  "year": 2019,
+  "tml_rows": 2721,
+  "mirror_rows": 2721,
+  "matched": 2712,
+  "score_agreement": 0.9952,
+  "serve_points_agreement": 0.9951
+ },
+ {
+  "tour": "wta",
+  "year": 2020,
+  "tml_rows": 1268,
+  "mirror_rows": 1268,
+  "matched": 1266,
+  "score_agreement": 1.0,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "wta",
+  "year": 2021,
+  "tml_rows": 2575,
+  "mirror_rows": 2575,
+  "matched": 2555,
+  "score_agreement": 0.9973,
+  "serve_points_agreement": 0.9984
+ },
+ {
+  "tour": "wta",
+  "year": 2022,
+  "tml_rows": 2575,
+  "mirror_rows": 2574,
+  "matched": 2537,
+  "score_agreement": 0.998,
+  "serve_points_agreement": 0.9889
+ },
+ {
+  "tour": "wta",
+  "year": 2023,
+  "tml_rows": 2791,
+  "mirror_rows": 2790,
+  "matched": 2716,
+  "score_agreement": 0.9982,
+  "serve_points_agreement": 0.9992
+ },
+ {
+  "tour": "wta",
+  "year": 2024,
+  "tml_rows": 2637,
+  "mirror_rows": 2667,
+  "matched": 2576,
+  "score_agreement": 0.9996,
+  "serve_points_agreement": 1.0
+ },
+ {
+  "tour": "wta",
+  "year": 2025,
+  "tml_rows": 2609,
+  "mirror_rows": 2782,
+  "matched": 2562,
+  "score_agreement": 0.9949,
+  "serve_points_agreement": 0.9883
+ },
+ {
+  "tour": "wta",
+  "year": 2026,
+  "tml_rows": 2563,
+  "mirror_rows": 1286,
+  "matched": 1246,
+  "score_agreement": 0.988,
+  "serve_points_agreement": 0.9862
+ }
+]

@@ -1,0 +1,65 @@
+{
+ "id": "MATH-E13",
+ "agent": "apex-mathematics",
+ "sport": "mlb",
+ "title": "MLB ensemble of 6 lab win models",
+ "hypothesis_ids": [
+  "MATH-H02"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 13025,
+  "n_val": 4853,
+  "n_test": 7280,
+  "train_period": "2016-2021 (2015 warm-up)",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026"
+ },
+ "models": {
+  "lab_primary": {
+   "description": "MLB-E01:logit_full as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "log_pool": {
+   "description": "log-opinion pool, val-fitted non-negative weights",
+   "complexity": "medium",
+   "params": {
+    "weights": {
+     "MLB-E01:elo": 0.1098,
+     "MLB-E01:prev_record": 0.0,
+     "MLB-E01:std_record": 0.0,
+     "MLB-E01:elo_sp": 0.0,
+     "MLB-E01:logit_full": 0.7212,
+     "MLB-E01:gbm_full": 0.1807
+    }
+   }
+  },
+  "stack": {
+   "description": "logistic stacking C=1",
+   "complexity": "medium",
+   "params": {
+    "coef": {
+     "MLB-E01:elo": 0.1871,
+     "MLB-E01:prev_record": -0.1819,
+     "MLB-E01:std_record": -0.0354,
+     "MLB-E01:elo_sp": -0.1461,
+     "MLB-E01:logit_full": 0.8567,
+     "MLB-E01:gbm_full": 0.2679
+    }
+   }
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "log_pool",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline +0.0001 (95% CI -0.0002 to +0.0003); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:48.163874+00:00"
+}

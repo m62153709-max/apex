@@ -1,0 +1,18 @@
+{
+ "id": "BB-E02",
+ "status": "Validated",
+ "replicated": true,
+ "method": "Code review; full basketball pipeline rerun from raw; future-perturbation tests on ratings, schedule and availability features (no earlier row changed).",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.09274 [-0.12566,-0.06037], p=3e-08, Holm-adjusted p=5.1e-07 (week-clustered 3.5e-06), BH q=5.2e-08, over 38 primary tests.",
+  "Seasons better than baseline: 5/5; pre-registered minimum 0.05 met.",
+  "Own reimplementation: margin CRPS -0.088 [-0.115,-0.062]; -0.083 against Elo+trailing home advantage; better in all 5 seasons."
+ ],
+ "issues": [
+  "elo_linear baseline carries +0.7 pt home bias; the gain nevertheless persists against a drift-adaptive baseline.",
+  "No injury input."
+ ],
+ "note": "Validated.",
+ "audited_at": "2026-12-13"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "MLB-E15",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); suspended-game exclusion analysis (mlb_susp_compare.py). A full scratch rerun with suspended games removed was started but abandoned because machine load made it infeasible.",
+ "checks": [
+  "Own rescoring, test: multinom minus log5 -0.00223 [-0.00246,-0.00201] (date-clustered); widest-cluster CI [-0.00254,-0.00194], Holm over 24 primaries p=0.012.",
+  "By season: 2024 -0.00246, 2025 -0.00200, 2026 -0.00223.",
+  "Suspended-game exclusion (8946 test rows in open windows removed): delta -0.00223 -> -0.00222.",
+  "Own multiclass log score used (the central CRPS column is over an arbitrary class order)."
+ ],
+ "issues": [
+  "Matchup is known at the start of the PA: not a pre-game forecast.",
+  "Gain over tuned log5 is small (0.16% of log score).",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Reproduced; survives the suspended-game exclusion.",
+ "audited_at": "2026-12-15"
+}

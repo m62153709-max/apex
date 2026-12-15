@@ -1,0 +1,20 @@
+{
+ "id": "MLB-E20",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions; pytest of tests/test_mlb_suspended.py (3 pass); suspended-gid check of saved predictions; Phase II vs corrected prediction comparison; MLB-E25 filter future-perturbation test (mlb_dyn_leak.py, filter re-run); log5 recalibration baseline. The Phase II pipelines on corrected tables (E20-E24) and the MLB-E25 fixed-effect fits were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=14559: multinom_lineup minus rate_x_bf -0.02499 [-0.03108,-0.01887] (day-clustered); CIs by cluster: day -0.03108..-0.01887, week -0.03086..-0.01898, game -0.03113..-0.01889; widest [-0.03113,-0.01887].",
+  "By season: 2024 -0.02288, 2025 -0.02383, 2026 -0.02826.",
+  "Holm within MLB (widest-cluster p 0.0005): adjusted 0.0025.",
+  "Phase II vs corrected predictions on common test events (mlb_compare.json): all rows' probabilities differ slightly (models are refitted on the shortened tables; mean abs change 1e-4..1e-3, 0.017 for the Monte-Carlo simulation pmf), no test event of any suspended gid remains in any E20-E25 file (36 suspended gids, 0 rows).",
+  "tests/test_mlb_suspended.py: 3 passed in 12 s (corrected tables contain no suspended gid; scrambling every outcome with true date after the cut leaves earlier workload/participation features byte-identical; the uncorrected pipeline does change, so the test has power).",
+  "Corrected-table delta matches the Phase II value for E08 to within 0.0004 (Phase II audit status Replicated)."
+ ],
+ "issues": [
+  "Test seasons 2024-26 seen in Phase I/II.",
+  "Headline gain mostly the batters-faced model plus lineup (Phase II decomposition); the PA model itself is not significantly better than tuned log5 on the same lineup."
+ ],
+ "note": "Phase II result reproduces on the corrected tables; the suspended-game defect does not matter for these results.",
+ "audited_at": "2026-12-15"
+}

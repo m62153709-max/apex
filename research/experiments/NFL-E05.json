@@ -1,0 +1,112 @@
+{
+ "id": "NFL-E05",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Home margin distribution (Gaussian)",
+ "hypothesis_ids": [
+  "NFL-H11"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3204,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "constant": {
+   "description": "prior-season mean home margin, Gaussian",
+   "params": {},
+   "complexity": "low"
+  },
+  "ridge_margin": {
+   "description": "walk-forward ridge on margin",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "market": {
+   "description": "BENCHMARK ONLY: closing spread with prior-season residual sd",
+   "params": {},
+   "complexity": "low"
+  },
+  "ridge_no_epa": {
+   "description": "walk-forward ridge on margin",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "ridge_no_qb": {
+   "description": "walk-forward ridge on margin",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "ridge_no_rest": {
+   "description": "walk-forward ridge on margin",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "ridge_no_travel": {
+   "description": "walk-forward ridge on margin",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "ridge_no_weather": {
+   "description": "walk-forward ridge on margin",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  }
+ },
+ "baseline": "constant",
+ "primary": "ridge_margin",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference ridge_margin minus constant: -0.7207 [95% CI -0.8806, -0.5563], n=1345; pre-registered minimum effect -0.2. Status assigned by rule: Preliminary. CRPS change vs ridge_margin when removed: ridge_no_epa +0.0014 [-0.0214,+0.0241]; ridge_no_qb +0.0713 [+0.0241,+0.1200]; ridge_no_rest +0.0131 [-0.0004,+0.0274]; ridge_no_travel -0.0018 [-0.0066,+0.0030]; ridge_no_weather -0.0006 [-0.0086,+0.0076]. Closing spread: market -0.1287 [-0.2072,-0.0521]. Separate discrete metric (test): key-number minus discretised Gaussian CRPS -0.0282 [-0.0455,-0.0106], exact-margin log score -0.1370 [-0.1637,-0.1103].",
+ "weaknesses": "Starting QB and temperature/wind come from the final schedule file (observed, not forecast). No injury information beyond the starting QB. About five test seasons; games on one day are clustered. Hyperparameters tuned on one 4-season validation window. Constant sigma.",
+ "next_action": "Audit; model heteroskedasticity.",
+ "run_command": "uv run python -m labs.football.games",
+ "ablations": [
+  {
+   "removed": "epa",
+   "model": "ridge_no_epa",
+   "note": "CRPS change when group removed"
+  },
+  {
+   "removed": "qb",
+   "model": "ridge_no_qb",
+   "note": "CRPS change when group removed"
+  },
+  {
+   "removed": "rest",
+   "model": "ridge_no_rest",
+   "note": "CRPS change when group removed"
+  },
+  {
+   "removed": "travel",
+   "model": "ridge_no_travel",
+   "note": "CRPS change when group removed"
+  },
+  {
+   "removed": "weather",
+   "model": "ridge_no_weather",
+   "note": "CRPS change when group removed"
+  }
+ ],
+ "saved_at": "2026-12-14T03:56:42.724363+00:00"
+}

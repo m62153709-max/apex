@@ -1,0 +1,171 @@
+[
+ {
+  "id": "MATH-H01",
+  "title": "Post-hoc recalibration improves the labs' primary win models",
+  "sport": "all",
+  "mechanism": "Residual miscalibration on val persists",
+  "method": "Platt fitted on val (isotonic/beta secondary)",
+  "null": "No log-loss change",
+  "confounders": "Calibration drift; model refits",
+  "metrics": "log loss",
+  "min_effect": "0.002",
+  "status": "Inconclusive",
+  "experiments": [
+   "MATH-E01",
+   "MATH-E02",
+   "MATH-E03",
+   "MATH-E04",
+   "MATH-E05",
+   "MATH-E06",
+   "MATH-E07",
+   "MATH-E08",
+   "MATH-E09"
+  ],
+  "finding": "MATH-E01 nba -0.0007 [-0.0025, +0.0011] (Inconclusive); MATH-E02 ncaam -0.0000 [-0.0003, +0.0003] (Rejected); MATH-E03 nba +0.0001 [-0.0002, +0.0004] (Rejected); MATH-E04 nfl +0.0015 [-0.0027, +0.0055] (Rejected); MATH-E05 mlb -0.0000 [-0.0003, +0.0003] (Rejected); MATH-E06 tennis -0.0008 [-0.0014, -0.0001] (Rejected); MATH-E07 tennis -0.0000 [-0.0000, +0.0000] (Rejected); MATH-E08 NFL +0.0117 [+0.0032, +0.0202] (Rejected); MATH-E09 NBA +0.0016 [+0.0002, +0.0031] (Rejected)",
+  "literature": [],
+  "replication": "Independent audit; further test seasons.",
+  "data": "Saved lab predictions, nflverse, sportsdataverse, tennis/MLB lab features"
+ },
+ {
+  "id": "MATH-H02",
+  "title": "Ensembling lab win models beats each primary",
+  "sport": "all",
+  "mechanism": "Partly independent errors",
+  "method": "Log-opinion pool fitted on val (stacking secondary)",
+  "null": "No log-loss change",
+  "confounders": "Highly correlated members",
+  "metrics": "log loss",
+  "min_effect": "0.002",
+  "status": "Inconclusive",
+  "experiments": [
+   "MATH-E10",
+   "MATH-E11",
+   "MATH-E12",
+   "MATH-E13",
+   "MATH-E14",
+   "MATH-E15"
+  ],
+  "finding": "MATH-E10 nba -0.0005 [-0.0024, +0.0013] (Inconclusive); MATH-E11 ncaam -0.0001 [-0.0004, +0.0002] (Rejected); MATH-E12 nfl +0.0025 [-0.0020, +0.0069] (Rejected); MATH-E13 mlb +0.0001 [-0.0002, +0.0003] (Rejected); MATH-E14 tennis -0.0014 [-0.0025, -0.0004] (Inconclusive); MATH-E15 tennis -0.0012 [-0.0021, -0.0003] (Inconclusive)",
+  "literature": [],
+  "replication": "Independent audit; further test seasons.",
+  "data": "Saved lab predictions, nflverse, sportsdataverse, tennis/MLB lab features"
+ },
+ {
+  "id": "MATH-H03",
+  "title": "A Kalman margin rating beats tuned Elo",
+  "sport": "nfl,nba",
+  "mechanism": "Explicit uncertainty sets adaptive update size",
+  "method": "Kalman filter tuned on val",
+  "null": "Same loss as tuned Elo",
+  "confounders": "Tuning budget asymmetry",
+  "metrics": "log loss, CRPS",
+  "min_effect": "0.002 / 0.05 pts",
+  "status": "Inconclusive",
+  "experiments": [
+   "MATH-E16",
+   "MATH-E17",
+   "MATH-E18",
+   "MATH-E19"
+  ],
+  "finding": "MATH-E16 nfl +0.0034 [-0.0028, +0.0097] (Rejected); MATH-E17 nfl +0.1114 [+0.0300, +0.1915] (Rejected); MATH-E18 nba -0.0015 [-0.0032, +0.0003] (Inconclusive); MATH-E19 nba -0.0394 [-0.0597, -0.0183] (Inconclusive)",
+  "literature": [],
+  "replication": "Independent audit; further test seasons.",
+  "data": "Saved lab predictions, nflverse, sportsdataverse, tennis/MLB lab features"
+ },
+ {
+  "id": "MATH-H04",
+  "title": "Rating uncertainty improves margin intervals",
+  "sport": "nfl,nba",
+  "mechanism": "Early-season ratings are less certain",
+  "method": "Constant sd vs sd with x'Px, same mean",
+  "null": "No CRPS change",
+  "confounders": "Outcome noise dominates",
+  "metrics": "CRPS, coverage",
+  "min_effect": "0.05 pts",
+  "status": "Rejected",
+  "experiments": [
+   "MATH-E20",
+   "MATH-E21"
+  ],
+  "finding": "MATH-E20 nfl +0.0018 [-0.0027, +0.0064] (Rejected); MATH-E21 nba +0.0004 [+0.0001, +0.0008] (Rejected)",
+  "literature": [],
+  "replication": "Independent audit; further test seasons.",
+  "data": "Saved lab predictions, nflverse, sportsdataverse, tennis/MLB lab features"
+ },
+ {
+  "id": "MATH-H05",
+  "title": "Serve-skill uncertainty improves the tennis simulator",
+  "sport": "tennis",
+  "mechanism": "Point estimates overstate the skill gap",
+  "method": "Gaussian mixture over gap, tau on val",
+  "null": "tau=0 is as good",
+  "confounders": "Equivalent to probability shrinkage",
+  "metrics": "log loss",
+  "min_effect": "0.002",
+  "status": "Preliminary",
+  "experiments": [
+   "MATH-E22",
+   "MATH-E23"
+  ],
+  "finding": "MATH-E22 tennis -0.0103 [-0.0129, -0.0078] (Preliminary); MATH-E23 tennis -0.0113 [-0.0147, -0.0082] (Preliminary)",
+  "literature": [],
+  "replication": "Independent audit; further test seasons.",
+  "data": "Saved lab predictions, nflverse, sportsdataverse, tennis/MLB lab features"
+ },
+ {
+  "id": "MATH-H06",
+  "title": "Mean uncertainty improves the runs simulator",
+  "sport": "mlb",
+  "mechanism": "Team and starter multipliers are estimates",
+  "method": "Lognormal mean mixture, tau on val",
+  "null": "tau=0 is as good",
+  "confounders": "NegBin r already absorbs noise",
+  "metrics": "CRPS, log score",
+  "min_effect": "0.005",
+  "status": "Rejected",
+  "experiments": [
+   "MATH-E24"
+  ],
+  "finding": "MATH-E24 mlb +0.0000 [+0.0000, +0.0000] (Rejected)",
+  "literature": [],
+  "replication": "Independent audit; further test seasons.",
+  "data": "Saved lab predictions, nflverse, sportsdataverse, tennis/MLB lab features"
+ },
+ {
+  "id": "MATH-H07",
+  "title": "Simulators under-predict extreme margins and runs",
+  "sport": "nfl,nba,ncaam,mlb",
+  "mechanism": "Outcome tails are heavier than assumed",
+  "method": "Test exceedance frequency vs model probability, date bootstrap",
+  "null": "Frequencies agree",
+  "confounders": "Many thresholds, correlated; blowout tactics",
+  "metrics": "exceedance difference",
+  "min_effect": "CI excludes 0 (descriptive)",
+  "status": "Inconclusive",
+  "experiments": [
+   "MATH-E17",
+   "MATH-E19"
+  ],
+  "finding": "16 of 36 tail statistics under-predicted, 2 over-predicted; see report table.",
+  "literature": [],
+  "replication": "Independent audit; further test seasons.",
+  "data": "Saved lab predictions, nflverse, sportsdataverse, tennis/MLB lab features"
+ },
+ {
+  "id": "MATH-H08",
+  "title": "Monte Carlo error follows the binomial N^-1/2 law and 10k draws give SE below 0.5 points",
+  "sport": "all",
+  "mechanism": "Independent draws",
+  "method": "Replicated simulation vs exact probability",
+  "null": "SE deviates from sqrt(p(1-p)/N)",
+  "confounders": "Finite replicate count",
+  "metrics": "standard error",
+  "min_effect": "ratio within 0.8-1.2; SE(10k)<=0.005",
+  "status": "Preliminary",
+  "experiments": [],
+  "finding": "empirical/binomial SE ratio 0.90-1.09; largest SE at N=10,000 is 0.0049.",
+  "literature": [],
+  "replication": "Independent audit; further test seasons.",
+  "data": "Saved lab predictions, nflverse, sportsdataverse, tennis/MLB lab features"
+ }
+]

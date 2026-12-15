@@ -1,0 +1,18 @@
+{
+ "id": "MATH-E31",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Own numerical Hessian at the saved optimum with two step sizes (NBA, NFL, ATP, WTA; MLB not recomputed), own profile of log q, own memory arithmetic.",
+ "checks": [
+  "Marginal Laplace sd of log q: NBA 0.1478 (lab 0.1478), NFL 0.415 (0.415), ATP 0.0994 (0.0994), WTA 0.139 (0.139); step sizes 0.05 and 0.2 agree to 1%. Profile of q at fixed other parameters gives the same curvature.",
+  "Weight carried across an offseason (1-K)^G * rho: NBA 0.07, NFL 0.25, ATP 0.35, WTA 0.42. Supports 'NBA has the shortest memory' in a more comparable way than memory in seasons.",
+  "Lab q and memory values reproduce from the fits (K, memory games)."
+ ],
+ "issues": [
+  "'Effective memory 0.9 seasons (NBA) vs 1.7-2.4 elsewhere' counts only the within-season EWMA length divided by games per season; the offseason shrink (rho 0.63-0.70 in team sports) truncates memory in NBA/NFL/MLB but not tennis (rho 0.97), so these are not comparable. The NBA-vs-rest ordering survives (delta-method sd of log memory about 0.07 NBA, 0.21 NFL), but 'about 2 seasons' for NFL/MLB is overstated.",
+  "SEs are asymptotic and assume the diagonal-filter likelihood is right; q moved 0.081 -> 0.100 (log +0.21, 1.4 sd) when 4 validation seasons were added in NBA, larger than expected for 23% new data, hinting the NBA SE is mildly optimistic or q is non-stationary.",
+  "Diagonal filter is approximate (in my 8-team test its mean differs from the exact filter by up to 1.2 points, variance 4.8; effect in 30-team leagues not measured), so q and r partly absorb the approximation. The report's 'full-covariance ablation in the NBA summary' does not exist."
+ ],
+ "note": "Descriptive numbers and SEs reproduce; the wording of the memory comparison needs fixing.",
+ "audited_at": "2026-12-15"
+}

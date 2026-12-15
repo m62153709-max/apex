@@ -1,0 +1,77 @@
+{
+ "id": "BB-E15",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 2,
+ "title": "NBA player minutes distribution (unconditional)",
+ "hypothesis_ids": [
+  "BB-H17",
+  "BB-H18"
+ ],
+ "task": "quantile",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data NBA player box/team box/schedules (CC-BY-4.0, ESPN-derived)",
+   "sportsdataverse nba_stats_injury_report (official NBA reports)",
+   "ESPN public scoreboard and game summaries"
+  ],
+  "n_train": null,
+  "n_val": 88379,
+  "n_test": 104072,
+  "train_period": "walk-forward: all seasons before the one predicted (status-aware from 2019, minutes and rates from 2015)",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027",
+  "population": "all candidate player-games (unconditional; did-not-play counts as 0)"
+ },
+ "models": {
+  "baseline": {
+   "description": "linear blend of exponentially weighted minutes + empirical residuals",
+   "params": {},
+   "complexity": 2
+  },
+  "minutes_boost": {
+   "description": "boosted minutes with teammate availability + empirical residuals",
+   "params": {
+    "n": 600,
+    "depth": 5
+   },
+   "complexity": 7
+  },
+  "quantile_boost": {
+   "description": "direct quantile boosting of minutes",
+   "params": {},
+   "complexity": 8
+  },
+  "boost_no_absence": {
+   "description": "minutes_boost without injury status and teammate availability",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "baseline": "baseline",
+ "primary": "minutes_boost",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference primary-baseline -0.12653 [-0.14220, -0.11322] (pre-registered minimum 0.1).",
+ "weaknesses": "Test seasons 2025-2027 were already scored in Phase I (not fresh). Injury archive timestamps are taken at face value. First-time-for-the-team players not on the report are outside the population. Unconditional scores are dominated partly by the participation model, which all stat models share.",
+ "next_action": "Independent audit; score prospective ledger.",
+ "run_command": "uv run python -m labs.basketball.phase2.research && uv run python -m labs.basketball.phase2.exp_player",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "ablations": [
+  {
+   "removed": "injury status and teammate availability",
+   "model": "boost_no_absence",
+   "note": "vs minutes_boost"
+  }
+ ],
+ "saved_at": "2026-12-15T04:14:48.680818+00:00"
+}

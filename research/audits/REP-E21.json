@@ -1,0 +1,15 @@
+{
+ "id": "REP-E21",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report.",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.00244 [-0.00460,-0.00032], date-clustered p=0.032; Holm over the 34 batch-one primaries p=0.36 (week-clustered 0.36)."
+ ],
+ "issues": [
+  "Fails Holm; weak baseline; reverses in 2021-25."
+ ],
+ "note": "Confirmed.",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "NFL-E12",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); future-perturbation test of the player table (nfl_leak.py: no pre-cut column changed); scratch-copy rerun (E10, E11, E12, E20 only; others not rerun for lack of compute).",
+ "checks": [
+  "Own rescoring, test: blend minus baseline -0.72615 [-0.96451,-0.47759] (date-clustered); widest-cluster CI [-0.97729,-0.46622], Holm over 24 primaries p=0.012.",
+  "By season: 2022 -0.65940, 2023 -1.04681, 2024 -0.48173, 2025 -0.95449, 2026 -0.34967.",
+  "Own strengthened baseline (lab baseline blended with the player's own last-8-game quantiles, weight 0.1 chosen on validation): primary minus it -0.59982 [-0.82455,-0.34770]; the lab baseline is already strong (strengthened vs lab baseline -0.1263).",
+  "Primary was selected among qgb/mc/blend on validation only.",
+  "Scratch rerun reproduces predictions exactly (max abs diff 0)."
+ ],
+ "issues": [
+  "Conditional on playing; unconditional forecasts require NFL-E20's p(play).",
+  "Baseline half-lives sit at the lowest grid edge (2 games) for six of eight targets, so the baseline may be slightly under-tuned.",
+  "Listed QB (E12/E18) is the actual starter in history; prospectively the schedule field appears carried forward.",
+  "Observed weather in history.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Effect reproduced against a strong baseline and an own-history challenger. Not Validated: no fresh holdout.",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,149 @@
+{
+ "id": "MLB-E05",
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "Plate-appearance walk probability: rates, log5, logistic, boosting",
+ "hypothesis_ids": [
+  "MLB-H08",
+  "MLB-H09",
+  "MLB-H10"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 980596,
+  "n_val": 364218,
+  "n_test": 545647,
+  "train_period": "2016-2021 (2015 warm-up)",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026"
+ },
+ "models": {
+  "league": {
+   "description": "trailing 365-day league rate",
+   "params": {},
+   "complexity": "low"
+  },
+  "batter": {
+   "description": "shrunk batter rate",
+   "params": {
+    "prior_pa": 120
+   },
+   "complexity": "low"
+  },
+  "pitcher": {
+   "description": "shrunk pitcher rate",
+   "params": {
+    "prior_bf": 120
+   },
+   "complexity": "low"
+  },
+  "log5": {
+   "description": "odds-ratio of batter, pitcher, league",
+   "params": {},
+   "complexity": "low"
+  },
+  "log5_hand": {
+   "description": "odds-ratio with handedness splits",
+   "params": {},
+   "complexity": "low"
+  },
+  "logit": {
+   "description": "L2 logistic regression",
+   "params": {
+    "C": 0.01,
+    "features": [
+     "b",
+     "p",
+     "bs",
+     "ps",
+     "lg",
+     "lgc",
+     "same_hand",
+     "bat_left",
+     "pit_left",
+     "tto",
+     "is_sp",
+     "home",
+     "park",
+     "bn",
+     "pn",
+     "pit_bat"
+    ]
+   },
+   "complexity": "low"
+  },
+  "logit_no_hand": {
+   "description": "ablation: no handedness",
+   "params": {
+    "C": 0.01,
+    "features": [
+     "b",
+     "p",
+     "lg",
+     "tto",
+     "is_sp",
+     "home",
+     "park",
+     "bn",
+     "pn",
+     "pit_bat"
+    ]
+   },
+   "complexity": "low"
+  },
+  "logit_no_context": {
+   "description": "ablation: no context",
+   "params": {
+    "C": 0.01,
+    "features": [
+     "b",
+     "p",
+     "bs",
+     "ps",
+     "lg",
+     "lgc",
+     "same_hand",
+     "bat_left",
+     "pit_left",
+     "bn",
+     "pn",
+     "pit_bat"
+    ]
+   },
+   "complexity": "low"
+  },
+  "gbm": {
+   "description": "xgboost, early-stopped on validation",
+   "params": {
+    "max_depth": 4,
+    "learning_rate": 0.02,
+    "best_iteration": 428
+   },
+   "complexity": "medium"
+  }
+ },
+ "baseline": "log5",
+ "primary": "logit",
+ "ablations": [
+  {
+   "removed": "handedness",
+   "model": "logit_no_hand",
+   "note": "splits and hand flags"
+  },
+  {
+   "removed": "context",
+   "model": "logit_no_context",
+   "note": "tto, starter, home, park"
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "Test log_loss logit minus log5: -0.00059 [-0.00069, -0.00049]; pre-registered minimum effect -0.0005.",
+ "weaknesses": "IBB, sacrifice bunts and catcher interference excluded. No pitch-level skill (velocity, whiff rate), catcher or umpire. Matchup is taken as known at the start of the PA.",
+ "next_action": "Add Statcast whiff/zone rates and umpire.",
+ "run_command": "uv run python -m labs.baseball.pa",
+ "saved_at": "2026-12-14T04:27:34.615977+00:00"
+}

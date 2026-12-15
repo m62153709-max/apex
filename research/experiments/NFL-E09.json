@@ -1,0 +1,73 @@
+{
+ "id": "NFL-E09",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Receiving yards distribution (WR/TE/RB with >=4 targets per game recently)",
+ "hypothesis_ids": [
+  "NFL-H14"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 17077,
+  "n_val": 7605,
+  "n_test": 8563,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "roll8": {
+   "description": "mean of the player's last 8 games",
+   "params": {},
+   "complexity": "low"
+  },
+  "ewma": {
+   "description": "exponentially weighted mean",
+   "params": {},
+   "complexity": "low"
+  },
+  "ridge": {
+   "description": "walk-forward ridge",
+   "params": {
+    "alpha": 1,
+    "features": [
+     "roll8",
+     "ewma",
+     "tgt",
+     "share",
+     "air",
+     "ypt",
+     "team_py",
+     "opp_py",
+     "qb_py",
+     "margin",
+     "home",
+     "dome",
+     "wind"
+    ]
+   },
+   "complexity": "medium"
+  },
+  "gbm": {
+   "description": "walk-forward xgboost",
+   "params": {
+    "max_depth": 3,
+    "n_estimators": 250
+   },
+   "complexity": "high"
+  }
+ },
+ "baseline": "roll8",
+ "primary": "ridge",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference ridge minus roll8: -0.6564 [95% CI -0.7519, -0.5626], n=8563; pre-registered minimum effect -0.3. Status assigned by rule: Preliminary. gbm minus ridge CRPS +0.0272 [-0.0096,+0.0628]. Ridge Gaussian coverage 50/80/95: 0.496/0.847/0.956.",
+ "weaknesses": "Conditions on the player recording a stat line (players who dressed but had none are absent), which biases outcomes upward. Gaussian is a poor shape for skewed non-negative yardage.",
+ "next_action": "Fit a zero-inflated gamma or quantile model; add snap counts.",
+ "run_command": "uv run python -m labs.football.players",
+ "saved_at": "2026-12-14T04:00:12.332283+00:00"
+}

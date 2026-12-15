@@ -1,0 +1,67 @@
+{
+ "id": "MATH-E08",
+ "agent": "apex-mathematics",
+ "sport": "NFL",
+ "title": "Recalibration of INT-E01 primary (inj_role)",
+ "hypothesis_ids": [
+  "MATH-H01"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse injuries",
+   "nflverse snap_counts",
+   "nflverse/nfldata games.csv"
+  ],
+  "n_train": 1602,
+  "n_val": 818,
+  "n_test": 852,
+  "train_period": "2013-2018",
+  "val_period": "2019-2021",
+  "test_period": "2022-2024",
+  "injury_row_audit": {
+   "status_rows": 38887,
+   "no_game_match": 2,
+   "missing_timestamp": 0,
+   "at_or_after_kickoff": 11,
+   "rows_used": 38872
+  }
+ },
+ "models": {
+  "lab_primary": {
+   "description": "INT-E01 primary 'inj_role' as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "platt": {
+   "description": "Platt scaling on logit(p)",
+   "complexity": "low",
+   "params": {
+    "a": -0.3001873741996923,
+    "b": 0.9337774682534871
+   }
+  },
+  "isotonic": {
+   "description": "isotonic regression",
+   "complexity": "low",
+   "params": {}
+  },
+  "beta": {
+   "description": "beta calibration",
+   "complexity": "low",
+   "params": {
+    "a": 0.33527229867559155,
+    "b": 1.3789295086855884,
+    "c": -1.0766282095874589
+   }
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "platt",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline +0.0117 (95% CI +0.0032 to +0.0202); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:47.489843+00:00"
+}

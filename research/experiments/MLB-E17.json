@@ -1,0 +1,68 @@
+{
+ "phase": 2,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "status": "Preliminary",
+ "weaknesses": "Test seasons 2024-2026 were seen in Phase I (including a starter effect). Actual starter stands in for the announced probable. PA-model features are in-sample on the training block. No lineups or injuries. Known defect: suspended games are keyed to their original date in workload, participation and team history, so statistics from the later resumption enter as-of features early (36 of 27,619 games; 7 in validation, 8 in test). The workload leakage check fails on this.",
+ "next_action": "Confirm prospectively in 2027 with archived probables.",
+ "run_command": "uv run python -m labs.baseball.phase2.pamodel && uv run python -m labs.baseball.phase2.players && uv run python -m labs.baseball.phase2.team",
+ "id": "MLB-E17",
+ "title": "Team runs: value of the opposing announced starter over a rotation-aware baseline",
+ "hypothesis_ids": [
+  "MLB-H22"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)",
+   "sportsdataverse-data mlb_statcast 2015-2026 (Baseball Savant)",
+   "Chadwick Bureau register (ids)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "train_period": "2016-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026",
+  "n_train": 26050,
+  "n_val": 9706,
+  "n_test": 14560
+ },
+ "models": {
+  "negbin_no_announcement": {
+   "description": "Poisson GLM mean, NegBin spread: off, def, bp, park, home, v_rot",
+   "complexity": "low",
+   "params": {
+    "coef": {
+     "const": 0.0656439009252891,
+     "off": 0.7179688297167619,
+     "def": 0.8954281371682585,
+     "bp": -0.14695172647742066,
+     "park": 0.6955871946611427,
+     "home": 0.029833320540953886,
+     "v_rot": 0.042736542613386476
+    },
+    "dispersion_r": 3.7498847045737587
+   }
+  },
+  "negbin_with_starter": {
+   "description": "Poisson GLM mean, NegBin spread: off, def, bp, park, home, v_rot, adj",
+   "complexity": "low",
+   "params": {
+    "coef": {
+     "const": 0.10899538338971441,
+     "off": 0.7204863738221932,
+     "def": 0.7837502284941278,
+     "bp": -0.09219080917443565,
+     "park": 0.4304913863609289,
+     "home": 0.030420404077066657,
+     "v_rot": 0.0671612929510448,
+     "adj": 0.170632895511321
+    },
+    "dispersion_r": 3.81295119742279
+   }
+  }
+ },
+ "baseline": "negbin_no_announcement",
+ "primary": "negbin_with_starter",
+ "interpretation": "Effect of knowing the opposing starter. || Test crps negbin_with_starter minus negbin_no_announcement: -0.00574 [-0.00805, -0.00353]; pre-registered minimum effect -0.005.",
+ "saved_at": "2026-12-15T05:20:52.121618+00:00"
+}

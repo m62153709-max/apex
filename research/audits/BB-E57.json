@@ -1,0 +1,21 @@
+{
+ "id": "BB-E57",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Own rescoring of the single-look out-of-era holdout (2008-10, n=15634): kf_G0 minus elo_tuned_G0 -0.00866 [-0.01126,-0.00605]; minus Phase I logit refit in window -0.00289 [-0.00482,-0.00099]. Log loss kf 0.50594, Elo 0.51461, logit 0.50884.",
+  "Direction holds in each of 2008, 2009 and 2010 against both baselines (by-season differences negative).",
+  "Holdout data (ESPN-derived 2005-10) were fetched by APEX but referenced by no earlier loader, prereg or model code (holdout inventory grep); hyper-parameters in tune_kf.json/tune_elo.json are from 2017-22 files frozen before the look (hashes verified).",
+  "Calibration in the holdout is worse for kf (ECE 0.0180) than tuned Elo (0.0072) and logit (0.0092): home win rate runs about 2 points above kf's prediction in mid bins (era drift; the head is fit on only 2006-07).",
+  "Future perturbation (final scores of all games from 2019-12-15 randomised): kf and tuned-Elo signals of earlier-dated games unchanged (max abs diff kf mu 0.0e+00, v 0.0e+00; Elo 0.0e+00), including games on the first affected date; heads for 2020 unchanged when 2021+ outcomes are randomised (0.0e+00)."
+ ],
+ "issues": [
+  "Single look cannot be verified from file times alone (one saved file at 13:26:45); the code for the look (run_holdout.py) was written after the freeze and is not in the spec hash.",
+  "The Phase I logit baseline is refit on only two seasons (2006-07, ~11k games) with a large feature set, so the margin over it (-0.0029) is inflated; the comparison with tuned Elo (same two-season head, same frozen-era hyper-parameters) is the fair one.",
+  "Hyper-parameters come from a later era (backward-in-time robustness test, not validation); era drift (home advantage, neutral flags 6% vs 11%) is visible in the calibration.",
+  "Fixed in the spec only for the replication of the kf-vs-tuned-Elo claim; the kf-vs-best-APEX claim remains Inconclusive on seen seasons."
+ ],
+ "note": "Replicated with caveats (out-of-era single look, level L1): the hierarchical filter beats tuned Elo by about 0.009 log loss out-of-era. It does not upgrade the Inconclusive verdict versus the best Phase I model. Not Validated.",
+ "audited_at": "2026-12-15"
+}

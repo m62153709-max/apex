@@ -1,0 +1,102 @@
+{
+ "id": "NFL-E01",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Home win probability: home rate, record, Elo, EPA ladder",
+ "hypothesis_ids": [
+  "NFL-H01",
+  "NFL-H02",
+  "NFL-H03"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3198,
+  "n_val": 1083,
+  "n_test": 1341,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "home_rate": {
+   "description": "constant home win rate from prior seasons",
+   "params": {},
+   "complexity": "low"
+  },
+  "record": {
+   "description": "logistic on EWMA win rate and point differential",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "low"
+  },
+  "elo": {
+   "description": "Elo with margin-of-victory multiplier and offseason regression",
+   "params": {
+    "k": 20,
+    "hfa": 25,
+    "carry": 0.67
+   },
+   "complexity": "low"
+  },
+  "elo_nomov": {
+   "description": "Elo without MOV multiplier",
+   "params": {
+    "k": 20,
+    "hfa": 25,
+    "carry": 0.67
+   },
+   "complexity": "low"
+  },
+  "elo_noregress": {
+   "description": "Elo without offseason regression",
+   "params": {
+    "k": 20,
+    "hfa": 25,
+    "carry": 0.67
+   },
+   "complexity": "low"
+  },
+  "epa": {
+   "description": "logistic on opponent-adjusted EWMA EPA and success rate",
+   "params": {
+    "hl": 4,
+    "carry": 0.8,
+    "qb_hl": 32,
+    "qb_k": 250,
+    "qb_prior": -0.05
+   },
+   "complexity": "low"
+  },
+  "market": {
+   "description": "BENCHMARK ONLY: de-vigged closing moneyline (never a feature)",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "home_rate",
+ "primary": "elo",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference elo minus home_rate: -0.0574 [95% CI -0.0745, -0.0395], n=1341; pre-registered minimum effect -0.01. Status assigned by rule: Preliminary. Closing-market benchmark minus elo: -0.0241 [-0.0353, -0.0129].",
+ "weaknesses": "Starting QB and temperature/wind come from the final schedule file (observed, not forecast). No injury information beyond the starting QB. About five test seasons; games on one day are clustered. Hyperparameters tuned on one 4-season validation window.",
+ "next_action": "Audit; add preseason roster priors.",
+ "run_command": "uv run python -m labs.football.games",
+ "ablations": [
+  {
+   "removed": "MOV multiplier",
+   "model": "elo_nomov",
+   "note": "compare with elo"
+  },
+  {
+   "removed": "offseason regression",
+   "model": "elo_noregress",
+   "note": "compare with elo"
+  }
+ ],
+ "saved_at": "2026-12-14T03:56:41.905982+00:00"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "REP-E02",
+ "agent": "replication-a",
+ "phase": 2,
+ "sport": "nba",
+ "title": "NBA east/west jet lag beyond rest (Leota et al.)",
+ "hypothesis_ids": [
+  "REP-H02"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_schedules (CC-BY-4.0)"
+  ],
+  "n_train": 2018,
+  "n_val": 4599,
+  "n_test": 4923,
+  "train_period": "seasons before 2019-2022",
+  "val_period": "2019-2022",
+  "test_period": "2023-2026"
+ },
+ "models": {
+  "decay": {
+   "description": "walk-forward decay-weighted ridge margin + intercept",
+   "params": [
+    120.0,
+    0.6,
+    6.0
+   ],
+   "complexity": 31
+  },
+  "rest": {
+   "description": "decay + Entine rest dummies (0/1/2 days)",
+   "params": "OLS on prior seasons",
+   "complexity": 34
+  },
+  "jetlag_only": {
+   "description": "decay + east/west jet-lag indicators",
+   "params": "OLS on prior seasons",
+   "complexity": 35
+  },
+  "rest_jetlag": {
+   "description": "decay + rest + jet lag",
+   "params": "OLS on prior seasons",
+   "complexity": 38
+  }
+ },
+ "baseline": "rest",
+ "primary": "rest_jetlag",
+ "status": "Inconclusive",
+ "interpretation": "Test MSE change -0.105 pts^2 (date-block 95% CI -0.324 to +0.116); pre-registered minimum -0.3.",
+ "weaknesses": [
+  "Test seasons 2023-2026 were already seen by Phase I labs.",
+  "Baseline has team ratings only: no injuries, line-ups or market information.",
+  "Jet lag assumes teams adapt 1 h per rest day and stay in the last game city."
+ ],
+ "next_action": "Do not add jet lag unless prospective evidence appears.",
+ "run_command": "uv run python -m labs.replication.a.sched",
+ "saved_at": "2026-12-14T22:28:33.791091+00:00"
+}

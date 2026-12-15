@@ -1,0 +1,22 @@
+[
+ {"id": "INT-H10", "title": "Beat-reporter and official-team posts improve NBA Q/D participation forecasts beyond the official status and BB-E09",
+  "sport": "NBA", "mechanism": "Information leads the scheduled report; official status is a lagged coarse summary",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "Bluesky public API and official feeds (prospective); X via Monid only if the founder accepts the terms risk",
+  "method": "Offset logit with K<=5 frozen claim indicators over baseline logit, chronological split, date-clustered bootstrap",
+  "null": "Posts add no log-loss skill over official status plus BB-E09 at T-90min",
+  "confounders": "posts that repeat the official report, survivorship of deleted posts, account-selection hindsight",
+  "metrics": ["log_loss"], "min_effect": "-0.01 log loss", "replication": "Independent audit; prospective archive",
+  "status": "Proposed", "experiments": ["INT-E11"], "finding": "Not run. Proposal: research/reports/monid_reporter_proposal.md",
+  "phase": 3},
+ {"id": "INT-H11", "title": "Lineup Expected-to-Confirmed changes and late downgrades predict non-participation beyond T-3h official status",
+  "sport": "NBA", "mechanism": "Confirmed lineups and late designations reveal rest and injury decisions after the schedule report",
+  "literature": "Not reviewed by this agent; no citation claimed.",
+  "data": "data/processed/pregame prospective archive",
+  "method": "As INT-H10 with K=2 indicators", "null": "No gain over T-3h official status plus BB-E09",
+  "confounders": "NBA lineup source outage (404 on 2026-12-15), parser defect in first snapshot",
+  "metrics": ["log_loss"], "min_effect": "-0.01 log loss", "replication": "Prospective only",
+  "status": "Proposed", "experiments": ["INT-E10"],
+  "finding": "Not run: archive has 20 Q/D player-events and 0 Confirmed lineups (gate 1,000 and 100). Plan: research/reports/intel_phase3_prereg.md",
+  "phase": 3}
+]

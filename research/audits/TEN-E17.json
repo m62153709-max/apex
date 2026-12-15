@@ -1,0 +1,21 @@
+{
+ "id": "TEN-E17",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (day/week/tournament clusters); future-perturbation test of the Elo and dynamic filters (ten_leak.py); independent re-tuning of the Elo baseline (continued search from the lab optimum plus a perturbed restart, 200 evaluations each, ten_baseline.py); FROZEN hashes recomputed. The 220-evaluation filter searches and the stack/totals/sets validation grids were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=8786: logit_dyn minus logit_e3 -0.00070 [-0.00195,+0.00053] (day-clustered); CIs by cluster: day -0.00195..+0.00053, week -0.00192..+0.00055, tourney -0.00199..+0.00064; widest [-0.00199,+0.00064].",
+  "By season: 2024 -0.00148, 2025 +0.00010, 2026 -0.00068.",
+  "Holm within TEN (widest-cluster p 0.293): adjusted 1.0.",
+  "Filter future-perturbation test (ten_leak.json): winners/losers, ranks, ages, scores flipped/permuted for all 2024+ matches; Elo and dynamic filter outputs for pre-cut matches change by 0.0 on both tours."
+ ],
+ "issues": [
+  "FROZEN hash check: 14 of 15 files in FROZEN.md recompute to the listed SHA-256; research/hypotheses/phase3_tennis.json was edited after freezing (code, configs, ratings and the prereg are unchanged).",
+  "n_variants_tried differs between report (about 720 per tour) and the experiment JSONs (480/481).",
+  "Ablations (TEN-H24) were not run; dynamic components are untested.",
+  "ATP eta (volatility) at its bound with the wrong sign: volatility structure inactive.",
+  "Test seasons were already seen in Phase I/II; no fresh holdout, so nothing here can be Validated."
+ ],
+ "note": "Author status confirmed (borderline: lower CI bound -0.0020 equals the minimum).",
+ "audited_at": "2026-12-15"
+}

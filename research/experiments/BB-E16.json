@@ -1,0 +1,63 @@
+{
+ "id": "BB-E16",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 2,
+ "title": "NBA player points+rebounds+assists joint distribution",
+ "hypothesis_ids": [
+  "BB-H19"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data NBA player box/team box/schedules (CC-BY-4.0, ESPN-derived)",
+   "sportsdataverse nba_stats_injury_report (official NBA reports)",
+   "ESPN public scoreboard and game summaries"
+  ],
+  "n_train": null,
+  "n_val": 88379,
+  "n_test": 104072,
+  "train_period": "walk-forward: all seasons before the one predicted (status-aware from 2019, minutes and rates from 2015)",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027",
+  "population": "all candidate player-games (unconditional; did-not-play counts as 0)"
+ },
+ "models": {
+  "independent": {
+   "description": "independent convolution of the primary marginals",
+   "params": {},
+   "complexity": 6
+  },
+  "shared_minutes": {
+   "description": "conditionally independent given shared minutes",
+   "params": {},
+   "complexity": 7
+  },
+  "shared_minutes_gamma": {
+   "description": "shared minutes and shared gamma game factor",
+   "params": {
+    "shape_by_season": {
+     "2023": "200.0",
+     "2024": "200.0",
+     "2025": "80.0",
+     "2026": "40.0",
+     "2027": "200.0"
+    }
+   },
+   "complexity": 8
+  },
+  "direct_total_nb": {
+   "description": "NB on the total rate over shared minutes",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "baseline": "independent",
+ "primary": "shared_minutes_gamma",
+ "status": "Inconclusive",
+ "interpretation": "Test loss difference primary-baseline -0.01120 [-0.01215, -0.01026] (pre-registered minimum 0.03).",
+ "weaknesses": "Test seasons 2025-2027 were already scored in Phase I (not fresh). Injury archive timestamps are taken at face value. First-time-for-the-team players not on the report are outside the population. Unconditional scores are dominated partly by the participation model, which all stat models share.",
+ "next_action": "Independent audit; score prospective ledger.",
+ "run_command": "uv run python -m labs.basketball.phase2.research && uv run python -m labs.basketball.phase2.exp_player",
+ "saved_at": "2026-12-15T04:14:56.234714+00:00"
+}

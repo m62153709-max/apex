@@ -1,0 +1,17 @@
+{
+ "id": "TEN-E09",
+ "status": "Rejected",
+ "replicated": false,
+ "method": "Code review; experiments/iid rerun from the lab's feature tables; lab leakage tests pass.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.00008 [-0.00014,-0.00001], p=0.019, Holm-adjusted p=0.15 (week-clustered 0.16), BH q=0.024, over 38 primary tests.",
+  "Seasons better than baseline: 3/3; pre-registered minimum 0.0005 NOT met.",
+  "Rerun and independent rescoring only."
+ ],
+ "issues": [
+  "Momentum/pressure gain below the 0.0005 threshold."
+ ],
+ "note": "Rejection confirmed.",
+ "audited_at": "2026-12-13"
+}

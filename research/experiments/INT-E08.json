@@ -1,0 +1,173 @@
+{
+ "id": "INT-E08",
+ "sport": "NFL",
+ "title": "Injury-report-informed expected QB vs previous starter (home win)",
+ "hypothesis_ids": [
+  "INT-H14"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse games.csv",
+   "nflverse injuries",
+   "nflverse play-by-play"
+  ],
+  "n_train": 1602,
+  "n_val": 818,
+  "n_test": 852,
+  "train_period": "2013-2018",
+  "val_period": "2019-2021",
+  "test_period": "2022-2024",
+  "secondary": {
+   "starter_accuracy_all_seasons_2006_2024": {
+    "team_games": 10260,
+    "previous_starter_correct": 0.8873,
+    "report_starter_correct": 0.9016
+   },
+   "previous_minus_no_qb": {
+    "delta": -0.00304,
+    "ci95": [
+     -0.01053,
+     0.00409
+    ],
+    "n": 852
+   },
+   "report_minus_no_qb": {
+    "delta": -0.00523,
+    "ci95": [
+     -0.01374,
+     0.00299
+    ],
+    "n": 852
+   },
+   "actual_minus_report": {
+    "delta": -0.00547,
+    "ci95": [
+     -0.01186,
+     0.00068
+    ],
+    "n": 852
+   },
+   "actual_minus_previous": {
+    "delta": -0.00766,
+    "ci95": [
+     -0.01495,
+     -0.00062
+    ],
+    "n": 852
+   },
+   "val_report_minus_previous": {
+    "delta": -0.00054,
+    "ci95": [
+     -0.00401,
+     0.00291
+    ],
+    "n": 818
+   },
+   "test_games_where_expectation_differs": {
+    "delta": -0.02822,
+    "ci95": [
+     -0.07777,
+     0.02587
+    ],
+    "n": 68
+   }
+  }
+ },
+ "models": {
+  "no_qb": {
+   "description": "linear model on elo, rest",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    },
+    "qb": {
+     "hl": 4,
+     "carry": 0.8,
+     "qb_hl": 32,
+     "qb_k": 250,
+     "qb_prior": -0.05
+    }
+   },
+   "complexity": 2
+  },
+  "previous_starter": {
+   "description": "linear model on elo, rest, d_prev_qb, d_prev_qbd",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    },
+    "qb": {
+     "hl": 4,
+     "carry": 0.8,
+     "qb_hl": 32,
+     "qb_k": 250,
+     "qb_prior": -0.05
+    }
+   },
+   "complexity": 4
+  },
+  "report_starter": {
+   "description": "linear model on elo, rest, d_report_qb, d_report_qbd",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    },
+    "qb": {
+     "hl": 4,
+     "carry": 0.8,
+     "qb_hl": 32,
+     "qb_k": 250,
+     "qb_prior": -0.05
+    }
+   },
+   "complexity": 4
+  },
+  "actual_starter": {
+   "description": "linear model on elo, rest, d_actual_qb, d_actual_qbd",
+   "params": {
+    "elo": {
+     "k": 20,
+     "hfa": 60,
+     "carry": 0.5
+    },
+    "qb": {
+     "hl": 4,
+     "carry": 0.8,
+     "qb_hl": 32,
+     "qb_k": 250,
+     "qb_prior": -0.05
+    }
+   },
+   "complexity": 4
+  }
+ },
+ "baseline": "previous_starter",
+ "primary": "report_starter",
+ "ablations": [
+  {
+   "removed": "all QB information",
+   "model": "no_qb",
+   "note": ""
+  },
+  {
+   "added": "actual starter (hindsight)",
+   "model": "actual_starter",
+   "note": "upper bound"
+  }
+ ],
+ "weaknesses": "test seasons seen in Phase I; date_modified is a retrospective stamp; benchings, IR returns and announced switches without an injury listing are invisible to the report rule; QB rating hyper-parameters were tuned by the football lab on 2019-21, this lab's validation years; no market benchmark here.",
+ "next_action": "test announced-starter and depth-chart snapshots from the prospective archive",
+ "run_command": "uv run python -m labs.intelligence.phase2.qb_nfl",
+ "status": "Inconclusive",
+ "phase": 2,
+ "agent": "intelligence",
+ "interpretation": "Test report_starter minus previous_starter: -0.0022, 95% CI [-0.0066, +0.0021], n=852. ",
+ "saved_at": "2026-12-14T22:33:15.372040+00:00"
+}

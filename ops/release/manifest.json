@@ -1,0 +1,258 @@
+{
+  "_comment": "Whitelist for the sanitized public build (ops/release/build_public.py). A file is copied only if it matches an include glob and no exclude glob. Globs use '**' for any depth. Never put personal identifiers in this file: it is itself published.",
+  "version": 1,
+  "max_file_bytes": 2000000,
+  "size_overrides": {
+    "artifacts/export/leaderboard.json": 7000000
+  },
+  "include": [
+    "README.md",
+    "LICENSE",
+    "LICENSE.md",
+    "NOTICE",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "DATA_SOURCES.md",
+    "DATA_CATALOG.md",
+    "CLAUDE.md",
+    "AGENT_REGISTRY.md",
+    "AUDIT_REPORTS.md",
+    "DECISION_LOG.md",
+    "EXPERIMENT_REGISTRY.md",
+    "HYPOTHESIS_REGISTRY.md",
+    "MODEL_REGISTRY.md",
+    "LAB_STATE.md",
+    "NEXT_ACTIONS.md",
+    "RESEARCH_ARCHIVE.md",
+    "RESEARCH_CHARTER.md",
+    "RESEARCH_ROADMAP.md",
+    "SESSION_HANDOFF.md",
+    "pyproject.toml",
+    "uv.lock",
+    ".gitignore",
+    ".env.example",
+    ".gitattributes",
+    ".github/**",
+    "docs/**",
+    "examples/**",
+    "apex/**",
+    "labs/**",
+    "ops/**",
+    "tests/**",
+    ".claude/agents/**",
+    "research/**",
+    "web/**",
+    "data/manifests/*.jsonl",
+    "data/manifests/versions/*.json",
+    "artifacts/export/leaderboard.json",
+    "artifacts/export/prospective.json",
+    "artifacts/export/prospective_models.json",
+    "artifacts/export/predictability.json",
+    "artifacts/export/ops.json",
+    "artifacts/export/health.json",
+    "artifacts/export/sports/*.json"
+  ],
+  "exclude": [
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "**/.DS_Store",
+    "**/.pytest_cache/**",
+    "**/.mypy_cache/**",
+    "**/.ruff_cache/**",
+    ".git/**",
+    ".venv/**",
+    "**/.venv/**",
+    "**/node_modules/**",
+    "web/.next/**",
+    "web/out/**",
+    "**/*.tsbuildinfo",
+    "web/next-env.d.ts",
+    "**/.env",
+    "**/.env.local",
+    "**/*.pem",
+    "**/*.key",
+    "**/*.p12",
+    "**/id_rsa*",
+    "**/*.plist",
+    "**/*.log",
+    "labs/**/results/log_*.txt",
+    "artifacts/daily.log",
+    "artifacts/.daily.lock",
+    ".claude/scheduled_tasks.lock",
+    "**/*.parquet",
+    "**/*.pkl",
+    "**/*.pickle",
+    "**/*.joblib",
+    "**/*.npy",
+    "**/*.npz",
+    "**/*.ubj",
+    "**/*.onnx",
+    "**/*.pt",
+    "**/*.h5",
+    "**/*.sqlite*",
+    "**/*.db",
+    "**/*.duckdb",
+    "**/*.zip",
+    "**/*.gz",
+    "**/*.csv.gz",
+    "data/raw/**",
+    "data/processed/**",
+    "data/manifests/soccer.jsonl",
+    "artifacts/predictions/**",
+    "artifacts/ledger/**",
+    "artifacts/export/intelligence.json",
+    "research/release/SECURITY_AUDIT.md",
+    "ops/release/last_build_report.json",
+    "web/tests/fixtures-private/**",
+    "**/.env.production*",
+    "**/.env.development*",
+    "**/.env.test*",
+    "labs/intelligence/export.py"
+  ],
+  "forbidden_in_output": [
+    "data/raw",
+    "data/processed",
+    "artifacts/predictions",
+    "artifacts/ledger",
+    "artifacts/daily.log",
+    "node_modules",
+    ".venv",
+    ".env",
+    ".next"
+  ],
+  "forbidden_suffixes": [
+    ".parquet",
+    ".pkl",
+    ".pickle",
+    ".joblib",
+    ".log",
+    ".pem",
+    ".key",
+    ".plist",
+    ".sqlite",
+    ".db",
+    ".duckdb"
+  ],
+  "json_transforms": {
+    "artifacts/export/prospective.json": {
+      "set": {
+        "scored_games": []
+      }
+    },
+    "artifacts/export/sports/nba.json": {
+      "drop_paths": [
+        "simulator.players",
+        "simulator.starters"
+      ],
+      "drop_tables_title_regex": [
+        "^players$",
+        "current game forecasts",
+        "current player distributions",
+        "Prospective forecasts in the ledger"
+      ]
+    },
+    "artifacts/export/sports/nfl.json": {
+      "drop_paths": [
+        "simulator.players",
+        "simulator.starters"
+      ],
+      "drop_tables_title_regex": [
+        "^players$",
+        "current game forecasts",
+        "current player distributions",
+        "Prospective forecasts in the ledger"
+      ]
+    },
+    "artifacts/export/sports/mlb.json": {
+      "drop_paths": [
+        "simulator.players",
+        "simulator.starters"
+      ],
+      "drop_tables_title_regex": [
+        "^players$",
+        "current game forecasts",
+        "current player distributions",
+        "Prospective forecasts in the ledger"
+      ]
+    },
+    "artifacts/export/sports/tennis.json": {
+      "drop_paths": [
+        "simulator.players",
+        "simulator.starters"
+      ],
+      "drop_tables_title_regex": [
+        "^players$",
+        "current game forecasts",
+        "current player distributions",
+        "Prospective forecasts in the ledger"
+      ]
+    },
+    "artifacts/export/sports/ncaam.json": {
+      "drop_paths": [
+        "simulator.players",
+        "simulator.starters"
+      ],
+      "drop_tables_title_regex": [
+        "^players$",
+        "current game forecasts",
+        "current player distributions",
+        "Prospective forecasts in the ledger"
+      ]
+    }
+  },
+  "text_replacements": {
+    "re:info[a-z]*mylife@gmail\\.com": "the contact address published on the TennisMyLife site"
+  },
+  "allowed_email_patterns": [
+    "*@users.noreply.github.com",
+    "*@example.com",
+    "*@example.org",
+    "noreply@anthropic.com"
+  ],
+  "text_extensions": [
+    ".py",
+    ".md",
+    ".txt",
+    ".json",
+    ".jsonl",
+    ".yml",
+    ".yaml",
+    ".toml",
+    ".cfg",
+    ".ini",
+    ".sh",
+    ".ts",
+    ".tsx",
+    ".js",
+    ".mjs",
+    ".cjs",
+    ".css",
+    ".html",
+    ".bib",
+    ".cff",
+    ".lock",
+    ".sha256",
+    ".example",
+    ".gitignore",
+    ".gitattributes",
+    ""
+  ],
+  "scan_exempt_rules": {
+    "tests/test_release_build.py": [
+      "email",
+      "secret:*",
+      "absolute_home_path"
+    ],
+    "ops/release/build_public.py": [
+      "absolute_home_path",
+      "secret:*"
+    ]
+  },
+  "scrub_exempt": [
+    "ops/release/build_public.py",
+    "ops/release/manifest.json",
+    "tests/test_release_build.py"
+  ]
+}

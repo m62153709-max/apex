@@ -1,0 +1,63 @@
+[
+ {
+  "id": "MLB-H24",
+  "title": "Dynamic opponent-adjusted hierarchical multinomial PA model beats tuned log5 and the Phase II multinomial by a meaningful margin",
+  "sport": "mlb",
+  "mechanism": "Random-walk latent log-odds abilities for batter and pitcher estimated jointly (Kalman/Newton), opponent adjustment, platoon-split states, ageing, tto and pitch-count fatigue",
+  "literature": "Glicko/Kalman local-level; Efron-Morris shrinkage",
+  "data": "Retrosheet 2015-2026 (suspended games excluded), Statcast, Chadwick",
+  "method": "MLB-E25, frozen spec, one test look",
+  "null": "gain below -0.0035 nats/PA vs multinom",
+  "confounders": "seen test seasons; in-game state and observed weather",
+  "metrics": "PA log score",
+  "min_effect": "-0.0035 vs multinom, -0.005 vs log5",
+  "replication": "none",
+  "status": "Inconclusive",
+  "experiments": [
+   "MLB-E25"
+  ],
+  "finding": "vs log5 -0.00246 [-0.0027,-0.0021]; vs multinom -0.0002 [-0.00046,+0.00007]; both below minimum. Ablations: Statcast -0.0017, opponent adjustment -0.0003, binary-per-class +0.0002, drift ~0 (-0.00002), platoon state ~0."
+ },
+ {
+  "id": "MLB-H25",
+  "title": "A physical carry index (air density, wind, fence distance) beats park-factor dummies with linear weather",
+  "sport": "mlb",
+  "mechanism": "distance margin = density and wind carry minus fence distance, class loadings free",
+  "literature": "MLB-E06/E07",
+  "data": "as H24",
+  "method": "MLB-E25 ablation env_parkfactor vs physics variants",
+  "null": "no gain",
+  "confounders": "observed weather",
+  "metrics": "PA log score",
+  "min_effect": "-0.0005",
+  "replication": "none",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E25"
+  ],
+  "finding": "Physics_park minus park_factor +0.00023 [+0.00017,+0.00029] (worse); physics-only vs physics_park +0.00033 worse."
+ },
+ {
+  "id": "MLB-H26",
+  "title": "Phase II MLB headline results survive correcting suspended-game leakage",
+  "sport": "mlb",
+  "mechanism": "36 suspended games keyed to original date",
+  "literature": "",
+  "data": "as H24",
+  "method": "MLB-E20..E24 reruns",
+  "null": "results change materially",
+  "confounders": "",
+  "metrics": "as Phase II",
+  "min_effect": "Phase II",
+  "replication": "none",
+  "status": "Preliminary",
+  "experiments": [
+   "MLB-E20",
+   "MLB-E21",
+   "MLB-E22",
+   "MLB-E23",
+   "MLB-E24"
+  ],
+  "finding": "All five deltas move by <=0.0004 (E08 -0.02456 to -0.02499; E15 -0.00223 to -0.00225; E16 -0.00212 to -0.00210; E19 -0.02892 to -0.02909; E17 -0.00574 to -0.00568)."
+ }
+]

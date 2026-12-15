@@ -1,0 +1,17 @@
+{
+ "id": "BB-E16",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun; future-perturbation tests (bb_leak.py); own stronger baselines (bb_baseline.py); for E09/E10/E15/E17/E18 an independent reimplementation (bb_replicate.py).",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.01120 [-0.01216,-0.01026], date-clustered p=5.4e-120; Holm over the 34 batch-one primaries p=1.8e-118 (week-clustered 9.2e-92).",
+  "Lab's own appeared-only rows: primary is worse."
+ ],
+ "issues": [
+  "Gain is below the pre-registered minimum and reverses conditional on playing.",
+  "Test seasons had been seen by earlier APEX work; no clean holdout."
+ ],
+ "note": "Author status confirmed.",
+ "audited_at": "2026-12-15"
+}

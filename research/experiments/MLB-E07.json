@@ -1,0 +1,126 @@
+{
+ "id": "MLB-E07",
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "Fly-ball distance from launch data: air density and wind",
+ "hypothesis_ids": [
+  "MLB-H11",
+  "MLB-H12",
+  "MLB-H13"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data mlb_statcast 2016-2026 (Baseball Savant)",
+   "Retrosheet gameinfo (temp, wind)",
+   "Open-Meteo archive (pressure, humidity)",
+   "MLB Stats API schedule",
+   "sportsdataverse mlb_parks"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 163660,
+  "n_val": 28161,
+  "n_test": 84539,
+  "train_period": "2016-2022",
+  "val_period": "2023",
+  "test_period": "2024-2026",
+  "join": {
+   "batted_balls_before_join": 1256164,
+   "after_join": 1256164,
+   "open_meteo_share": 0.9957704567238036,
+   "retro_temp_share": 1.0
+  }
+ },
+ "models": {
+  "ev_la": {
+   "description": "xgboost on ev, la",
+   "params": {
+    "best_iteration": 136
+   },
+   "complexity": "medium"
+  },
+  "geom": {
+   "description": "xgboost on ev, la, phi, pull, fence",
+   "params": {
+    "best_iteration": 428
+   },
+   "complexity": "medium"
+  },
+  "geom_temp": {
+   "description": "xgboost on ev, la, phi, pull, fence, temp",
+   "params": {
+    "best_iteration": 383
+   },
+   "complexity": "medium"
+  },
+  "geom_air": {
+   "description": "xgboost on ev, la, phi, pull, fence, rho",
+   "params": {
+    "best_iteration": 247
+   },
+   "complexity": "medium"
+  },
+  "geom_wind": {
+   "description": "xgboost on ev, la, phi, pull, fence, wind_along, wind_cross",
+   "params": {
+    "best_iteration": 415
+   },
+   "complexity": "medium"
+  },
+  "geom_air_wind": {
+   "description": "xgboost on ev, la, phi, pull, fence, rho, wind_along, wind_cross",
+   "params": {
+    "best_iteration": 300
+   },
+   "complexity": "medium"
+  },
+  "geom_park": {
+   "description": "xgboost on ev, la, phi, pull, fence, park_code",
+   "params": {
+    "best_iteration": 404
+   },
+   "complexity": "medium"
+  },
+  "geom_park_air_wind": {
+   "description": "xgboost on ev, la, phi, pull, fence, park_code, rho, wind_along, wind_cross",
+   "params": {
+    "best_iteration": 375
+   },
+   "complexity": "medium"
+  }
+ },
+ "baseline": "geom",
+ "primary": "geom_air_wind",
+ "ablations": [
+  {
+   "added": "temperature",
+   "model": "geom_temp"
+  },
+  {
+   "added": "air density",
+   "model": "geom_air"
+  },
+  {
+   "added": "wind",
+   "model": "geom_wind"
+  },
+  {
+   "added": "park identity",
+   "model": "geom_park"
+  },
+  {
+   "added": "air+wind on park identity",
+   "model": "geom_park_air_wind"
+  },
+  {
+   "removed": "spray and fences",
+   "model": "ev_la"
+  }
+ ],
+ "status": "Inconclusive",
+ "interpretation": "Test crps geom_air_wind minus geom: -0.30263 [-0.34418, -0.26204]; pre-registered minimum effect -0.5.",
+ "weaknesses": "Conditional on contact (EV, LA, spray known only after the ball is hit). Observed game-time temperature/wind from one scorer entry per game; wind not measured at ball height; roof state inferred from Retrosheet sky=dome; ball construction changed across seasons; Statcast imputes some launch data; wall height ignored.",
+ "next_action": "Hourly on-field wind, per-season ball drag, wall heights.",
+ "run_command": "uv run python -m labs.baseball.physics",
+ "saved_at": "2026-12-14T04:27:35.146320+00:00"
+}

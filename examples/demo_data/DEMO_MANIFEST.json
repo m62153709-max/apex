@@ -1,0 +1,8 @@
+{
+ "banner": "SYNTHETIC DEMONSTRATION DATA - not real forecasts",
+ "generator": "ops/release/make_demo_data.py",
+ "note": "In demo mode the terminal's clock is frozen at reference_time so the synthetic upcoming events stay upcoming. Every team, player, forecast, outcome and score is fictional.",
+ "reference_time": "2026-12-15T12:00:00+00:00",
+ "seed": 20261215,
+ "synthetic": true
+}

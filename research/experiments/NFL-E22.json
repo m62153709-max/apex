@@ -1,0 +1,62 @@
+{
+ "id": "NFL-E22",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Strong baseline retune (wide grid, absence renormalisation) vs Phase II baseline",
+ "hypothesis_ids": [
+  "NFL-H25"
+ ],
+ "task": "quantile",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "snap_counts",
+   "injuries"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 83841,
+  "train_period": "2013-(s-1)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined)",
+  "selection_data": "validation 2018-2021"
+ },
+ "models": {
+  "p2base": {
+   "description": "Phase II tuned baseline (rescored)",
+   "params": {},
+   "complexity": "high"
+  },
+  "p2prim": {
+   "description": "Phase II primary (qgb/mc/blend, rescored)",
+   "params": {},
+   "complexity": "high"
+  },
+  "tuned": {
+   "description": "Phase III tuned baseline: wide half-life grid, absence renormalisation, own/opponent volume blend",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "p2base",
+ "primary": "tuned",
+ "status": "Inconclusive",
+ "interpretation": "Standardised CRPS (y and quantiles divided by the 2013-17 conditional sd), test n=83841: p2base 0.3734, p2prim 0.3676, tuned 0.3708. tuned minus p2base -0.0025 [-0.0031,-0.0020] (minimum -0.0037); tuned minus p2prim +0.0032 [+0.0024,+0.0041]. Per-stat raw CRPS tuned minus p2base: targets -0.0113, rec -0.0044, rec_yds -0.0587, carries -0.0284, rush_yds -0.0991, pass_att -0.0123, pass_yds -0.2629. Tuned half-lives (games): targets 3, rec 3, rec_yds 3, carries 1.5, rush_yds 1.5, pass_att 24, pass_yds 32.",
+ "weaknesses": "Test seasons 2022-2026 are previously examined (seen in Phase I and II); selection used 2018-2021 only (sf in {0.15,0}; baseline coordinate descent). 2026 week 14 excluded (frozen raw files lack week-14 snaps; 402 rows mislabelled did-not-play). Candidates exclude new arrivals without a snap in the team's last four games (as Phase II). Weather is observed wind/dome/cold, no precipitation. Yardage per event is iid given player mean (no player-specific boom/bust beyond the mean tilt). QB passing yards and receiver yards are simulated separately (shared volume only), not constrained to sum. Phase II p(play) is reused. n_variants_tried=428. Players' p(play) from final Friday report, not gameday inactives. Stacked across stats after standardisation; group__pos holds the stat name.",
+ "next_action": "Use tuned as the benchmark for any workload claim.",
+ "run_command": "uv run python -m labs.football.phase3.workload.experiments",
+ "n_variants_tried": 428,
+ "saved_at": "2026-12-15T17:32:09.562130+00:00"
+}

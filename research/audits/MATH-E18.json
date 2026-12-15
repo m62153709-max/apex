@@ -1,0 +1,17 @@
+{
+ "id": "MATH-E18",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review: all games of a date predicted before any result of that date is absorbed; tuning stops at the last validation date.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline -0.00150 [-0.00322,+0.00018], p=0.086; Holm over 24 MATH p=1, over all 62 primary tests p=1 (week-clustered 1), BH q(62)=0.12.",
+  "Pre-registered decision rule reapplied: Inconclusive (matches author). Seasons better 5/5; minimum 0.002 NOT met.",
+  "labs/audit/phase2/math_kalman.py (own filter, raw ESPN release files, 5 late games absent, own tuning reaches the same validation loss 0.62947; randomising later margins leaves earlier predictions unchanged). vs lab Elo -0.00152 [-0.00325,+0.00021]; vs Elo+trailing home margin -0.00118 [-0.00267,+0.00031]."
+ ],
+ "issues": [
+  "CI includes 0; below the 0.002 threshold."
+ ],
+ "note": "Author status Inconclusive confirmed.",
+ "audited_at": "2026-12-14"
+}

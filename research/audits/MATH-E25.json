@@ -1,0 +1,17 @@
+{
+ "id": "MATH-E25",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Not rerun (10 replicates x 3 fits too costly). Independent single-replicate recovery simulations of my own (lib_check.py), library review.",
+ "checks": [
+  "Own logistic simulation, true q 0.02: q_hat 0.0201. Own Gaussian simulation, true q 0.10, r 100: q_hat 0.122, r_hat 103 (one replicate each).",
+  "Saved summary: dynamic q_hat mean 0.090 (sd 0.033), static q_hat median 6e-5, consistent with the report."
+ ],
+ "issues": [
+  "Replicated only as 'the estimator recovers q'; the 10-replicate CRPS table (kf_dyn - Elo -0.0345, se 0.015) was not rerun.",
+  "Well-specified world (generator equals the filter), so it cannot say anything about misspecification.",
+  "In the static world the filter still beats Elo by 0.013, so part of any real-data gap is Elo's fixed-gain noise, not drift."
+ ],
+ "note": "Recovery claim supported; no real-data inference.",
+ "audited_at": "2026-12-15"
+}

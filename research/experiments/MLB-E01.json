@@ -1,0 +1,272 @@
+{
+ "id": "MLB-E01",
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "Home-team win probability: records, Elo, starter, bullpen, rest, park",
+ "hypothesis_ids": [
+  "MLB-H01",
+  "MLB-H02",
+  "MLB-H03",
+  "MLB-H04",
+  "MLB-H05"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "n_train": 13025,
+  "n_val": 4853,
+  "n_test": 7280,
+  "train_period": "2016-2021 (2015 warm-up)",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026"
+ },
+ "models": {
+  "home_rate": {
+   "description": "constant training home win rate",
+   "params": {
+    "p": 0.5348944337811901
+   },
+   "complexity": "constant"
+  },
+  "elo": {
+   "description": "Elo tuned on validation",
+   "params": {
+    "k": 6,
+    "hfa": 18,
+    "regress": 0.55,
+    "mov": true
+   },
+   "complexity": "low"
+  },
+  "prev_record": {
+   "description": "logistic on previous-season win% difference",
+   "params": {
+    "C": 0.003,
+    "features": [
+     "wp_prev"
+    ]
+   },
+   "complexity": "low"
+  },
+  "std_record": {
+   "description": "logistic on season-to-date record and run differential",
+   "params": {
+    "C": 0.003,
+    "features": [
+     "wp_std",
+     "rd_std"
+    ]
+   },
+   "complexity": "low"
+  },
+  "elo_sp": {
+   "description": "logistic on Elo logit and starting-pitcher FIP/RA difference",
+   "params": {
+    "C": 0.003,
+    "features": [
+     "elo",
+     "sp_fip",
+     "sp_ra"
+    ]
+   },
+   "complexity": "low"
+  },
+  "logit_full": {
+   "description": "L2 logistic on Elo, records, run rates, starter, bullpen, rest, park",
+   "params": {
+    "C": 0.001,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "sp_fip",
+     "sp_ra",
+     "sp_depth",
+     "sp_rest",
+     "bp_fip",
+     "bp_ra",
+     "bp_load1",
+     "bp_load3",
+     "rest",
+     "sp_exp",
+     "park",
+     "park_x_elo"
+    ]
+   },
+   "complexity": "low"
+  },
+  "logit_no_starter": {
+   "description": "ablation of logit_full",
+   "params": {
+    "C": 0.001,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "bp_fip",
+     "bp_ra",
+     "bp_load1",
+     "bp_load3",
+     "rest",
+     "park",
+     "park_x_elo"
+    ]
+   },
+   "complexity": "low"
+  },
+  "logit_no_bullpen_quality": {
+   "description": "ablation of logit_full",
+   "params": {
+    "C": 0.001,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "sp_fip",
+     "sp_ra",
+     "sp_depth",
+     "sp_rest",
+     "bp_load1",
+     "bp_load3",
+     "rest",
+     "sp_exp",
+     "park",
+     "park_x_elo"
+    ]
+   },
+   "complexity": "low"
+  },
+  "logit_no_bullpen_workload": {
+   "description": "ablation of logit_full",
+   "params": {
+    "C": 0.001,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "sp_fip",
+     "sp_ra",
+     "sp_depth",
+     "sp_rest",
+     "bp_fip",
+     "bp_ra",
+     "rest",
+     "sp_exp",
+     "park",
+     "park_x_elo"
+    ]
+   },
+   "complexity": "low"
+  },
+  "logit_no_rest": {
+   "description": "ablation of logit_full",
+   "params": {
+    "C": 0.001,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "sp_fip",
+     "sp_ra",
+     "sp_depth",
+     "bp_fip",
+     "bp_ra",
+     "bp_load1",
+     "bp_load3",
+     "sp_exp",
+     "park",
+     "park_x_elo"
+    ]
+   },
+   "complexity": "low"
+  },
+  "logit_no_park": {
+   "description": "ablation of logit_full",
+   "params": {
+    "C": 0.001,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "sp_fip",
+     "sp_ra",
+     "sp_depth",
+     "sp_rest",
+     "bp_fip",
+     "bp_ra",
+     "bp_load1",
+     "bp_load3",
+     "rest",
+     "sp_exp"
+    ]
+   },
+   "complexity": "low"
+  },
+  "gbm_full": {
+   "description": "histogram gradient boosting on the logit_full features",
+   "params": {
+    "max_depth": 2,
+    "learning_rate": 0.03,
+    "max_iter": 150,
+    "min_samples_leaf": 300
+   },
+   "complexity": "medium"
+  }
+ },
+ "baseline": "elo",
+ "primary": "logit_full",
+ "ablations": [
+  {
+   "removed": "starter",
+   "model": "logit_no_starter",
+   "note": "sp_fip, sp_ra, sp_depth, sp_rest, sp_exp"
+  },
+  {
+   "removed": "bullpen_quality",
+   "model": "logit_no_bullpen_quality",
+   "note": "bp_fip, bp_ra"
+  },
+  {
+   "removed": "bullpen_workload",
+   "model": "logit_no_bullpen_workload",
+   "note": "bp_load1, bp_load3"
+  },
+  {
+   "removed": "rest",
+   "model": "logit_no_rest",
+   "note": "rest, sp_rest"
+  },
+  {
+   "removed": "park",
+   "model": "logit_no_park",
+   "note": "park, park_x_elo"
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "Test log_loss logit_full minus elo: -0.00259 [-0.00418, -0.00094]; pre-registered minimum effect -0.002.",
+ "weaknesses": "Starting-pitcher features assume the actual starter was announced pre-game. No lineups, injuries or transactions. Bullpen quality is team-level, not by available arm.",
+ "next_action": "Add projected lineups and per-reliever availability.",
+ "run_command": "uv run python -m labs.baseball.features && uv run python -m labs.baseball.games",
+ "saved_at": "2026-12-14T04:27:33.037595+00:00"
+}

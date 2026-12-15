@@ -1,0 +1,17 @@
+{
+ "id": "NFL-E17",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); future-perturbation test of the player table (nfl_leak.py: no pre-cut column changed); scratch-copy rerun (E10, E11, E12, E20 only; others not rerun for lack of compute).",
+ "checks": [
+  "Own rescoring, test: blend minus baseline -0.01413 [-0.02114,-0.00680] (date-clustered); widest-cluster CI [-0.02326,-0.00545], Holm over 24 primaries p=0.012.",
+  "By season: 2022 -0.00403, 2023 -0.02382, 2024 -0.01562, 2025 -0.01474, 2026 -0.01140.",
+  "Own strengthened baseline (lab baseline blended with the player's own last-16-game quantiles, weight 0.1 chosen on validation): primary minus it -0.01330 [-0.02078,-0.00581]; the lab baseline is already strong (strengthened vs lab baseline -0.0008)."
+ ],
+ "issues": [
+  "Gain is below the pre-registered 1% minimum.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Author status confirmed.",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "MLB-E25",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions; pytest of tests/test_mlb_suspended.py (3 pass); suspended-gid check of saved predictions; Phase II vs corrected prediction comparison; MLB-E25 filter future-perturbation test (mlb_dyn_leak.py, filter re-run); log5 recalibration baseline. The Phase II pipelines on corrected tables (E20-E24) and the MLB-E25 fixed-effect fits were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=548640: dyn_full minus log5 -0.00246 [-0.00273,-0.00218] (day-clustered); CIs by cluster: day -0.00273..-0.00218, week -0.00277..-0.00215, game -0.00273..-0.00217; widest [-0.00277,-0.00215].",
+  "By season: 2024 -0.00244, 2025 -0.00235, 2026 -0.00258.",
+  "dyn_full minus log5 -0.00246 (minimum -0.005 not reached); dyn_full minus multinom -0.00020 [-0.00045,+0.00002] (minimum -0.0035). multinom itself is -0.00225 vs log5.",
+  "Filter future-perturbation test (mlb_dyn_leak.py): after scrambling 474972 PA outcomes after day 3447, league offsets, batter, pitcher abilities and variances for the 1611067 earlier PAs change by 0.0 (power: later rows change by up to 1.91 logits). league_logit uses strictly earlier days; day-batched updates; Statcast as-of uses strictly earlier days (asof allow_exact_matches=False).",
+  "Own baseline strengthening (log5 recalibrated on validation with 8 parameters): test 1.4122 vs log5 1.4122 (gain -0.00009), so log5 is not weak; dyn_full minus recalibrated log5 -0.00237.",
+  "Drift (static filter) adds nothing: static minus dyn -0.00002; the 'dynamic' claim is not supported. Statcast is the only large component (no_statcast +0.0017).",
+  "Ordering: prereg and freeze note 13:16; hp.json 12:36; P_*.npy (which include test rows, scored only in eval_e25.py per its docstring and the run log) 12:41-13:16; e25_results.json 13:16:55. The prereg file time is later than the primary test-row prediction file, so 'written before any test look' rests on the code only scoring validation in the fit stage."
+ ],
+ "issues": [
+  "No FROZEN.md hash listing for MLB-E25 (PROTOCOL_HOLDOUT section 1); the 1990-99 holdout cannot test a PA model, so no L1 look exists.",
+  "Test seasons 2024-26 seen in Phase I/II.",
+  "Hyperparameter tuning grids hit lower edges twice and were extended (lab statement; 64 filter configurations + 10 variants = 74 recorded).",
+  "Per-PA log score with the matchup known: not a pre-game forecast.",
+  "Physics carry index lost to park-factor dummies (lab ablation; not re-derived)."
+ ],
+ "note": "Author status confirmed: -0.0025 vs log5 is below the -0.005 minimum and the model is indistinguishable from the Phase II multinomial.",
+ "audited_at": "2026-12-15"
+}

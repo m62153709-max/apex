@@ -1,0 +1,517 @@
+{
+ "n": 312,
+ "kinds": {
+  "game": 16,
+  "player": 296
+ },
+ "missing_required_keys": {},
+ "labs": {
+  "football": 312
+ },
+ "model_versions": {
+  "nfl-v2.0": 312
+ },
+ "experiment_ids": {
+  "NFL-E02": 16,
+  "NFL-E12": 32,
+  "NFL-E14": 192,
+  "NFL-E13": 72
+ },
+ "duplicate_keys": [],
+ "collides_with_existing_ledger_key": 0,
+ "event_start_min_max": [
+  "2026-12-18T01:15:00+00:00",
+  "2026-12-22T01:15:00+00:00"
+ ],
+ "hours_to_start_min_max": [
+  67.8,
+  163.8
+ ],
+ "cutoff_after_now": 0,
+ "tz_naive_event_start": 0,
+ "schedule_file": "games_20261215T05.csv",
+ "schedule_mismatches": [],
+ "n_schedule_mismatches": 0,
+ "game_p_home_range": [
+  0.1546,
+  0.8698
+ ],
+ "game_sign_conflicts_p_home_vs_margin": [
+  {
+   "id": "2026_15_DET_MIN",
+   "p_home": 0.4985,
+   "margin_mean": 0.4
+  }
+ ],
+ "game_margin_mean_range": [
+  -12.18,
+  14.12
+ ],
+ "game_total_range": [
+  41.68,
+  53.69
+ ],
+ "game_sd": [
+  13.25,
+  13.39
+ ],
+ "game_q_order_ok": true,
+ "game_max_gap_logit_vs_gbm": 0.1307,
+ "game_text_flags": {},
+ "n_games_unique": 16,
+ "game_ids": [
+  "2026_15_SF_LAC",
+  "2026_15_SEA_PHI",
+  "2026_15_CHI_BUF",
+  "2026_15_ATL_WAS",
+  "2026_15_BAL_PIT",
+  "2026_15_CIN_CAR",
+  "2026_15_CLE_NYG",
+  "2026_15_IND_TEN",
+  "2026_15_JAX_HOU",
+  "2026_15_MIA_GB",
+  "2026_15_NO_TB",
+  "2026_15_NYJ_ARI",
+  "2026_15_DAL_LA",
+  "2026_15_DEN_LV",
+  "2026_15_DET_MIN",
+  "2026_15_NE_KC"
+ ],
+ "player_unique_event_ids": 296,
+ "player_p_play_range": [
+  0.1522,
+  0.985
+ ],
+ "player_status_counts": {
+  "not listed": 296
+ },
+ "player_p_play_by_status": {
+  "not listed": {
+   "count": 296.0,
+   "mean": 0.874,
+   "min": 0.152,
+   "max": 0.985
+  }
+ },
+ "players_per_day": {
+  "2026-12-18": 24,
+  "2026-12-19": 24,
+  "2026-12-20": 206,
+  "2026-12-21": 17,
+  "2026-12-22": 25
+ },
+ "players_without_report_text": 296,
+ "games_covered_by_players": 16,
+ "games_without_player_records": [],
+ "player_quantile_nonmonotone": 0,
+ "player_negative_quantile": 80,
+ "player_mean_outside_q05_q95": 0,
+ "player_stat_counts": {
+  "pass_yds": 32,
+  "pass_att": 32,
+  "rush_yds": 103,
+  "carries": 103,
+  "snaps": 296,
+  "rec_yds": 247,
+  "rec": 247,
+  "targets": 247
+ },
+ "player_pos_counts": {
+  "WR": 127,
+  "RB": 72,
+  "TE": 65,
+  "QB": 32
+ },
+ "qb_records": [
+  {
+   "id": "2026_15_CHI_BUF:p00-0039918",
+   "name": "Caleb Williams",
+   "team": "CHI",
+   "status": "not listed",
+   "p_play": 0.985
+  },
+  {
+   "id": "2026_15_DET_MIN:p00-0033106",
+   "name": "Jared Goff",
+   "team": "DET",
+   "status": "not listed",
+   "p_play": 0.9834
+  },
+  {
+   "id": "2026_15_CHI_BUF:p00-0034857",
+   "name": "Josh Allen",
+   "team": "BUF",
+   "status": "not listed",
+   "p_play": 0.9838
+  },
+  {
+   "id": "2026_15_CIN_CAR:p00-0039150",
+   "name": "Bryce Young",
+   "team": "CAR",
+   "status": "not listed",
+   "p_play": 0.9794
+  },
+  {
+   "id": "2026_15_JAX_HOU:p00-0039163",
+   "name": "C.J. Stroud",
+   "team": "HOU",
+   "status": "not listed",
+   "p_play": 0.9791
+  },
+  {
+   "id": "2026_15_JAX_HOU:p00-0036971",
+   "name": "Trevor Lawrence",
+   "team": "JAX",
+   "status": "not listed",
+   "p_play": 0.9772
+  },
+  {
+   "id": "2026_15_NO_TB:p00-0034855",
+   "name": "Baker Mayfield",
+   "team": "TB",
+   "status": "not listed",
+   "p_play": 0.9717
+  },
+  {
+   "id": "2026_15_DAL_LA:p00-0026498",
+   "name": "Matthew Stafford",
+   "team": "LA",
+   "status": "not listed",
+   "p_play": 0.9691
+  },
+  {
+   "id": "2026_15_IND_TEN:p00-0040676",
+   "name": "Cam Ward",
+   "team": "TEN",
+   "status": "not listed",
+   "p_play": 0.9642
+  },
+  {
+   "id": "2026_15_BAL_PIT:p00-0033119",
+   "name": "Jacoby Brissett",
+   "team": "BAL",
+   "status": "not listed",
+   "p_play": 0.9615
+  },
+  {
+   "id": "2026_15_MIA_GB:p00-0036264",
+   "name": "Jordan Love",
+   "team": "GB",
+   "status": "not listed",
+   "p_play": 0.9728
+  },
+  {
+   "id": "2026_15_CIN_CAR:p00-0036442",
+   "name": "Joe Burrow",
+   "team": "CIN",
+   "status": "not listed",
+   "p_play": 0.9794
+  },
+  {
+   "id": "2026_15_MIA_GB:p00-0040014",
+   "name": "Kyle McCord",
+   "team": "MIA",
+   "status": "not listed",
+   "p_play": 0.9456
+  },
+  {
+   "id": "2026_15_DET_MIN:p00-0029604",
+   "name": "Kirk Cousins",
+   "team": "MIN",
+   "status": "not listed",
+   "p_play": 0.963
+  },
+  {
+   "id": "2026_15_DEN_LV:p00-0039732",
+   "name": "Bo Nix",
+   "team": "DEN",
+   "status": "not listed",
+   "p_play": 0.9705
+  },
+  {
+   "id": "2026_15_NE_KC:p00-0033873",
+   "name": "Patrick Mahomes",
+   "team": "KC",
+   "status": "not listed",
+   "p_play": 0.9668
+  },
+  {
+   "id": "2026_15_DAL_LA:p00-0033077",
+   "name": "Dak Prescott",
+   "team": "DAL",
+   "status": "not listed",
+   "p_play": 0.964
+  },
+  {
+   "id": "2026_15_CLE_NYG:p00-0039923",
+   "name": "J.J. McCarthy",
+   "team": "NYG",
+   "status": "not listed",
+   "p_play": 0.9256
+  },
+  {
+   "id": "2026_15_NYJ_ARI:p00-0030565",
+   "name": "Geno Smith",
+   "team": "NYJ",
+   "status": "not listed",
+   "p_play": 0.9529
+  },
+  {
+   "id": "2026_15_NE_KC:p00-0038476",
+   "name": "Tommy DeVito",
+   "team": "NE",
+   "status": "not listed",
+   "p_play": 0.8745
+  },
+  {
+   "id": "2026_15_DEN_LV:p00-0041562",
+   "name": "Fernando Mendoza",
+   "team": "LV",
+   "status": "not listed",
+   "p_play": 0.8285
+  },
+  {
+   "id": "2026_15_SEA_PHI:p00-0039398",
+   "name": "Joe Milton III",
+   "team": "PHI",
+   "status": "not listed",
+   "p_play": 0.8142
+  },
+  {
+   "id": "2026_15_ATL_WAS:p00-0039910",
+   "name": "Jayden Daniels",
+   "team": "WAS",
+   "status": "not listed",
+   "p_play": 0.912
+  },
+  {
+   "id": "2026_15_SF_LAC:p00-0036355",
+   "name": "Justin Herbert",
+   "team": "LAC",
+   "status": "not listed",
+   "p_play": 0.9472
+  },
+  {
+   "id": "2026_15_SF_LAC:p00-0037834",
+   "name": "Brock Purdy",
+   "team": "SF",
+   "status": "not listed",
+   "p_play": 0.9614
+  },
+  {
+   "id": "2026_15_SEA_PHI:p00-0034869",
+   "name": "Sam Darnold",
+   "team": "SEA",
+   "status": "not listed",
+   "p_play": 0.9126
+  },
+  {
+   "id": "2026_15_IND_TEN:p00-0039164",
+   "name": "Anthony Richardson",
+   "team": "IND",
+   "status": "not listed",
+   "p_play": 0.8791
+  },
+  {
+   "id": "2026_15_NO_TB:p00-0039376",
+   "name": "Spencer Rattler",
+   "team": "NO",
+   "status": "not listed",
+   "p_play": 0.8554
+  },
+  {
+   "id": "2026_15_BAL_PIT:p00-0034771",
+   "name": "Mason Rudolph",
+   "team": "PIT",
+   "status": "not listed",
+   "p_play": 0.7596
+  },
+  {
+   "id": "2026_15_CLE_NYG:p00-0040668",
+   "name": "Shedeur Sanders",
+   "team": "CLE",
+   "status": "not listed",
+   "p_play": 0.821
+  },
+  {
+   "id": "2026_15_ATL_WAS:p00-0027973",
+   "name": "Andy Dalton",
+   "team": "ATL",
+   "status": "not listed",
+   "p_play": 0.8024
+  },
+  {
+   "id": "2026_15_NYJ_ARI:p00-0039577",
+   "name": "Kedon Slovis",
+   "team": "ARI",
+   "status": "not listed",
+   "p_play": 0.5525
+  }
+ ],
+ "listed_out_or_doubtful": [],
+ "questionable": 0,
+ "high_p_play_but_out": 0,
+ "limitations_sample": [
+  "audit status: unaudited (NFL-E20 Preliminary, NFL-E12 Preliminary, NFL-E18 Preliminary, NFL-E13 Inconclusive, NFL-E17 Inconclusive, NFL-E19 Preliminary)",
+  "players new to the team are not covered",
+  "research forecast, not betting advice"
+ ],
+ "data_completeness_sample": "208 completed 2026 games; latest kicked off 2026-12-15 01:15 UTC. Results missing for finished games: none. Play-by-play missing: ['2026_14_PIT_JAX']. In progress and excluded: none. Observed temperature present for 45 of the 2026 games. Files retrieved 2026-12-15T05Z.",
+ "assumption_sample": [
+  "stat quantiles are conditional on at least one offensive snap; p_play is separate",
+  "roles carry over from the team's previous four games",
+  "the listed starting QB is used for passing"
+ ],
+ "missing_sample": [
+  "forecast weather (neutral values used)",
+  "inactives announced 90 minutes before kickoff",
+  "week 15 injury report (p_play from the no-report model)"
+ ],
+ "player_sample": {
+  "kind": "player",
+  "lab": "football",
+  "sport": "nfl",
+  "event_id": "2026_15_CHI_BUF:p00-0039918",
+  "event_start": "2026-12-20T01:20:00+00:00",
+  "description": "Caleb Williams (CHI vs BUF), 2026 week 15",
+  "model_version": "nfl-v2.0",
+  "experiment_id": "NFL-E12",
+  "information_cutoff": "2026-12-15T05:27:42.053851+00:00",
+  "distribution": {
+   "p_play": 0.985,
+   "pass_yds": {
+    "mean": 237.05,
+    "q05": 115.63,
+    "q10": 139.1,
+    "q25": 183.03,
+    "q50": 232.54,
+    "q75": 285.06,
+    "q90": 341.38,
+    "q95": 376.33
+   },
+   "pass_att": {
+    "mean": 33.39,
+    "q05": 20.6,
+    "q10": 23.13,
+    "q25": 27.53,
+    "q50": 33.18,
+    "q75": 38.68,
+    "q90": 44.18,
+    "q95": 47.07
+   },
+   "rush_yds": {
+    "mean": 18.12,
+    "q05": -0.8,
+    "q10": 0.18,
+    "q25": 4.46,
+    "q50": 12.95,
+    "q75": 26.21,
+    "q90": 41.76,
+    "q95": 54.22
+   },
+   "carries": {
+    "mean": 3.93,
+    "q05": 0.16,
+    "q10": 0.98,
+    "q25": 2.01,
+    "q50": 3.32,
+    "q75": 5.31,
+    "q90": 7.27,
+    "q95": 9.17
+   },
+   "snaps": {
+    "mean": 62.66,
+    "q05": 36.32,
+    "q10": 49.4,
+    "q25": 58.43,
+    "q50": 65.19,
+    "q75": 69.57,
+    "q90": 75.78,
+    "q95": 79.58
+   }
+  },
+  "assumptions": [
+   "stat quantiles are conditional on at least one offensive snap; p_play is separate",
+   "roles carry over from the team's previous four games",
+   "the listed starting QB is used for passing"
+  ],
+  "missing_information": [
+   "forecast weather (neutral values used)",
+   "inactives announced 90 minutes before kickoff",
+   "week 15 injury report (p_play from the no-report model)"
+  ],
+  "limitations": [
+   "audit status: unaudited (NFL-E20 Preliminary, NFL-E12 Preliminary, NFL-E18 Preliminary, NFL-E13 Inconclusive, NFL-E17 Inconclusive, NFL-E19 Preliminary)",
+   "players new to the team are not covered",
+   "research forecast, not betting advice"
+  ],
+  "factors": {
+   "player": "Caleb Williams",
+   "team": "CHI",
+   "opponent": "BUF",
+   "position": "QB",
+   "report_status": "not listed",
+   "expected_snap_share_last4": 1.0,
+   "baseline_median": {
+    "pass_yds": 241.3,
+    "pass_att": 32.2,
+    "rush_yds": 16.8,
+    "carries": 3.0,
+    "snaps": 66.2
+   },
+   "stats_conditional_on_playing": true,
+   "rho_with_top_receiver_yards": 0.411
+  },
+  "data_completeness": "208 completed 2026 games; latest kicked off 2026-12-15 01:15 UTC. Results missing for finished games: none. Play-by-play missing: ['2026_14_PIT_JAX']. In progress and excluded: none. Observed temperature present for 45 of the 2026 games. Files retrieved 2026-12-15T05Z."
+ },
+ "game_sample": {
+  "kind": "game",
+  "lab": "football",
+  "event_id": "2026_15_SF_LAC",
+  "sport": "nfl",
+  "event_start": "2026-12-18T01:15:00+00:00",
+  "description": "SF at LAC, 2026 week 15",
+  "model_version": "nfl-v2.0",
+  "experiment_id": "NFL-E02",
+  "information_cutoff": "2026-12-15T05:27:42.053851+00:00",
+  "distribution": {
+   "p_home": 0.1546,
+   "margin_mean": -12.18,
+   "margin_sd": 13.25,
+   "margin_q05": -33.97,
+   "margin_q95": 9.62,
+   "total_mean": 51.65,
+   "total_sd": 13.39
+  },
+  "assumptions": [
+   "p_home from logit_full; margin and total from ridge models; Gaussian spread",
+   "listed starting QBs play",
+   "retractable roofs with blank status are closed"
+  ],
+  "missing_information": [
+   "injuries and inactives (not used by the game models)",
+   "forecast weather (neutral values: outdoor wind 8 mph, 60F)",
+   "confirmed starting QBs (taken from the nflverse schedule file)"
+  ],
+  "limitations": [
+   "audit status: NFL-E02 (p_home) Replicated; NFL-E05 (margin) and NFL-E06 (total) Validated",
+   "p_home and margin_mean come from different models and can disagree slightly",
+   "the closing market was a better predictor than these models in the backtest",
+   "research forecast, not betting advice"
+  ],
+  "factors": {
+   "elo_diff_with_home": -308.6,
+   "qb_value_diff": -0.1463,
+   "rest_diff_days": 0.0,
+   "travel_1000km": 0.5,
+   "home_qb": "Justin Herbert",
+   "away_qb": "Brock Purdy",
+   "alternative_p_home": {
+    "gbm": 0.2853,
+    "elo": 0.1448,
+    "elo_qb": 0.1374
+   }
+  },
+  "data_completeness": "208 completed 2026 games; latest kicked off 2026-12-15 01:15 UTC. Results missing for finished games: none. Play-by-play missing: ['2026_14_PIT_JAX']. In progress and excluded: none. Observed temperature present for 45 of the 2026 games. Files retrieved 2026-12-15T05Z."
+ }
+}

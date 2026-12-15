@@ -1,0 +1,68 @@
+{
+ "id": "MATH-E18",
+ "agent": "apex-mathematics",
+ "sport": "nba",
+ "title": "Kalman margin rating vs tuned Elo (NBA win probability)",
+ "hypothesis_ids": [
+  "MATH-H03"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_team_boxscores / player_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 4949,
+  "n_test": 5651,
+  "train_period": "2006-2018 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2019-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "all NBA regular-season, play-in and playoff games"
+ },
+ "models": {
+  "elo": {
+   "description": "BB-E01 elo_mov as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "kalman": {
+   "description": "Kalman/Bayesian dynamic margin rating",
+   "complexity": "medium",
+   "params": {
+    "obs_sd": 12.00059,
+    "drift_var_per_day": 0.09806,
+    "season_carry": 0.54172,
+    "season_sd": 2.45103,
+    "prior_sd": 6.47946,
+    "cap": 20.0,
+    "val_log_loss": 0.62947
+   }
+  },
+  "elo_platt": {
+   "description": "lab Elo with val-fitted Platt map",
+   "complexity": "low",
+   "params": {}
+  },
+  "kalman_static": {
+   "description": "same filter with no drift or season reversion (static partial pooling)",
+   "complexity": "low",
+   "params": {}
+  }
+ },
+ "baseline": "elo",
+ "primary": "kalman",
+ "status": "Inconclusive",
+ "interpretation": "Test log loss primary minus baseline -0.0015 (95% CI -0.0032 to +0.0003); pre-set minimum improvement 0.002.",
+ "weaknesses": "Test blocks already scored for the Elo comparators by the source labs. Gaussian margin assumption; no roster, QB or rest information (same inputs as margin Elo). Kalman tuning budget (continuous optimiser) exceeds the Elo grid search.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.statespace",
+ "ablations": [
+  {
+   "removed": "rating drift and season reversion",
+   "model": "kalman_static",
+   "note": "vs kalman"
+  }
+ ],
+ "saved_at": "2026-12-14T04:52:25.412452+00:00"
+}

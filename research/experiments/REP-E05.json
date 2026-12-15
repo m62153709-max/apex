@@ -1,0 +1,51 @@
+{
+ "id": "REP-E05",
+ "agent": "replication-a",
+ "phase": 2,
+ "sport": "nfl",
+ "title": "De-vigged NFL moneyline as a calibrated win probability (benchmark study)",
+ "hypothesis_ids": [
+  "REP-H05"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse games.csv (CC-BY-4.0); closing moneylines used only as the object under test"
+  ],
+  "n_train": 2007,
+  "n_val": 1959,
+  "n_test": 2628,
+  "train_period": "seasons before 2008-2015",
+  "val_period": "2008-2015",
+  "test_period": "2016-2025"
+ },
+ "models": {
+  "homerate": {
+   "description": "prior-season home win rate",
+   "params": "",
+   "complexity": 1
+  },
+  "market": {
+   "description": "de-vigged closing moneyline (BENCHMARK, not an APEX model)",
+   "params": "",
+   "complexity": 0
+  },
+  "market_recal": {
+   "description": "logistic recalibration of market fitted on prior seasons",
+   "params": "2",
+   "complexity": 2
+  }
+ },
+ "baseline": "homerate",
+ "primary": "market",
+ "status": "Preliminary",
+ "interpretation": "Recalibration minus market test log loss -0.0001 (95% CI -0.0007 to +0.0006).",
+ "weaknesses": [
+  "Closing market prices are a benchmark only and must never enter an APEX feature set.",
+  "nflverse moneylines differ in source from the paper's Sports Insights data.",
+  "Ties excluded from log loss."
+ ],
+ "next_action": "Use as the calibration benchmark.",
+ "run_command": "uv run python -m labs.replication.a.nfl",
+ "saved_at": "2026-12-14T22:39:24.563497+00:00"
+}

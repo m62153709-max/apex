@@ -1,0 +1,18 @@
+{
+ "id": "NFL-E02",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; games/players rerun; future-perturbation test on team_features/Elo.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.01173 [-0.02046,-0.00276], p=0.011, Holm-adjusted p=0.11 (week-clustered 0.11), BH q=0.013, over 38 primary tests.",
+  "Seasons better than baseline: 4/5; pre-registered minimum 0.005 met.",
+  "Own Elo+record+QB+rest vs own Elo -0.0118 [-0.0197,-0.0037]."
+ ],
+ "issues": [
+  "Fails Holm (p=0.11).",
+  "Uses the listed (actual) starting QB and observed temperature/wind."
+ ],
+ "note": "Reproduced; does not survive family-wise correction.",
+ "audited_at": "2026-12-13"
+}

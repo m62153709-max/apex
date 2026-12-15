@@ -1,0 +1,24 @@
+{
+ "id": "TEN-E25",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (day/week/tournament clusters); future-perturbation test of the Elo and dynamic filters (ten_leak.py); independent re-tuning of the Elo baseline (continued search from the lab optimum plus a perturbed restart, 200 evaluations each, ten_baseline.py); FROZEN hashes recomputed. The 220-evaluation filter searches and the stack/totals/sets validation grids were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=14257: dyn_cal minus e3_cal -0.00460 [-0.00709,-0.00221] (day-clustered); CIs by cluster: day -0.00709..-0.00221, week -0.00703..-0.00227, tourney -0.00685..-0.00231; widest [-0.00709,-0.00221].",
+  "By season: 1996 -0.00572, 1997 -0.00191, 1998 -0.00667, 1999 -0.00402.",
+  "Holm within TEN (widest-cluster p 0.001): adjusted 0.01.",
+  "Filter future-perturbation test (ten_leak.json): winners/losers, ranks, ages, scores flipped/permuted for all 2024+ matches; Elo and dynamic filter outputs for pre-cut matches change by 0.0 on both tours.",
+  "Ordering: ratings tuned 13:17/13:41, config 13:43, prereg 13:50:04, FROZEN 13:50:10, E25/E26 saved 14:00:05/14:00:08; old.py hash matches FROZEN.md; one save per experiment (a dry run cannot be excluded without version control).",
+  "Same Elo baseline whose tuning was independently confirmed (see E19)."
+ ],
+ "issues": [
+  "FROZEN hash check: 14 of 15 files in FROZEN.md recompute to the listed SHA-256; research/hypotheses/phase3_tennis.json was edited after freezing (code, configs, ratings and the prereg are unchanged).",
+  "n_variants_tried differs between report (about 720 per tour) and the experiment JSONs (480/481).",
+  "Ablations (TEN-H24) were not run; dynamic components are untested.",
+  "ATP eta (volatility) at its bound with the wrong sign: volatility structure inactive.",
+  "Test seasons were already seen in Phase I/II; no fresh holdout, so nothing here can be Validated.",
+  "Coefficients of the stack fitted 2005-2023 (backwards in time); data are an unofficial mirror; stand-alone metric only; 1996 first-season ratings have 5 years of warm-up only."
+ ],
+ "note": "Reproduced out of era: single frozen look, hyper-parameters from 2014-2023 tuning, effect 0.0046 (minimum 0.002), widest CI excludes zero, Holm over ten 0.01, positive in all four seasons. Not Validated (a retrospective transfer test).",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "BB-E44",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Not a saved experiment. Recomputed: box-prior minus plain ridge win -0.00107 [-0.00216,-0.00002], margin -0.01416 [-0.02479,-0.00389].",
+  "Future perturbation (stint points of all months from 2025-12 randomised, 77397 observations): ridge and box-prior RAPM paths for 2025-09..2025-12 unchanged (max abs diff 0.0e+00, 0.0e+00). Kalman path changed by 0.19 through the global pooled variance sigma2 (computed over all months incl. test); with sigma2 held equal the difference is 0.0e+00."
+ ],
+ "issues": [
+  "Test seasons were already examined (Phase I/II); nothing here is clean evidence. Not Validated.",
+  "Kalman RAPM uses a pooled stint variance computed on all months, test included (small look-ahead; not a primary).",
+  "WOWY baseline grids have the best variant at an edge (20 of {20,60,200}; 730 of {180,365,730}); more tuning of the baseline can only make the RAPM look worse.",
+  "Stint reconstruction only enters ratings after the game completes (months strictly earlier), so within-game substitution order cannot leak into a forecast."
+ ],
+ "note": "The hierarchical box prior helps plain RAPM slightly (below minimum) but does not pass tuned WOWY; reproduced.",
+ "audited_at": "2026-12-15"
+}

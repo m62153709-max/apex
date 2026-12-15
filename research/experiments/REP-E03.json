@@ -1,0 +1,60 @@
+{
+ "id": "REP-E03",
+ "agent": "replication-a",
+ "phase": 2,
+ "sport": "nba",
+ "title": "Manner: heteroscedasticity and dynamics vs static NBA margin model",
+ "hypothesis_ids": [
+  "REP-H03"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_schedules (CC-BY-4.0)"
+  ],
+  "n_train": 2006,
+  "n_val": 4838,
+  "n_test": 7276,
+  "train_period": "seasons before 2007-2014",
+  "val_period": "2007-2014",
+  "test_period": "2015-2026"
+ },
+ "models": {
+  "ols": {
+   "description": "static strengths + home + back-to-back, within season",
+   "params": "OLS",
+   "complexity": 31
+  },
+  "het": {
+   "description": "team-specific variances, MLE",
+   "params": "MLE",
+   "complexity": 61
+  },
+  "dyn": {
+   "description": "AR(1) strengths, exact Gaussian ML, hyperparameters every 21 days",
+   "params": "phi,sigma2,q2",
+   "complexity": 34
+  },
+  "decay": {
+   "description": "tuned decay-weighted ridge using previous season",
+   "params": [
+    120.0,
+    0.6,
+    2.0
+   ],
+   "complexity": 31
+  }
+ },
+ "baseline": "ols",
+ "primary": "dyn",
+ "status": "Preliminary",
+ "interpretation": "Dynamic minus OLS test MSE -0.159 (95% CI -0.305 to -0.003); het minus OLS +0.477; pre-registered meaningful difference 0.5.",
+ "weaknesses": [
+  "Test seasons 2023-2026 were already seen by Phase I labs.",
+  "No betting spreads for the NBA, so the paper's market comparison and combination are not replicated.",
+  "Dynamic model is exact ML (the paper used an approximate scalar Kalman filter) and ties team innovation variances."
+ ],
+ "next_action": "Use decay-weighted multi-season strengths as the NBA baseline.",
+ "run_command": "uv run python -m labs.replication.a.manner",
+ "saved_at": "2026-12-14T22:52:44.911830+00:00"
+}

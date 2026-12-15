@@ -1,0 +1,171 @@
+{
+ "MATH-E01": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:40.937108+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.159318+00:00"
+ },
+ "MATH-E02": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.022970+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.246150+00:00"
+ },
+ "MATH-E03": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.067164+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.291380+00:00"
+ },
+ "MATH-E04": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.096740+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.322093+00:00"
+ },
+ "MATH-E05": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.139644+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.366193+00:00"
+ },
+ "MATH-E06": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.187991+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.417247+00:00"
+ },
+ "MATH-E07": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.229283+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.463588+00:00"
+ },
+ "MATH-E08": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.255390+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.489843+00:00"
+ },
+ "MATH-E09": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.286860+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.522202+00:00"
+ },
+ "MATH-E10": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.399258+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.642053+00:00"
+ },
+ "MATH-E11": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.707755+00:00",
+  "original_saved_at": "2026-12-14T04:30:47.957564+00:00"
+ },
+ "MATH-E12": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.796179+00:00",
+  "original_saved_at": "2026-12-14T04:30:48.048177+00:00"
+ },
+ "MATH-E13": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:41.907830+00:00",
+  "original_saved_at": "2026-12-14T04:30:48.163874+00:00"
+ },
+ "MATH-E14": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:42.157610+00:00",
+  "original_saved_at": "2026-12-14T04:30:48.424686+00:00"
+ },
+ "MATH-E15": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:24:42.383816+00:00",
+  "original_saved_at": "2026-12-14T04:30:48.675914+00:00"
+ },
+ "MATH-E16": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:28:03.247676+00:00",
+  "original_saved_at": "2026-12-14T04:44:44.601039+00:00"
+ },
+ "MATH-E17": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:28:03.403701+00:00",
+  "original_saved_at": "2026-12-14T04:44:44.780902+00:00"
+ },
+ "MATH-E18": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:40:54.067462+00:00",
+  "original_saved_at": "2026-12-14T04:52:25.412452+00:00"
+ },
+ "MATH-E19": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:40:54.502989+00:00",
+  "original_saved_at": "2026-12-14T04:52:25.493752+00:00"
+ },
+ "MATH-E20": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:28:03.437610+00:00",
+  "original_saved_at": "2026-12-14T04:44:44.821362+00:00"
+ },
+ "MATH-E21": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:40:54.625307+00:00",
+  "original_saved_at": "2026-12-14T04:52:25.536316+00:00"
+ },
+ "MATH-E22": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:41:23.889098+00:00",
+  "original_saved_at": "2026-12-14T04:52:57.469265+00:00"
+ },
+ "MATH-E23": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:41:41.053274+00:00",
+  "original_saved_at": "2026-12-14T04:53:05.109032+00:00"
+ },
+ "MATH-E24": {
+  "same_rows_and_columns": true,
+  "max_abs_diff": 0.0,
+  "status_same": true,
+  "rerun_saved_at": "2026-12-14T22:41:48.606921+00:00",
+  "original_saved_at": "2026-12-14T04:53:08.267411+00:00"
+ },
+ "results_sim_identical": true
+}

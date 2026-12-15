@@ -1,0 +1,99 @@
+[
+ {
+  "id": "BB-H-LU1",
+  "title": "Stint-based box-prior RAPM roster strength beats WOWY roster-aware strength for NBA win/margin",
+  "sport": "nba",
+  "mechanism": "Stint data identify on-court impact with teammates/opponents controlled; hierarchical box prior stabilises low-minute players",
+  "literature": "Rosenbaum 2004; Sill 2010 (RAPM); Engelmann 2017 (Bayesian RAPM); BPM prior",
+  "data": "ESPN-derived pbp stints 2018-2027",
+  "method": "BB-E40/E41: ridge/box-prior/Kalman RAPM x Phase II expected minutes -> logit/ridge game models",
+  "null": "No gain over tuned WOWY with same injury info",
+  "confounders": "minutes model shared; seen test seasons",
+  "metrics": "log loss, Gaussian CRPS, date-clustered bootstrap",
+  "min_effect": "0.003 log loss; 0.03 CRPS",
+  "replication": "audit rerun",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E40",
+   "BB-E41"
+  ],
+  "finding": "Better on validation (log loss 0.6135 vs 0.6163; CRPS 7.532 vs 7.553), but on test worse by +0.0019 log loss [-0.0016,+0.0054] and +0.029 CRPS [-0.004,+0.061]; no gain."
+ },
+ {
+  "id": "BB-H-LU2",
+  "title": "Oracle minutes: RAPM quality alone vs WOWY",
+  "sport": "nba",
+  "mechanism": "Remove minutes uncertainty",
+  "literature": "",
+  "data": "as above",
+  "method": "BB-E39",
+  "null": "no difference",
+  "confounders": "",
+  "metrics": "CRPS",
+  "min_effect": "0.03",
+  "replication": "audit",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E39"
+  ],
+  "finding": "With actual minutes box-prior+WOWY stack vs tuned WOWY: -0.0003 CRPS [-0.020,+0.019]; RAPM does not add information beyond WOWY even with known minutes."
+ },
+ {
+  "id": "BB-H-LU3",
+  "title": "Dynamic (Kalman, aging, injury-return) ratings improve on static/EW ridge",
+  "sport": "nba",
+  "mechanism": "Ratings drift",
+  "literature": "",
+  "data": "as above",
+  "method": "stint-level validation grid and game-level ablation",
+  "null": "no gain",
+  "confounders": "",
+  "metrics": "stint wMSE; game CRPS",
+  "min_effect": "",
+  "replication": "",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E40",
+   "BB-E41"
+  ],
+  "finding": "Stint holdout: Kalman 0.755% vs ridge EW 0.71% gain over null; aging drift and injury-return variance were not supported (selected 0). Game level Kalman-ridge CRPS -0.0002 [-0.016,+0.015]; no-decay ridge not worse than decayed."
+ },
+ {
+  "id": "BB-H-LU4",
+  "title": "Possession model (pace x lineup ppp) improves NBA totals",
+  "sport": "nba",
+  "mechanism": "",
+  "literature": "",
+  "data": "as above",
+  "method": "BB-E42",
+  "null": "no gain",
+  "confounders": "",
+  "metrics": "CRPS",
+  "min_effect": "0.03",
+  "replication": "",
+  "status": "Inconclusive",
+  "experiments": [
+   "BB-E42"
+  ],
+  "finding": "poss_bpm vs injury-aware ridge: -0.0135 CRPS [-0.035,+0.009], below minimum 0.03."
+ },
+ {
+  "id": "BB-H-LU5",
+  "title": "Lineup synergy (low-rank pairwise) is supported by the data",
+  "sport": "nba",
+  "mechanism": "",
+  "literature": "",
+  "data": "stints",
+  "method": "BB-E46 low-rank offence interaction, ridge",
+  "null": "no improvement",
+  "confounders": "",
+  "metrics": "held-out weighted MSE",
+  "min_effect": "",
+  "replication": "",
+  "status": "Rejected",
+  "experiments": [
+   "BB-E46"
+  ],
+  "finding": "Validation gain at most 0.01% (0.38 of 3927.7); at test interaction is worse by +1.48 MSE [+0.73,+2.23]. Data do not support lineup interactions."
+ }
+]

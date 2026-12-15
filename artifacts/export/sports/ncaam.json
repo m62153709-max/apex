@@ -1,0 +1,1853 @@
+{
+ "sport": "ncaam",
+ "title": "NCAA men's basketball forecasting",
+ "as_of": "2026-12-14 (results through 2026-12-13 US time)",
+ "datasets": [
+  {
+   "name": "Game results, team box scores and schedules (sportsdataverse, ESPN-derived)",
+   "source": "github.com/sportsdataverse/sportsdataverse-data releases",
+   "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases",
+   "license": "CC-BY-4.0",
+   "rows": 96517,
+   "coverage": "seasons 2011-2027, 34 parquet files",
+   "limitations": "ESPN-derived; a few games lack box scores (see data/processed/basketball/validation.json)"
+  },
+  {
+   "name": "ESPN public scoreboard JSON",
+   "source": "site.api.espn.com",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/",
+   "license": "ESPN terms; facts only",
+   "rows": 14,
+   "coverage": "Dec 11-22 2026 snapshots",
+   "limitations": "rows = number of daily snapshot files; used for latest results and start times"
+  }
+ ],
+ "tables": [
+  {
+   "title": "Test-season results (2023-2027)",
+   "columns": [
+    "id",
+    "experiment",
+    "n",
+    "loss",
+    "baseline",
+    "baseline loss",
+    "primary",
+    "primary loss",
+    "delta",
+    "95% CI"
+   ],
+   "rows": [
+    [
+     "BB-E06",
+     "NCAAM win probability",
+     24535,
+     "log_loss",
+     "elo_mov",
+     0.5363,
+     "logit_full",
+     0.5292,
+     -0.0072,
+     "[-0.0087, -0.0056]"
+    ],
+    [
+     "BB-E07",
+     "NCAAM margin distribution (Gaussian)",
+     24535,
+     "crps",
+     "elo_linear",
+     6.5875,
+     "ridge_full",
+     6.4758,
+     -0.1116,
+     "[-0.1287, -0.0949]"
+    ]
+   ],
+   "note": "Recomputed by apex.scoring. Negative delta = primary better. Unaudited."
+  },
+  {
+   "title": "Hypotheses",
+   "columns": [
+    "id",
+    "hypothesis",
+    "status",
+    "finding"
+   ],
+   "rows": [
+    [
+     "BB-H02",
+     "Opponent-adjusted efficiency/pace ratings improve on MOV-Elo",
+     "Inconclusive",
+     "Discovery/validation: -0.0017 log-loss gain (NBA) [95% CI -0.0050, +0.0015], n=4949. Test 2023-2027: -0.0001 log-loss gain (NBA) [95% CI -0.0030, +0.0028], n=5651 NCAAM test: +0.0049 log-loss gain [95% CI +0.0026, +0.0072], n=24535."
+    ],
+    [
+     "BB-H14",
+     "NCAAM home advantage exceeds NBA home advantage",
+     "Inconclusive",
+     "Test 2023-2027: +0.9758 points (NCAAM minus NBA) [95% CI +0.5019, +1.4497], n=18614 NCAAM conference home margin decline per season (excl. 2021, 2027): +0.0489 points/season [95% CI +0.0145, +0.0834], n=14."
+    ]
+   ],
+   "note": "Pre-registered rule; test seasons 2023-2027. Hypothesis statuses are the authoring lab's own and were not individually audited."
+  },
+  {
+   "title": "Home margin by season (conference games)",
+   "columns": [
+    "season",
+    "mean home margin (pts)"
+   ],
+   "rows": [
+    [
+     2012,
+     3.69
+    ],
+    [
+     2013,
+     3.55
+    ],
+    [
+     2014,
+     3.14
+    ],
+    [
+     2015,
+     3.26
+    ],
+    [
+     2016,
+     3.19
+    ],
+    [
+     2017,
+     2.88
+    ],
+    [
+     2018,
+     3.44
+    ],
+    [
+     2019,
+     3.1
+    ],
+    [
+     2020,
+     3.39
+    ],
+    [
+     2021,
+     2.5
+    ],
+    [
+     2022,
+     2.53
+    ],
+    [
+     2023,
+     3.3
+    ],
+    [
+     2024,
+     2.85
+    ],
+    [
+     2025,
+     3.04
+    ],
+    [
+     2026,
+     2.6
+    ],
+    [
+     2027,
+     2.29
+    ]
+   ],
+   "note": "Non-neutral games. 2027 is partial."
+  }
+ ],
+ "assumptions": [
+  "Margin and total are approximately Gaussian with constant spread",
+  "Simulator is an additive linear approximation of the scored models and was not itself scored",
+  "Team ratings carry over between seasons with shrinkage"
+ ],
+ "limitations": [
+  "No roster, transfer or injury information; early-season ratings are weak",
+  "Only teams with >=15 games last season (Division I proxy)",
+  "No player layer",
+  "46 prospective ncaam forecasts recorded in the ledger; none scored yet",
+  "Audit verdicts per experiment are in research/audits/ and apply to backtests only, not to the simulator."
+ ],
+ "simulator": {
+  "kind": "margin",
+  "teams": [
+   {
+    "id": "356",
+    "name": "Illinois Fighting Illini",
+    "rating": 29.23
+   },
+   {
+    "id": "248",
+    "name": "Houston Cougars",
+    "rating": 24.48
+   },
+   {
+    "id": "150",
+    "name": "Duke Blue Devils",
+    "rating": 22.88
+   },
+   {
+    "id": "238",
+    "name": "Vanderbilt Commodores",
+    "rating": 22.58
+   },
+   {
+    "id": "12",
+    "name": "Arizona Wildcats",
+    "rating": 21.76
+   },
+   {
+    "id": "2305",
+    "name": "Kansas Jayhawks",
+    "rating": 20.89
+   },
+   {
+    "id": "328",
+    "name": "Utah State Aggies",
+    "rating": 20.7
+   },
+   {
+    "id": "57",
+    "name": "Florida Gators",
+    "rating": 20.01
+   },
+   {
+    "id": "66",
+    "name": "Iowa State Cyclones",
+    "rating": 19.86
+   },
+   {
+    "id": "26",
+    "name": "UCLA Bruins",
+    "rating": 19.57
+   },
+   {
+    "id": "41",
+    "name": "UConn Huskies",
+    "rating": 19.56
+   },
+   {
+    "id": "127",
+    "name": "Michigan State Spartans",
+    "rating": 19.22
+   },
+   {
+    "id": "2599",
+    "name": "St. John's Red Storm",
+    "rating": 19.15
+   },
+   {
+    "id": "251",
+    "name": "Texas Longhorns",
+    "rating": 18.92
+   },
+   {
+    "id": "2390",
+    "name": "Miami Hurricanes",
+    "rating": 18.51
+   },
+   {
+    "id": "158",
+    "name": "Nebraska Cornhuskers",
+    "rating": 18.48
+   },
+   {
+    "id": "258",
+    "name": "Virginia Cavaliers",
+    "rating": 18.12
+   },
+   {
+    "id": "277",
+    "name": "West Virginia Mountaineers",
+    "rating": 18.01
+   },
+   {
+    "id": "2250",
+    "name": "Gonzaga Bulldogs",
+    "rating": 17.29
+   },
+   {
+    "id": "252",
+    "name": "BYU Cougars",
+    "rating": 16.97
+   },
+   {
+    "id": "269",
+    "name": "Marquette Golden Eagles",
+    "rating": 16.88
+   },
+   {
+    "id": "2",
+    "name": "Auburn Tigers",
+    "rating": 16.57
+   },
+   {
+    "id": "145",
+    "name": "Ole Miss Rebels",
+    "rating": 16.54
+   },
+   {
+    "id": "2641",
+    "name": "Texas Tech Red Raiders",
+    "rating": 16.47
+   },
+   {
+    "id": "99",
+    "name": "LSU Tigers",
+    "rating": 16.42
+   },
+   {
+    "id": "245",
+    "name": "Texas A&M Aggies",
+    "rating": 16.28
+   },
+   {
+    "id": "84",
+    "name": "Indiana Hoosiers",
+    "rating": 16.23
+   },
+   {
+    "id": "333",
+    "name": "Alabama Crimson Tide",
+    "rating": 15.89
+   },
+   {
+    "id": "130",
+    "name": "Michigan Wolverines",
+    "rating": 15.55
+   },
+   {
+    "id": "2628",
+    "name": "TCU Horned Frogs",
+    "rating": 15.2
+   },
+   {
+    "id": "97",
+    "name": "Louisville Cardinals",
+    "rating": 15.19
+   },
+   {
+    "id": "8",
+    "name": "Arkansas Razorbacks",
+    "rating": 15.18
+   },
+   {
+    "id": "2509",
+    "name": "Purdue Boilermakers",
+    "rating": 15.08
+   },
+   {
+    "id": "2294",
+    "name": "Iowa Hawkeyes",
+    "rating": 14.94
+   },
+   {
+    "id": "2132",
+    "name": "Cincinnati Bearcats",
+    "rating": 14.86
+   },
+   {
+    "id": "2633",
+    "name": "Tennessee Volunteers",
+    "rating": 14.85
+   },
+   {
+    "id": "30",
+    "name": "USC Trojans",
+    "rating": 14.67
+   },
+   {
+    "id": "239",
+    "name": "Baylor Bears",
+    "rating": 14.6
+   },
+   {
+    "id": "197",
+    "name": "Oklahoma State Cowboys",
+    "rating": 14.05
+   },
+   {
+    "id": "194",
+    "name": "Ohio State Buckeyes",
+    "rating": 13.33
+   },
+   {
+    "id": "21",
+    "name": "San Diego State Aztecs",
+    "rating": 12.94
+   },
+   {
+    "id": "2608",
+    "name": "Saint Mary's Gaels",
+    "rating": 12.73
+   },
+   {
+    "id": "152",
+    "name": "NC State Wolfpack",
+    "rating": 12.63
+   },
+   {
+    "id": "153",
+    "name": "North Carolina Tar Heels",
+    "rating": 12.36
+   },
+   {
+    "id": "2550",
+    "name": "Seton Hall Pirates",
+    "rating": 12.12
+   },
+   {
+    "id": "142",
+    "name": "Missouri Tigers",
+    "rating": 11.79
+   },
+   {
+    "id": "52",
+    "name": "Florida State Seminoles",
+    "rating": 11.7
+   },
+   {
+    "id": "61",
+    "name": "Georgia Bulldogs",
+    "rating": 11.67
+   },
+   {
+    "id": "156",
+    "name": "Creighton Bluejays",
+    "rating": 11.61
+   },
+   {
+    "id": "2272",
+    "name": "High Point Panthers",
+    "rating": 11.56
+   },
+   {
+    "id": "96",
+    "name": "Kentucky Wildcats",
+    "rating": 11.48
+   },
+   {
+    "id": "135",
+    "name": "Minnesota Golden Gophers",
+    "rating": 11.41
+   },
+   {
+    "id": "221",
+    "name": "Pittsburgh Panthers",
+    "rating": 11.14
+   },
+   {
+    "id": "259",
+    "name": "Virginia Tech Hokies",
+    "rating": 11.0
+   },
+   {
+    "id": "139",
+    "name": "Saint Louis Billikens",
+    "rating": 10.88
+   },
+   {
+    "id": "154",
+    "name": "Wake Forest Demon Deacons",
+    "rating": 10.87
+   },
+   {
+    "id": "9",
+    "name": "Arizona State Sun Devils",
+    "rating": 10.62
+   },
+   {
+    "id": "305",
+    "name": "DePaul Blue Demons",
+    "rating": 10.61
+   },
+   {
+    "id": "2670",
+    "name": "VCU Rams",
+    "rating": 10.6
+   },
+   {
+    "id": "2567",
+    "name": "SMU Mustangs",
+    "rating": 10.52
+   },
+   {
+    "id": "2116",
+    "name": "UCF Knights",
+    "rating": 10.31
+   },
+   {
+    "id": "2507",
+    "name": "Providence Friars",
+    "rating": 9.92
+   },
+   {
+    "id": "222",
+    "name": "Villanova Wildcats",
+    "rating": 9.86
+   },
+   {
+    "id": "2752",
+    "name": "Xavier Musketeers",
+    "rating": 9.61
+   },
+   {
+    "id": "87",
+    "name": "Notre Dame Fighting Irish",
+    "rating": 9.59
+   },
+   {
+    "id": "167",
+    "name": "New Mexico Lobos",
+    "rating": 9.33
+   },
+   {
+    "id": "2440",
+    "name": "Nevada Wolf Pack",
+    "rating": 9.32
+   },
+   {
+    "id": "2253",
+    "name": "Grand Canyon Lopes",
+    "rating": 9.26
+   },
+   {
+    "id": "45",
+    "name": "George Washington Revolutionaries",
+    "rating": 9.22
+   },
+   {
+    "id": "164",
+    "name": "Rutgers Scarlet Knights",
+    "rating": 8.97
+   },
+   {
+    "id": "183",
+    "name": "Syracuse Orange",
+    "rating": 8.81
+   },
+   {
+    "id": "93",
+    "name": "Murray State Racers",
+    "rating": 8.74
+   },
+   {
+    "id": "326",
+    "name": "Texas State Bobcats",
+    "rating": 8.6
+   },
+   {
+    "id": "275",
+    "name": "Wisconsin Badgers",
+    "rating": 8.57
+   },
+   {
+    "id": "2579",
+    "name": "South Carolina Gamecocks",
+    "rating": 8.57
+   },
+   {
+    "id": "68",
+    "name": "Boise State Broncos",
+    "rating": 8.46
+   },
+   {
+    "id": "204",
+    "name": "Oregon State Beavers",
+    "rating": 8.4
+   },
+   {
+    "id": "2483",
+    "name": "Oregon Ducks",
+    "rating": 8.34
+   },
+   {
+    "id": "344",
+    "name": "Mississippi State Bulldogs",
+    "rating": 8.23
+   },
+   {
+    "id": "2751",
+    "name": "Wyoming Cowboys",
+    "rating": 8.03
+   },
+   {
+    "id": "201",
+    "name": "Oklahoma Sooners",
+    "rating": 7.95
+   },
+   {
+    "id": "25",
+    "name": "California Golden Bears",
+    "rating": 7.91
+   },
+   {
+    "id": "58",
+    "name": "South Florida Bulls",
+    "rating": 7.91
+   },
+   {
+    "id": "24",
+    "name": "Stanford Cardinal",
+    "rating": 7.58
+   },
+   {
+    "id": "2541",
+    "name": "Santa Clara Broncos",
+    "rating": 7.38
+   },
+   {
+    "id": "46",
+    "name": "Georgetown Hoyas",
+    "rating": 7.32
+   },
+   {
+    "id": "38",
+    "name": "Colorado Buffaloes",
+    "rating": 7.21
+   },
+   {
+    "id": "202",
+    "name": "Tulsa Golden Hurricane",
+    "rating": 7.2
+   },
+   {
+    "id": "2750",
+    "name": "Wright State Raiders",
+    "rating": 7.05
+   },
+   {
+    "id": "120",
+    "name": "Maryland Terrapins",
+    "rating": 6.78
+   },
+   {
+    "id": "2166",
+    "name": "Davidson Wildcats",
+    "rating": 6.76
+   },
+   {
+    "id": "235",
+    "name": "Memphis Tigers",
+    "rating": 6.53
+   },
+   {
+    "id": "2287",
+    "name": "Illinois State Redbirds",
+    "rating": 6.34
+   },
+   {
+    "id": "2540",
+    "name": "UC Santa Barbara Gauchos",
+    "rating": 6.31
+   },
+   {
+    "id": "2244",
+    "name": "George Mason Patriots",
+    "rating": 6.0
+   },
+   {
+    "id": "2006",
+    "name": "Akron Zips",
+    "rating": 5.96
+   },
+   {
+    "id": "103",
+    "name": "Boston College Eagles",
+    "rating": 5.65
+   },
+   {
+    "id": "264",
+    "name": "Washington Huskies",
+    "rating": 5.6
+   },
+   {
+    "id": "2086",
+    "name": "Butler Bulldogs",
+    "rating": 5.48
+   },
+   {
+    "id": "228",
+    "name": "Clemson Tigers",
+    "rating": 5.29
+   },
+   {
+    "id": "36",
+    "name": "Colorado State Rams",
+    "rating": 4.85
+   },
+   {
+    "id": "2547",
+    "name": "Seattle U Redhawks",
+    "rating": 4.81
+   },
+   {
+    "id": "350",
+    "name": "UNC Wilmington Seahawks",
+    "rating": 4.2
+   },
+   {
+    "id": "2429",
+    "name": "Charlotte 49ers",
+    "rating": 3.91
+   },
+   {
+    "id": "179",
+    "name": "St. Bonaventure Bonnies",
+    "rating": 3.51
+   },
+   {
+    "id": "2168",
+    "name": "Dayton Flyers",
+    "rating": 3.36
+   },
+   {
+    "id": "2306",
+    "name": "Kansas State Wildcats",
+    "rating": 3.35
+   },
+   {
+    "id": "249",
+    "name": "North Texas Mean Green",
+    "rating": 3.31
+   },
+   {
+    "id": "2439",
+    "name": "UNLV Rebels",
+    "rating": 3.29
+   },
+   {
+    "id": "79",
+    "name": "Southern Illinois Salukis",
+    "rating": 3.23
+   },
+   {
+    "id": "2603",
+    "name": "Saint Joseph's Hawks",
+    "rating": 3.16
+   },
+   {
+    "id": "98",
+    "name": "Western Kentucky Hilltoppers",
+    "rating": 2.87
+   },
+   {
+    "id": "227",
+    "name": "Rhode Island Rams",
+    "rating": 2.8
+   },
+   {
+    "id": "2502",
+    "name": "Portland State Vikings",
+    "rating": 2.49
+   },
+   {
+    "id": "279",
+    "name": "Pacific Tigers",
+    "rating": 2.47
+   },
+   {
+    "id": "82",
+    "name": "UIC Flames",
+    "rating": 2.32
+   },
+   {
+    "id": "2057",
+    "name": "Belmont Bruins",
+    "rating": 2.21
+   },
+   {
+    "id": "300",
+    "name": "UC Irvine Anteaters",
+    "rating": 2.13
+   },
+   {
+    "id": "213",
+    "name": "Penn State Nittany Lions",
+    "rating": 2.12
+   },
+   {
+    "id": "77",
+    "name": "Northwestern Wildcats",
+    "rating": 2.1
+   },
+   {
+    "id": "256",
+    "name": "James Madison Dukes",
+    "rating": 1.88
+   },
+   {
+    "id": "257",
+    "name": "Richmond Spiders",
+    "rating": 1.84
+   },
+   {
+    "id": "338",
+    "name": "Kennesaw State Owls",
+    "rating": 1.84
+   },
+   {
+    "id": "2674",
+    "name": "Valparaiso Beacons",
+    "rating": 1.79
+   },
+   {
+    "id": "2617",
+    "name": "Stephen F. Austin Lumberjacks",
+    "rating": 1.73
+   },
+   {
+    "id": "2335",
+    "name": "Liberty Flames",
+    "rating": 1.71
+   },
+   {
+    "id": "2026",
+    "name": "App State Mountaineers",
+    "rating": 1.69
+   },
+   {
+    "id": "2309",
+    "name": "Kent State Golden Flashes",
+    "rating": 1.6
+   },
+   {
+    "id": "2635",
+    "name": "Tennessee Tech Golden Eagles",
+    "rating": 1.52
+   },
+   {
+    "id": "2534",
+    "name": "Sam Houston Bearkats",
+    "rating": 1.3
+   },
+   {
+    "id": "2539",
+    "name": "San Francisco Dons",
+    "rating": 1.15
+   },
+   {
+    "id": "193",
+    "name": "Miami (OH) RedHawks",
+    "rating": 1.11
+   },
+   {
+    "id": "2230",
+    "name": "Fordham Rams",
+    "rating": 1.04
+   },
+   {
+    "id": "2561",
+    "name": "Siena Saints",
+    "rating": 0.94
+   },
+   {
+    "id": "2226",
+    "name": "Florida Atlantic Owls",
+    "rating": 0.74
+   },
+   {
+    "id": "2110",
+    "name": "Central Arkansas Bears",
+    "rating": 0.7
+   },
+   {
+    "id": "2900",
+    "name": "St. Thomas Tommies",
+    "rating": 0.61
+   },
+   {
+    "id": "301",
+    "name": "San Diego Toreros",
+    "rating": 0.57
+   },
+   {
+    "id": "232",
+    "name": "Charleston Cougars",
+    "rating": 0.55
+   },
+   {
+    "id": "254",
+    "name": "Utah Utes",
+    "rating": 0.46
+   },
+   {
+    "id": "147",
+    "name": "Montana State Bobcats",
+    "rating": 0.43
+   },
+   {
+    "id": "2619",
+    "name": "Stony Brook Seawolves",
+    "rating": 0.34
+   },
+   {
+    "id": "2348",
+    "name": "Louisiana Tech Bulldogs",
+    "rating": 0.14
+   },
+   {
+    "id": "2032",
+    "name": "Arkansas State Red Wolves",
+    "rating": 0.12
+   },
+   {
+    "id": "119",
+    "name": "Towson Tigers",
+    "rating": -0.07
+   },
+   {
+    "id": "62",
+    "name": "Hawai'i Rainbow Warriors",
+    "rating": -0.08
+   },
+   {
+    "id": "2377",
+    "name": "McNeese Cowboys",
+    "rating": -0.13
+   },
+   {
+    "id": "2181",
+    "name": "Drake Bulldogs",
+    "rating": -0.18
+   },
+   {
+    "id": "2351",
+    "name": "Loyola Marymount Lions",
+    "rating": -0.21
+   },
+   {
+    "id": "265",
+    "name": "Washington State Cougars",
+    "rating": -0.3
+   },
+   {
+    "id": "2630",
+    "name": "UT Martin Skyhawks",
+    "rating": -0.37
+   },
+   {
+    "id": "218",
+    "name": "Temple Owls",
+    "rating": -0.39
+   },
+   {
+    "id": "295",
+    "name": "Old Dominion Monarchs",
+    "rating": -0.5
+   },
+   {
+    "id": "276",
+    "name": "Marshall Thundering Herd",
+    "rating": -0.6
+   },
+   {
+    "id": "5",
+    "name": "UAB Blazers",
+    "rating": -0.71
+   },
+   {
+    "id": "48",
+    "name": "Delaware Blue Hens",
+    "rating": -0.79
+   },
+   {
+    "id": "2184",
+    "name": "Duquesne Dukes",
+    "rating": -0.82
+   },
+   {
+    "id": "2350",
+    "name": "Loyola Chicago Ramblers",
+    "rating": -0.95
+   },
+   {
+    "id": "219",
+    "name": "Pennsylvania Quakers",
+    "rating": -1.02
+   },
+   {
+    "id": "59",
+    "name": "Georgia Tech Yellow Jackets",
+    "rating": -1.09
+   },
+   {
+    "id": "195",
+    "name": "Ohio Bobcats",
+    "rating": -1.13
+   },
+   {
+    "id": "3084",
+    "name": "Utah Valley Wolverines",
+    "rating": -1.14
+   },
+   {
+    "id": "2239",
+    "name": "Cal State Fullerton Titans",
+    "rating": -1.15
+   },
+   {
+    "id": "2649",
+    "name": "Toledo Rockets",
+    "rating": -1.25
+   },
+   {
+    "id": "2492",
+    "name": "Pepperdine Waves",
+    "rating": -1.37
+   },
+   {
+    "id": "2634",
+    "name": "Tennessee State Tigers",
+    "rating": -1.49
+   },
+   {
+    "id": "2717",
+    "name": "Western Carolina Catamounts",
+    "rating": -1.57
+   },
+   {
+    "id": "171",
+    "name": "Columbia Lions",
+    "rating": -1.64
+   },
+   {
+    "id": "292",
+    "name": "UT Rio Grande Valley Vaqueros",
+    "rating": -1.84
+   },
+   {
+    "id": "278",
+    "name": "Fresno State Bulldogs",
+    "rating": -1.88
+   },
+   {
+    "id": "236",
+    "name": "Chattanooga Mocs",
+    "rating": -2.04
+   },
+   {
+    "id": "23",
+    "name": "San José State Spartans",
+    "rating": -2.15
+   },
+   {
+    "id": "2320",
+    "name": "Lamar Cardinals",
+    "rating": -2.17
+   },
+   {
+    "id": "2199",
+    "name": "Eastern Michigan Eagles",
+    "rating": -2.33
+   },
+   {
+    "id": "2460",
+    "name": "Northern Iowa Panthers",
+    "rating": -2.4
+   },
+   {
+    "id": "2729",
+    "name": "William & Mary Tribe",
+    "rating": -2.62
+   },
+   {
+    "id": "2393",
+    "name": "Middle Tennessee Blue Raiders",
+    "rating": -2.69
+   },
+   {
+    "id": "113",
+    "name": "Massachusetts Minutemen",
+    "rating": -2.77
+   },
+   {
+    "id": "163",
+    "name": "Princeton Tigers",
+    "rating": -2.78
+   },
+   {
+    "id": "2084",
+    "name": "Buffalo Bulls",
+    "rating": -3.11
+   },
+   {
+    "id": "2275",
+    "name": "Hofstra Pride",
+    "rating": -3.15
+   },
+   {
+    "id": "2172",
+    "name": "Denver Pioneers",
+    "rating": -3.17
+   },
+   {
+    "id": "2459",
+    "name": "Northern Illinois Huskies",
+    "rating": -3.25
+   },
+   {
+    "id": "2655",
+    "name": "Tulane Green Wave",
+    "rating": -3.26
+   },
+   {
+    "id": "2097",
+    "name": "Campbell Fighting Camels",
+    "rating": -3.28
+   },
+   {
+    "id": "2229",
+    "name": "Florida International Panthers",
+    "rating": -3.34
+   },
+   {
+    "id": "6",
+    "name": "South Alabama Jaguars",
+    "rating": -3.38
+   },
+   {
+    "id": "2511",
+    "name": "Queens University Royals",
+    "rating": -3.39
+   },
+   {
+    "id": "172",
+    "name": "Cornell Big Red",
+    "rating": -3.4
+   },
+   {
+    "id": "198",
+    "name": "Oral Roberts Golden Eagles",
+    "rating": -3.41
+   },
+   {
+    "id": "2142",
+    "name": "Colgate Raiders",
+    "rating": -3.46
+   },
+   {
+    "id": "189",
+    "name": "Bowling Green Falcons",
+    "rating": -3.49
+   },
+   {
+    "id": "104",
+    "name": "Boston University Terriers",
+    "rating": -3.58
+   },
+   {
+    "id": "44",
+    "name": "American University Eagles",
+    "rating": -3.71
+   },
+   {
+    "id": "2193",
+    "name": "East Tennessee State Buccaneers",
+    "rating": -3.79
+   },
+   {
+    "id": "2565",
+    "name": "SIU Edwardsville Cougars",
+    "rating": -3.98
+   },
+   {
+    "id": "2210",
+    "name": "Elon Phoenix",
+    "rating": -4.01
+   },
+   {
+    "id": "2382",
+    "name": "Mercer Bears",
+    "rating": -4.03
+   },
+   {
+    "id": "166",
+    "name": "New Mexico State Aggies",
+    "rating": -4.22
+   },
+   {
+    "id": "282",
+    "name": "Indiana State Sycamores",
+    "rating": -4.23
+   },
+   {
+    "id": "339",
+    "name": "Evansville Purple Aces",
+    "rating": -4.27
+   },
+   {
+    "id": "2747",
+    "name": "Wofford Terriers",
+    "rating": -4.3
+   },
+   {
+    "id": "526",
+    "name": "Florida Gulf Coast Eagles",
+    "rating": -4.32
+   },
+   {
+    "id": "357",
+    "name": "Texas A&M-Corpus Christi Islanders",
+    "rating": -4.35
+   },
+   {
+    "id": "149",
+    "name": "Montana Grizzlies",
+    "rating": -4.37
+   },
+   {
+    "id": "2739",
+    "name": "Green Bay Phoenix",
+    "rating": -4.46
+   },
+   {
+    "id": "2771",
+    "name": "Merrimack Warriors",
+    "rating": -4.66
+   },
+   {
+    "id": "2754",
+    "name": "Youngstown State Penguins",
+    "rating": -4.87
+   },
+   {
+    "id": "47",
+    "name": "Howard Bison",
+    "rating": -4.91
+   },
+   {
+    "id": "71",
+    "name": "Bradley Braves",
+    "rating": -5.09
+   },
+   {
+    "id": "2856",
+    "name": "California Baptist Lancers",
+    "rating": -5.1
+   },
+   {
+    "id": "2182",
+    "name": "Drexel Dragons",
+    "rating": -5.23
+   },
+   {
+    "id": "290",
+    "name": "Georgia Southern Eagles",
+    "rating": -5.24
+   },
+   {
+    "id": "2501",
+    "name": "Portland Pilots",
+    "rating": -5.59
+   },
+   {
+    "id": "3101",
+    "name": "Utah Tech Trailblazers",
+    "rating": -5.61
+   },
+   {
+    "id": "2458",
+    "name": "Northern Colorado Bears",
+    "rating": -5.61
+   },
+   {
+    "id": "2329",
+    "name": "Lehigh Mountain Hawks",
+    "rating": -5.61
+   },
+   {
+    "id": "2653",
+    "name": "Troy Trojans",
+    "rating": -5.67
+   },
+   {
+    "id": "111",
+    "name": "Northeastern Huskies",
+    "rating": -5.67
+   },
+   {
+    "id": "159",
+    "name": "Dartmouth Big Green",
+    "rating": -5.68
+   },
+   {
+    "id": "2277",
+    "name": "Houston Christian Huskies",
+    "rating": -5.74
+   },
+   {
+    "id": "13",
+    "name": "Cal Poly Mustangs",
+    "rating": -5.76
+   },
+   {
+    "id": "108",
+    "name": "Harvard Crimson",
+    "rating": -5.78
+   },
+   {
+    "id": "2247",
+    "name": "Georgia State Panthers",
+    "rating": -5.81
+   },
+   {
+    "id": "151",
+    "name": "East Carolina Pirates",
+    "rating": -5.86
+   },
+   {
+    "id": "2449",
+    "name": "North Dakota State Bison",
+    "rating": -5.9
+   },
+   {
+    "id": "299",
+    "name": "Long Beach State Beach",
+    "rating": -5.97
+   },
+   {
+    "id": "2046",
+    "name": "Austin Peay Governors",
+    "rating": -6.0
+   },
+   {
+    "id": "302",
+    "name": "UC Davis Aggies",
+    "rating": -6.02
+   },
+   {
+    "id": "27",
+    "name": "UC Riverside Highlanders",
+    "rating": -6.02
+   },
+   {
+    "id": "2627",
+    "name": "Tarleton State Texans",
+    "rating": -6.2
+   },
+   {
+    "id": "2217",
+    "name": "Fairfield Stags",
+    "rating": -6.26
+   },
+   {
+    "id": "2344",
+    "name": "Longwood Lancers",
+    "rating": -6.29
+   },
+   {
+    "id": "28",
+    "name": "UC San Diego Tritons",
+    "rating": -6.33
+   },
+   {
+    "id": "233",
+    "name": "South Dakota Coyotes",
+    "rating": -6.35
+   },
+   {
+    "id": "2065",
+    "name": "Bethune-Cookman Wildcats",
+    "rating": -6.46
+   },
+   {
+    "id": "2934",
+    "name": "Cal State Bakersfield Roadrunners",
+    "rating": -6.48
+   },
+   {
+    "id": "94",
+    "name": "Northern Kentucky Norse",
+    "rating": -6.51
+   },
+   {
+    "id": "2127",
+    "name": "Charleston Southern Buccaneers",
+    "rating": -6.55
+   },
+   {
+    "id": "155",
+    "name": "North Dakota Fighting Hawks",
+    "rating": -6.63
+   },
+   {
+    "id": "2405",
+    "name": "Monmouth Hawks",
+    "rating": -6.63
+   },
+   {
+    "id": "2427",
+    "name": "UNC Asheville Bulldogs",
+    "rating": -6.68
+   },
+   {
+    "id": "314",
+    "name": "Iona Gaels",
+    "rating": -7.04
+   },
+   {
+    "id": "2000",
+    "name": "Abilene Christian Wildcats",
+    "rating": -7.06
+   },
+   {
+    "id": "309",
+    "name": "Louisiana Ragin' Cajuns",
+    "rating": -7.07
+   },
+   {
+    "id": "2050",
+    "name": "Ball State Cardinals",
+    "rating": -7.21
+   },
+   {
+    "id": "270",
+    "name": "Milwaukee Panthers",
+    "rating": -7.26
+   },
+   {
+    "id": "2523",
+    "name": "Robert Morris Colonials",
+    "rating": -7.33
+   },
+   {
+    "id": "288",
+    "name": "Lipscomb Bisons",
+    "rating": -7.35
+   },
+   {
+    "id": "2623",
+    "name": "Missouri State Bears",
+    "rating": -7.45
+   },
+   {
+    "id": "91",
+    "name": "Bellarmine Knights",
+    "rating": -7.45
+   },
+   {
+    "id": "261",
+    "name": "Vermont Catamounts",
+    "rating": -7.47
+   },
+   {
+    "id": "324",
+    "name": "Coastal Carolina Chanticleers",
+    "rating": -7.5
+   },
+   {
+    "id": "2473",
+    "name": "Oakland Golden Grizzlies",
+    "rating": -7.65
+   },
+   {
+    "id": "2117",
+    "name": "Central Michigan Chippewas",
+    "rating": -7.68
+   },
+   {
+    "id": "2514",
+    "name": "Quinnipiac Bobcats",
+    "rating": -7.95
+   },
+   {
+    "id": "2437",
+    "name": "Omaha Mavericks",
+    "rating": -8.04
+   },
+   {
+    "id": "2737",
+    "name": "Winthrop Eagles",
+    "rating": -8.08
+   },
+   {
+    "id": "2430",
+    "name": "UNC Greensboro Spartans",
+    "rating": -8.24
+   },
+   {
+    "id": "2368",
+    "name": "Marist Red Foxes",
+    "rating": -8.35
+   },
+   {
+    "id": "2466",
+    "name": "Northwestern State Demons",
+    "rating": -8.38
+   },
+   {
+    "id": "294",
+    "name": "Jacksonville Dolphins",
+    "rating": -8.61
+   },
+   {
+    "id": "2198",
+    "name": "Eastern Kentucky Colonels",
+    "rating": -8.65
+   },
+   {
+    "id": "2448",
+    "name": "North Carolina A&T Aggies",
+    "rating": -8.66
+   },
+   {
+    "id": "2031",
+    "name": "Little Rock Trojans",
+    "rating": -8.75
+   },
+   {
+    "id": "56",
+    "name": "Stetson Hatters",
+    "rating": -8.85
+   },
+   {
+    "id": "322",
+    "name": "Lafayette Leopards",
+    "rating": -8.98
+   },
+   {
+    "id": "2681",
+    "name": "Wagner Seahawks",
+    "rating": -9.06
+   },
+   {
+    "id": "2546",
+    "name": "Southeast Missouri State Redhawks",
+    "rating": -9.08
+   },
+   {
+    "id": "161",
+    "name": "Fairleigh Dickinson Knights",
+    "rating": -9.1
+   },
+   {
+    "id": "304",
+    "name": "Idaho State Bengals",
+    "rating": -9.32
+   },
+   {
+    "id": "2454",
+    "name": "North Florida Ospreys",
+    "rating": -9.32
+   },
+   {
+    "id": "140",
+    "name": "Kansas City Roos",
+    "rating": -9.46
+   },
+   {
+    "id": "2545",
+    "name": "SE Louisiana Lions",
+    "rating": -9.48
+   },
+   {
+    "id": "225",
+    "name": "Brown Bears",
+    "rating": -9.49
+   },
+   {
+    "id": "2426",
+    "name": "Navy Midshipmen",
+    "rating": -9.52
+   },
+   {
+    "id": "2755",
+    "name": "Grambling Tigers",
+    "rating": -9.58
+   },
+   {
+    "id": "2378",
+    "name": "UMBC Retrievers",
+    "rating": -9.68
+   },
+   {
+    "id": "2453",
+    "name": "North Alabama Lions",
+    "rating": -9.73
+   },
+   {
+    "id": "253",
+    "name": "Southern Utah Thunderbirds",
+    "rating": -9.87
+   },
+   {
+    "id": "2529",
+    "name": "Sacred Heart Pioneers",
+    "rating": -9.93
+   },
+   {
+    "id": "2692",
+    "name": "Weber State Wildcats",
+    "rating": -10.03
+   },
+   {
+    "id": "112358",
+    "name": "Long Island University Sharks",
+    "rating": -10.24
+   },
+   {
+    "id": "349",
+    "name": "Army Black Knights",
+    "rating": -10.25
+   },
+   {
+    "id": "2447",
+    "name": "Nicholls Colonels",
+    "rating": -10.42
+   },
+   {
+    "id": "16",
+    "name": "Sacramento State Hornets",
+    "rating": -10.48
+   },
+   {
+    "id": "2582",
+    "name": "Southern Jaguars",
+    "rating": -10.52
+   },
+   {
+    "id": "160",
+    "name": "New Hampshire Wildcats",
+    "rating": -10.55
+   },
+   {
+    "id": "2005",
+    "name": "Air Force Falcons",
+    "rating": -10.65
+   },
+   {
+    "id": "2413",
+    "name": "Morehead State Eagles",
+    "rating": -10.74
+   },
+   {
+    "id": "2443",
+    "name": "LSU New Orleans Privateers",
+    "rating": -10.79
+   },
+   {
+    "id": "325",
+    "name": "Cleveland State Vikings",
+    "rating": -10.97
+   },
+   {
+    "id": "2803",
+    "name": "Bryant Bulldogs",
+    "rating": -11.12
+   },
+   {
+    "id": "2837",
+    "name": "East Texas A&M Lions",
+    "rating": -11.2
+   },
+   {
+    "id": "2916",
+    "name": "Incarnate Word Cardinals",
+    "rating": -11.27
+   },
+   {
+    "id": "2115",
+    "name": "Central Connecticut Blue Devils",
+    "rating": -11.32
+   },
+   {
+    "id": "2678",
+    "name": "VMI Keydets",
+    "rating": -11.34
+   },
+   {
+    "id": "2612",
+    "name": "Saint Peter's Peacocks",
+    "rating": -11.45
+   },
+   {
+    "id": "2698",
+    "name": "West Georgia Wolves",
+    "rating": -11.47
+   },
+   {
+    "id": "2908",
+    "name": "South Carolina Upstate Spartans",
+    "rating": -11.88
+   },
+   {
+    "id": "2330",
+    "name": "Le Moyne Dolphins",
+    "rating": -12.01
+   },
+   {
+    "id": "2363",
+    "name": "Manhattan Jaspers",
+    "rating": -12.15
+   },
+   {
+    "id": "88",
+    "name": "Southern Indiana Screaming Eagles",
+    "rating": -12.73
+   },
+   {
+    "id": "2174",
+    "name": "Detroit Mercy Titans",
+    "rating": -12.85
+   },
+   {
+    "id": "2441",
+    "name": "New Haven Chargers",
+    "rating": -12.91
+   },
+   {
+    "id": "2130",
+    "name": "Chicago State Cougars",
+    "rating": -12.95
+   },
+   {
+    "id": "116",
+    "name": "Mount St. Mary's Mountaineers",
+    "rating": -12.97
+   },
+   {
+    "id": "2197",
+    "name": "Eastern Illinois Panthers",
+    "rating": -13.59
+   },
+   {
+    "id": "2569",
+    "name": "South Carolina State Bulldogs",
+    "rating": -13.62
+   },
+   {
+    "id": "2066",
+    "name": "Binghamton Bearcats",
+    "rating": -13.66
+   },
+   {
+    "id": "311",
+    "name": "Maine Black Bears",
+    "rating": -13.69
+   },
+   {
+    "id": "2154",
+    "name": "Coppin State Eagles",
+    "rating": -13.71
+   },
+   {
+    "id": "2296",
+    "name": "Jackson State Tigers",
+    "rating": -13.82
+   },
+   {
+    "id": "315",
+    "name": "Niagara Purple Eagles",
+    "rating": -13.85
+   },
+   {
+    "id": "2433",
+    "name": "UL Monroe Warhawks",
+    "rating": -14.11
+   },
+   {
+    "id": "2169",
+    "name": "Delaware State Hornets",
+    "rating": -14.2
+   },
+   {
+    "id": "2428",
+    "name": "North Carolina Central Eagles",
+    "rating": -14.61
+   },
+   {
+    "id": "2450",
+    "name": "Norfolk State Spartans",
+    "rating": -14.88
+   },
+   {
+    "id": "2352",
+    "name": "Loyola Maryland Greyhounds",
+    "rating": -15.3
+   },
+   {
+    "id": "2640",
+    "name": "Texas Southern Tigers",
+    "rating": -15.65
+   },
+   {
+    "id": "2885",
+    "name": "NJIT Highlanders",
+    "rating": -15.72
+   },
+   {
+    "id": "2241",
+    "name": "Gardner-Webb Runnin' Bulldogs",
+    "rating": -16.06
+   },
+   {
+    "id": "399",
+    "name": "UAlbany Great Danes",
+    "rating": -16.26
+   },
+   {
+    "id": "2520",
+    "name": "Rider Broncs",
+    "rating": -17.5
+   },
+   {
+    "id": "2400",
+    "name": "Mississippi Valley State Delta Devils",
+    "rating": -17.64
+   },
+   {
+    "id": "2415",
+    "name": "Morgan State Bears",
+    "rating": -17.84
+   },
+   {
+    "id": "2099",
+    "name": "Canisius Golden Griffins",
+    "rating": -18.0
+   },
+   {
+    "id": "2016",
+    "name": "Alcorn State Braves",
+    "rating": -20.61
+   },
+   {
+    "id": "2379",
+    "name": "Maryland Eastern Shore Hawks",
+    "rating": -21.04
+   },
+   {
+    "id": "50",
+    "name": "Florida A&M Rattlers",
+    "rating": -21.45
+   }
+  ],
+  "home_adv": 3.37,
+  "sigma_margin": 11.29,
+  "total_mean": 149.0,
+  "sigma_total": 17.12,
+  "adjustments": [
+   {
+    "key": "back_to_back",
+    "label": "Back-to-back (home minus away)",
+    "unit": "flag",
+    "coef_margin": -1.395,
+    "coef_total": 1.192,
+    "min": -1,
+    "max": 1,
+    "step": 1,
+    "default": 0,
+    "evidence": "estimated",
+    "note": "Regression coefficient controlling for ratings; observational."
+   }
+  ]
+ }
+}

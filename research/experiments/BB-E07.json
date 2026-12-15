@@ -1,0 +1,71 @@
+{
+ "id": "BB-E07",
+ "agent": "basketball",
+ "sport": "ncaam",
+ "title": "NCAAM margin distribution (Gaussian)",
+ "hypothesis_ids": [
+  "BB-H02"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_mens_college_basketball_team_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 14173,
+  "n_test": 24535,
+  "train_period": "2013-2019 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2020-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "games where both teams played >=15 games the previous season (Division I proxy), incl. neutral sites"
+ },
+ "models": {
+  "elo_linear": {
+   "description": "elo linear",
+   "params": {},
+   "complexity": 3
+  },
+  "eff_ratings": {
+   "description": "eff ratings",
+   "params": {},
+   "complexity": 4
+  },
+  "ridge_ratings": {
+   "description": "ridge ratings",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_full": {
+   "description": "ridge full",
+   "params": {},
+   "complexity": 6
+  },
+  "gbm_full": {
+   "description": "gbm full",
+   "params": {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.02,
+    "min_child_weight": 20,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0
+   },
+   "complexity": 8
+  },
+  "const_home": {
+   "description": "const home",
+   "params": {},
+   "complexity": 1
+  }
+ },
+ "baseline": "elo_linear",
+ "primary": "ridge_full",
+ "status": "Preliminary",
+ "interpretation": "Walk-forward NCAAM forecasting with opponent-adjusted ratings.",
+ "weaknesses": "No roster/transfer/injury information at season start; neutral flag from ESPN; Gaussian margin with constant sigma.",
+ "next_action": "Preseason priors from returning minutes and transfers.",
+ "run_command": "uv run python -m labs.basketball.exp_ncaam",
+ "saved_at": "2026-12-14T04:18:43.825199+00:00"
+}

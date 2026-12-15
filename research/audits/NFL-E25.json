@@ -1,0 +1,20 @@
+{
+ "id": "NFL-E25",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer with corrected quantile-level weights; day/week/game/player clusters); independent strong baseline (nfl_strong_baseline.py: lab's frozen tuned mean x walk-forward Poisson context adjustment); lab's own leak test read, pre-registration order from file times. The 5-season structural simulation (about 1.5 min/season) and the 421-evaluation baseline tuning were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=19983: structural minus tuned +0.01673 [-0.08324,+0.12961] (day-clustered); CIs by cluster: day -0.08324..+0.12961, week -0.07874..+0.12669, game -0.04228..+0.07370, player -0.04280..+0.07298; widest [-0.08324,+0.12961].",
+  "By season: 2022 -0.00034, 2023 -0.03816, 2024 +0.02233, 2025 +0.01038, 2026 +0.13058.",
+  "Holm within NFL_workload_E23-29 (widest-cluster p 0.813): adjusted 1.0.",
+  "Own strong baseline (lab tuned mean x Poisson context adjustment, walk-forward): tuned_plus_context 12.4012 vs tuned 12.4282 (adjustment -0.0270); structural minus it +0.0437 [-0.0535,+0.1492]. Recomputed tuned predictions equal the saved ones (max abs diff 5.0e-04).",
+  "Ablation attribution (E23 ablation columns) was not re-derived; ablations were applied at simulation time with fits unchanged and the lab's own narrative (availability and limited-role regime carry the gains) is a description, not a test."
+ ],
+ "issues": [
+  "Phase III workload has no FROZEN.md hash listing (PROTOCOL_HOLDOUT section 1); acceptable only because no prospective proposal is made.",
+  "Structural simulator uses game-context team-volume inputs (pre-game Elo margin, points for/against, weather, QB change/out) that the tuned baseline does not; where it loses anyway this is moot, where it wins (pass attempts) the information advantage is a confounder.",
+  "Test seasons were already seen in Phase I/II; no fresh holdout, so nothing here can be Validated."
+ ],
+ "note": "Structural no better than tuned; Phase II primary better by 0.13.",
+ "audited_at": "2026-12-15"
+}

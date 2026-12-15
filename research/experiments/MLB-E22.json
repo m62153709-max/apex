@@ -1,0 +1,113 @@
+{
+ "phase": 3,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "status": "Preliminary",
+ "weaknesses": "Test seasons 2024-2026 were seen in Phase I (including a starter effect). Actual starter stands in for the announced probable. PA-model features are in-sample on the training block. No lineups or injuries.",
+ "next_action": "Confirm prospectively in 2027 with archived probables.",
+ "run_command": "uv run python -m labs.baseball.phase3.rerun_corrected team",
+ "id": "MLB-E22",
+ "title": "Home win: value of the announced starter over a rotation-aware baseline",
+ "hypothesis_ids": [
+  "MLB-H22"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "Retrosheet season CSVs 2015-2026 (free, attribution required)",
+   "sportsdataverse-data mlb_statcast 2015-2026 (Baseball Savant)",
+   "Chadwick Bureau register (ids)"
+  ],
+  "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.",
+  "train_period": "2016-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026",
+  "n_train": 13025,
+  "n_val": 4853,
+  "n_test": 7280
+ },
+ "models": {
+  "elo": {
+   "description": "Elo tuned on validation",
+   "complexity": "low",
+   "params": {
+    "k": 6,
+    "hfa": 18,
+    "regress": 0.55,
+    "mov": true
+   }
+  },
+  "no_announcement": {
+   "description": "logistic: Elo, records, run rates, rest, bullpen, park, recent rotation quality (baseline)",
+   "complexity": "low",
+   "params": {
+    "C": 0.003,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "rest",
+     "bp_ra",
+     "bp_fip",
+     "v_rot",
+     "park"
+    ]
+   }
+  },
+  "with_starter": {
+   "description": "baseline + starter minus rotation, expected runs",
+   "complexity": "low",
+   "params": {
+    "C": 0.003,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "rest",
+     "bp_ra",
+     "bp_fip",
+     "v_rot",
+     "park",
+     "adj"
+    ]
+   }
+  },
+  "with_phase1_starter": {
+   "description": "baseline + Phase I starter FIP/RA features",
+   "complexity": "low",
+   "params": {
+    "C": 0.003,
+    "features": [
+     "elo",
+     "wp_prev",
+     "wp_std",
+     "rd_std",
+     "off",
+     "def",
+     "rest",
+     "bp_ra",
+     "bp_fip",
+     "v_rot",
+     "park",
+     "sp_fip",
+     "sp_ra",
+     "sp_depth",
+     "sp_rest"
+    ]
+   }
+  }
+ },
+ "baseline": "no_announcement",
+ "primary": "with_starter",
+ "interpretation": "Effect of knowing today's starter. Phase III rerun of MLB-E16 on suspended-game-corrected tables.",
+ "rerun_of": "MLB-E16",
+ "n_variants_tried": 0,
+ "selection_data": "validation 2022-2023 only (as Phase II); configuration unchanged",
+ "saved_at": "2026-12-15T18:26:46.862121+00:00"
+}

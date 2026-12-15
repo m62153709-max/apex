@@ -1,0 +1,17 @@
+{
+ "id": "MLB-E07",
+ "status": "Inconclusive",
+ "replicated": false,
+ "method": "Code review; full baseball pipeline rerun; future-perturbation tests on game features and plate-appearance rates.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.30263 [-0.34698,-0.26181], p=3.9e-43, Holm-adjusted p=1.3e-41 (week-clustered 4.3e-11), BH q=3e-42, over 38 primary tests.",
+  "Seasons better than baseline: 3/3; pre-registered minimum 0.5 NOT met.",
+  "Rerun only."
+ ],
+ "issues": [
+  "Below the pre-registered 0.5 ft threshold."
+ ],
+ "note": "Author status Inconclusive confirmed.",
+ "audited_at": "2026-12-13"
+}

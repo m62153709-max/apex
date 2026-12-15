@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python tests and examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        run: python -m pip install --upgrade uv
+      - name: Install dependencies (locked)
+        run: uv sync --frozen
+      - name: Unit tests
+        # Tests that need raw data, which the public repository does not contain, must skip themselves when it is absent.
+        run: uv run pytest -q -p no:cacheprovider
+      - name: Examples run without private data
+        run: |
+          uv run python examples/quickstart.py
+          uv run python examples/ledger_demo.py
+      - name: README statistics are current (sections whose sources are absent are skipped)
+        run: uv run python ops/release/stats.py --check
+
+  web:
+    name: Web terminal tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Build and test against the synthetic demo data that ships with the repository, never against private data.
+      APEX_DEMO: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      # One web test checks that the TypeScript ledger verifier agrees with the Python writer, so Python and uv are needed.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv and Python dependencies
+        working-directory: .
+        run: |
+          python -m pip install --upgrade uv
+          uv sync --frozen
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build

@@ -1,0 +1,44 @@
+{
+ "id": "NFL-E31",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 3,
+ "title": "Within-team and own-stat dependence from the joint simulation",
+ "hypothesis_ids": [
+  "NFL-H31"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 31644,
+  "train_period": "2013-(s-1)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined)",
+  "selection_data": "validation 2018-2021"
+ },
+ "models": {
+  "independent": {
+   "description": "product of simulated marginal exceedance probabilities",
+   "params": {},
+   "complexity": "low"
+  },
+  "structural": {
+   "description": "simulated joint exceedance probability",
+   "params": {},
+   "complexity": "high"
+  }
+ },
+ "baseline": "independent",
+ "primary": "structural",
+ "status": "Preliminary",
+ "interpretation": "Test log loss structural minus independent (product of the simulation's own marginals): -0.0677 [-0.0736,-0.0612], n=31644; minimum -0.0030. Per pair type: car_rushyds -0.0864, qb_rec -0.0162, rec_recyds -0.0650. Events: both variables above their own simulated medians.",
+ "weaknesses": "Test seasons 2022-2026 are previously examined (seen in Phase I and II); selection used 2018-2021 only (sf in {0.15,0}; baseline coordinate descent). 2026 week 14 excluded (frozen raw files lack week-14 snaps; 402 rows mislabelled did-not-play). Candidates exclude new arrivals without a snap in the team's last four games (as Phase II). Weather is observed wind/dome/cold, no precipitation. Yardage per event is iid given player mean (no player-specific boom/bust beyond the mean tilt). QB passing yards and receiver yards are simulated separately (shared volume only), not constrained to sum. Phase II p(play) is reused. n_variants_tried=428. Players' p(play) from final Friday report, not gameday inactives. Narrow: dependence only through shared volume, shares constraint and own counts; pairs are conditional on both playing.",
+ "next_action": "None unless broadened.",
+ "run_command": "uv run python -m labs.football.phase3.workload.experiments",
+ "n_variants_tried": 428,
+ "saved_at": "2026-12-15T17:32:20.240090+00:00"
+}

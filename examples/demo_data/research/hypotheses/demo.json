@@ -1,0 +1,30 @@
+[
+ {
+  "finding": "SYNTHETIC DEMONSTRATION DATA - not real forecasts.",
+  "id": "DEMO-H01",
+  "sport": "nba",
+  "status": "Replicated",
+  "title": "Rest days shift win probability"
+ },
+ {
+  "finding": "SYNTHETIC DEMONSTRATION DATA - not real forecasts.",
+  "id": "DEMO-H02",
+  "sport": "nfl",
+  "status": "Inconclusive",
+  "title": "Quarterback status shifts margin"
+ },
+ {
+  "finding": "SYNTHETIC DEMONSTRATION DATA - not real forecasts.",
+  "id": "DEMO-H03",
+  "sport": "tennis",
+  "status": "Rejected",
+  "title": "Surface-specific Elo beats global Elo"
+ },
+ {
+  "finding": "SYNTHETIC DEMONSTRATION DATA - not real forecasts.",
+  "id": "DEMO-H04",
+  "sport": "ncaam",
+  "status": "Rejected",
+  "title": "Pace interaction improves totals"
+ }
+]

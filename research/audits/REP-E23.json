@@ -1,0 +1,15 @@
+{
+ "id": "REP-E23",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report.",
+ "checks": [
+  "Lab module not rerun by the auditor (code review and rescoring only).",
+  "Own rescoring on test: primary-baseline -0.00040 [-0.00427,+0.00350], date-clustered p=0.84; Holm over the 34 batch-one primaries p=1 (week-clustered 1)."
+ ],
+ "issues": [
+  "CI includes zero and the 0.005 minimum is not met."
+ ],
+ "note": "Confirmed.",
+ "audited_at": "2026-12-15"
+}

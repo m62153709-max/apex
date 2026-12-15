@@ -1,0 +1,68 @@
+{
+ "id": "MATH-E11",
+ "agent": "apex-mathematics",
+ "sport": "ncaam",
+ "title": "NCAAM ensemble of 7 lab win models",
+ "hypothesis_ids": [
+  "MATH-H02"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_mens_college_basketball_team_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 14173,
+  "n_test": 24535,
+  "train_period": "2013-2019 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2020-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "games where both teams played >=15 games the previous season (Division I proxy), incl. neutral sites"
+ },
+ "models": {
+  "lab_primary": {
+   "description": "BB-E06:logit_full as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "log_pool": {
+   "description": "log-opinion pool, val-fitted non-negative weights",
+   "complexity": "medium",
+   "params": {
+    "weights": {
+     "BB-E06:record": 0.0,
+     "BB-E06:eff_ratings": 0.0,
+     "BB-E06:logit_ratings": 0.0,
+     "BB-E06:elo_mov": 0.0,
+     "BB-E06:elo_wl": 0.0187,
+     "BB-E06:logit_full": 0.6541,
+     "BB-E06:gbm_full": 0.2846
+    }
+   }
+  },
+  "stack": {
+   "description": "logistic stacking C=1",
+   "complexity": "medium",
+   "params": {
+    "coef": {
+     "BB-E06:record": 0.0004,
+     "BB-E06:eff_ratings": -0.0486,
+     "BB-E06:logit_ratings": -0.1088,
+     "BB-E06:elo_mov": -0.0805,
+     "BB-E06:elo_wl": 0.0837,
+     "BB-E06:logit_full": 0.7864,
+     "BB-E06:gbm_full": 0.3419
+    }
+   }
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "log_pool",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline -0.0001 (95% CI -0.0004 to +0.0002); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:47.957564+00:00"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "INT-E06",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun; for E05 an independent baseline and parser (int_replicate.py).",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.00169 [-0.00381,+0.00043], date-clustered p=0.13; Holm over the 34 batch-one primaries p=0.89 (week-clustered 0.69)."
+ ],
+ "issues": [
+  "CI includes zero.",
+  "Test seasons had been seen by earlier APEX work; no clean holdout."
+ ],
+ "note": "Author status confirmed.",
+ "audited_at": "2026-12-15"
+}

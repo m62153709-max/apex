@@ -1,0 +1,61 @@
+{
+ "id": "MATH-E03",
+ "agent": "apex-mathematics",
+ "sport": "nba",
+ "title": "Recalibration of BB-E08 primary (logit_full_plus_injury)",
+ "hypothesis_ids": [
+  "MATH-H01"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_team_boxscores / player_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)",
+   "sportsdataverse nba_stats_injury_report (official NBA reports)"
+  ],
+  "n_train": null,
+  "n_val": 1323,
+  "n_test": 5651,
+  "train_period": "2020-2021 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2022-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "NBA games, models trained on 2020+ only"
+ },
+ "models": {
+  "lab_primary": {
+   "description": "BB-E08 primary 'logit_full_plus_injury' as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "platt": {
+   "description": "Platt scaling on logit(p)",
+   "complexity": "low",
+   "params": {
+    "a": -0.015970250164416982,
+    "b": 0.9847730341082183
+   }
+  },
+  "isotonic": {
+   "description": "isotonic regression",
+   "complexity": "low",
+   "params": {}
+  },
+  "beta": {
+   "description": "beta calibration",
+   "complexity": "low",
+   "params": {
+    "a": 1.279724709795515,
+    "b": 0.7436061332373427,
+    "c": 0.38372261129163016
+   }
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "platt",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline +0.0001 (95% CI -0.0002 to +0.0004); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:47.291380+00:00"
+}

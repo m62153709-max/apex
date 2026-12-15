@@ -1,0 +1,15 @@
+{
+ "id": "REP-E03",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report.",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.00401 [-0.00722,-0.00068], date-clustered p=0.016; Holm over the 34 batch-one primaries p=0.2 (week-clustered 0.45)."
+ ],
+ "issues": [
+  "Difference is far below the 0.5 MSE meaningful size; the record's 'Preliminary' meant 'no material difference', which the leaderboard reads as a gain."
+ ],
+ "note": "Supports the paper's claim that the extensions matter little.",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,114 @@
+{
+ "id": "MLB-E25",
+ "phase": 3,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "title": "PA outcomes: dynamic hierarchical multinomial (state space, opponent-adjusted, physics) vs Phase II",
+ "hypothesis_ids": [
+  "MLB-H24",
+  "MLB-H25"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Retrosheet",
+   "Statcast",
+   "Chadwick register",
+   "MLB park dimensions"
+  ],
+  "n_train": 988482,
+  "n_val": 365618,
+  "n_test": 548640,
+  "train_period": "2016-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026 (previously examined)"
+ },
+ "models": {
+  "log5": {
+   "description": "Phase II tuned shrunk log5 (E21)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "multinom": {
+   "description": "Phase II multinomial logit + Statcast (E21)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "dyn_full": {
+   "description": "dynamic opponent-adjusted hierarchical multinomial, physics carry index, Statcast",
+   "params": {
+    "mv": [
+     0.2,
+     0.2,
+     0.1,
+     0.2,
+     0.2,
+     0.1
+    ],
+    "r": [
+     0.08,
+     0.08,
+     0.2,
+     0.02,
+     0.02,
+     0.2
+    ],
+    "kappa": 0.5,
+    "val_logscore_tuning": 1.4144166394071027,
+    "mv_static": [
+     0.2,
+     0.2,
+     0.2,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "n_variants_tried": 64,
+    "edge_note": "grid1 (mv .4-2.5, r .02-.3) hit lower edges for all classes; regridded"
+   },
+   "complexity": "medium"
+  },
+  "no_statcast": {
+   "description": "ablation",
+   "params": {},
+   "complexity": "medium"
+  },
+  "static": {
+   "description": "ablation: no drift",
+   "params": {},
+   "complexity": "medium"
+  },
+  "onesided": {
+   "description": "ablation: no opponent adjustment",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "log5",
+ "primary": "dyn_full",
+ "ablations": [
+  {
+   "removed": "statcast",
+   "model": "no_statcast",
+   "note": ""
+  },
+  {
+   "removed": "drift",
+   "model": "static",
+   "note": ""
+  },
+  {
+   "removed": "opponent adjustment",
+   "model": "onesided",
+   "note": ""
+  }
+ ],
+ "status": "Inconclusive",
+ "n_variants_tried": 74,
+ "selection_data": "validation 2022-2023 only",
+ "interpretation": "Multiclass log score per PA; class order arbitrary so scorer CRPS is indicative only.",
+ "weaknesses": "Test seasons previously examined. In-game state (tto, pitch count) and observed weather used. Day-batched diagonal filter. Statcast-derived inputs shared with Phase II baseline.",
+ "next_action": "See research/reports/baseball_phase3.md",
+ "run_command": "uv run python -m labs.baseball.phase3.run_e25 tune; ... fit; python -m labs.baseball.phase3.eval_e25",
+ "saved_at": "2026-12-15T18:17:01.790441+00:00"
+}

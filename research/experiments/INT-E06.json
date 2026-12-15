@@ -1,0 +1,157 @@
+{
+ "id": "INT-E06",
+ "sport": "NBA",
+ "title": "Late injury-report changes beyond the report 6h before tip (home win)",
+ "hypothesis_ids": [
+  "INT-H13"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse nba_stats_injury_report",
+   "nba_stats_schedules",
+   "nba_stats_player_game_logs",
+   "espn_nba_schedules"
+  ],
+  "n_train": 3611,
+  "n_val": 2181,
+  "n_test": 2503,
+  "train_period": "2018-19 to 2021-22",
+  "val_period": "2022-23 to 2023-24",
+  "test_period": "2024-25 to 2026-27 (to 2026-12-13)",
+  "coverage": {
+   "games": 10595,
+   "with_reports_at_both_cutoffs": 8295,
+   "by_season": {
+    "2019": 681,
+    "2020": 892,
+    "2021": 903,
+    "2022": 1135,
+    "2023": 1093,
+    "2024": 1088,
+    "2025": 1042,
+    "2026": 1147,
+    "2027": 314
+   },
+   "share_with_any_change": 0.714
+  },
+  "secondary": {
+   "test_2026_27_only": {
+    "delta": -0.00203,
+    "ci95": [
+     -0.00713,
+     0.00348
+    ],
+    "n": 314
+   },
+   "late_vs_early": {
+    "delta": -0.00152,
+    "ci95": [
+     -0.00387,
+     0.00074
+    ],
+    "n": 2503
+   },
+   "early_24h_changes": {
+    "delta": -0.00174,
+    "ci95": [
+     -0.00496,
+     0.00134
+    ],
+    "n": 1800
+   },
+   "season_2025": {
+    "delta": -0.00188,
+    "ci95": [
+     -0.00545,
+     0.00169
+    ],
+    "n": 1042
+   },
+   "season_2026": {
+    "delta": -0.00142,
+    "ci95": [
+     -0.0045,
+     0.00167
+    ],
+    "n": 1147
+   },
+   "season_2027": {
+    "delta": -0.00203,
+    "ci95": [
+     -0.00713,
+     0.00348
+    ],
+    "n": 314
+   }
+  }
+ },
+ "models": {
+  "elo": {
+   "description": "linear model on elo, b2b",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 2
+  },
+  "early_report": {
+   "description": "linear model on elo, b2b, d_min_fresh, d_pts_fresh, d_min_all",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 5
+  },
+  "early_plus_changes": {
+   "description": "linear model on elo, b2b, d_min_fresh, d_pts_fresh, d_min_all, chg_min_fresh, chg_pts_fresh, chg_min_all",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 8
+  },
+  "late_report": {
+   "description": "linear model on elo, b2b, late_d_min_fresh, late_d_pts_fresh, late_d_min_all",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 5
+  }
+ },
+ "baseline": "early_report",
+ "primary": "early_plus_changes",
+ "ablations": [
+  {
+   "removed": "all injury information",
+   "model": "elo",
+   "note": "vs early report"
+  },
+  {
+   "added": "late report replaces early",
+   "model": "late_report",
+   "note": ""
+  }
+ ],
+ "weaknesses": "retrospective report archive (stamps are slot labels, not proof of visibility); 2024-25 and 2025-26 seen in Phase I; 2026-27 alone is small; fixed status weights; Elo baseline has no roster ratings; gameday starting lineups not used; no market benchmark.",
+ "next_action": "independent audit; repeat on the prospective archive, which stores true retrieval times",
+ "run_command": "uv run python -m labs.intelligence.phase2.late_nba",
+ "status": "Inconclusive",
+ "phase": 2,
+ "agent": "intelligence",
+ "interpretation": "Test early_plus_changes minus early_report: -0.0017, 95% CI [-0.0040, +0.0005], n=2503. ",
+ "saved_at": "2026-12-14T22:33:18.796554+00:00"
+}

@@ -1,0 +1,120 @@
+{
+ "id": "BB-E21",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 3,
+ "title": "NBA minutes conditional on playing: conservation mixture vs tuned absence-aware baseline",
+ "hypothesis_ids": [
+  "BB-M1",
+  "BB-M2",
+  "BB-M3"
+ ],
+ "task": "quantile",
+ "dataset": {
+  "sources": [
+   "Phase II research frames (sportsdataverse box scores, official NBA injury reports)"
+  ],
+  "n_train": null,
+  "n_val": 54744,
+  "n_test": 63641,
+  "train_period": "walk-forward; participation from 2019, minutes from 2020",
+  "val_period": "2023-2024 (all selection)",
+  "test_period": "2025-2027 (previously examined seasons; evaluated once with the frozen spec)",
+  "population": "conditional on playing (minutes > 0)"
+ },
+ "models": {
+  "B2": {
+   "description": "B2",
+   "params": {},
+   "complexity": 5
+  },
+  "mix_full": {
+   "description": "mix_full",
+   "params": {},
+   "complexity": 5
+  },
+  "no_slack": {
+   "description": "no_slack",
+   "params": {},
+   "complexity": 5
+  },
+  "no_script": {
+   "description": "no_script",
+   "params": {},
+   "complexity": 5
+  },
+  "no_work": {
+   "description": "no_work",
+   "params": {},
+   "complexity": 5
+  },
+  "no_mixture": {
+   "description": "no_mixture",
+   "params": {},
+   "complexity": 5
+  },
+  "homosked": {
+   "description": "homosked",
+   "params": {},
+   "complexity": 5
+  },
+  "no_vacfeat": {
+   "description": "no_vacfeat",
+   "params": {},
+   "complexity": 5
+  }
+ },
+ "baseline": "B2",
+ "primary": "mix_full",
+ "status": "Inconclusive",
+ "interpretation": "Test conditional quantile CRPS mix_full minus B2 -0.04114 [-0.05201, -0.02903]. Minimum 0.05.",
+ "weaknesses": "Seasons previously examined; n_variants_tried=60 (selection_data: validation 2023-24 only). Author status only; availability p for conservation slack is out-of-fold from the same walk-forward scheme; candidate set misses unlisted newcomers.",
+ "next_action": "Independent audit; no prospective plugin change proposed unless gain exceeds minimum.",
+ "run_command": "uv run python -m labs.basketball.phase3.minutes.final_run predict && ... save",
+ "n_variants_tried": 60,
+ "selection_data": "validation seasons 2023-2024 walk-forward",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "ablations": [
+  {
+   "removed": "no_slack",
+   "model": "no_slack",
+   "note": "vs mix_full"
+  },
+  {
+   "removed": "no_script",
+   "model": "no_script",
+   "note": "vs mix_full"
+  },
+  {
+   "removed": "no_work",
+   "model": "no_work",
+   "note": "vs mix_full"
+  },
+  {
+   "removed": "no_mixture",
+   "model": "no_mixture",
+   "note": "vs mix_full"
+  },
+  {
+   "removed": "homosked",
+   "model": "homosked",
+   "note": "vs mix_full"
+  },
+  {
+   "removed": "no_vacfeat",
+   "model": "no_vacfeat",
+   "note": "vs mix_full"
+  }
+ ],
+ "saved_at": "2026-12-15T17:32:03.305996+00:00"
+}

@@ -1,0 +1,123 @@
+{
+ "id": "TEN-E10",
+ "agent": "tennis",
+ "sport": "tennis",
+ "title": "WTA iid-points test (momentum and pressure)",
+ "hypothesis_ids": [
+  "TEN-H11",
+  "TEN-H12"
+ ],
+ "task": "binary",
+ "baseline": "iid",
+ "primary": "dynamic",
+ "dataset": {
+  "sources": [
+   "JeffSackmann/tennis_MatchChartingProject (CC BY-NC-SA 4.0)"
+  ],
+  "n_train": 269539,
+  "n_val": 146059,
+  "n_test": 199056,
+  "train_period": "to 2020",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-29"
+ },
+ "models": {
+  "prior": {
+   "description": "Logistic point model: prior",
+   "params": {},
+   "complexity": 3
+  },
+  "iid": {
+   "description": "Logistic point model: iid",
+   "params": {},
+   "complexity": 3
+  },
+  "dynamic": {
+   "description": "Logistic point model: dynamic",
+   "params": {},
+   "complexity": 3
+  },
+  "dynamic_no_prev_serve": {
+   "description": "Logistic point model: dynamic_no_prev_serve",
+   "params": {},
+   "complexity": 3
+  },
+  "dynamic_no_last4": {
+   "description": "Logistic point model: dynamic_no_last4",
+   "params": {},
+   "complexity": 3
+  },
+  "dynamic_no_prev_point": {
+   "description": "Logistic point model: dynamic_no_prev_point",
+   "params": {},
+   "complexity": 3
+  },
+  "dynamic_no_bp": {
+   "description": "Logistic point model: dynamic_no_bp",
+   "params": {},
+   "complexity": 3
+  },
+  "dynamic_no_gp": {
+   "description": "Logistic point model: dynamic_no_gp",
+   "params": {},
+   "complexity": 3
+  },
+  "dynamic_no_tb": {
+   "description": "Logistic point model: dynamic_no_tb",
+   "params": {},
+   "complexity": 3
+  },
+  "dynamic_no_broken": {
+   "description": "Logistic point model: dynamic_no_broken",
+   "params": {},
+   "complexity": 3
+  }
+ },
+ "ablations": [
+  {
+   "removed": "prev_serve",
+   "model": "dynamic_no_prev_serve",
+   "note": "leave one indicator out"
+  },
+  {
+   "removed": "last4",
+   "model": "dynamic_no_last4",
+   "note": "leave one indicator out"
+  },
+  {
+   "removed": "prev_point",
+   "model": "dynamic_no_prev_point",
+   "note": "leave one indicator out"
+  },
+  {
+   "removed": "bp",
+   "model": "dynamic_no_bp",
+   "note": "leave one indicator out"
+  },
+  {
+   "removed": "gp",
+   "model": "dynamic_no_gp",
+   "note": "leave one indicator out"
+  },
+  {
+   "removed": "tb",
+   "model": "dynamic_no_tb",
+   "note": "leave one indicator out"
+  },
+  {
+   "removed": "broken",
+   "model": "dynamic_no_broken",
+   "note": "leave one indicator out"
+  }
+ ],
+ "status": "Rejected",
+ "interpretation": "Test log-loss difference dynamic minus iid: -0.00004 (95% CI -0.00010 to +0.00002). Effects in 1478 test matches: momentum +0.42 pp (p=0.046); break point -0.78 pp (p=0.012).",
+ "weaknesses": [
+  "Volunteer-charted matches are not a random sample (stars and late rounds over-represented).",
+  "Residual day-form heterogeneity can look like momentum.",
+  "Break-point null depends on a variance correction of match-level serve rates."
+ ],
+ "next_action": "Replicate on Grand Slam point-by-point; model first and second serve separately.",
+ "run_command": "uv run python -m labs.tennis.download && uv run python -m labs.tennis.iid --stage test",
+ "saved_at": "2026-12-14T04:27:07.282028+00:00"
+}

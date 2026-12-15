@@ -1,0 +1,179 @@
+{
+ "as_of": "2026-12-15T23:57:24.481000+00:00",
+ "scheduler": {
+  "label": "local.apex.daily",
+  "loaded": true,
+  "plist_exists": true,
+  "state": "loaded, idle until next slot",
+  "runs": 0,
+  "last_exit_code": "(never exited)",
+  "slots_local": [
+   "07:00",
+   "11:00",
+   "15:00",
+   "17:30",
+   "19:00",
+   "22:00"
+  ]
+ },
+ "daily_log": {
+  "exists": true,
+  "last_modified": "2026-12-15T23:05:47.687823+00:00",
+  "n_lines": 6,
+  "n_cycles_logged": 3,
+  "last_cycle_summary": {
+   "basketball": {
+    "new": 60,
+    "refused": 2,
+    "offered": 296,
+    "outcomes": 0,
+    "errors": 0
+   },
+   "football": {
+    "new": 0,
+    "refused": 0,
+    "offered": 312,
+    "outcomes": 0,
+    "errors": 0
+   },
+   "intelligence": {
+    "new": 0,
+    "refused": 0,
+    "offered": 0,
+    "outcomes": 0,
+    "errors": 0
+   },
+   "tennis": {
+    "new": 0,
+    "refused": 0,
+    "offered": 0,
+    "outcomes": 0,
+    "errors": 0
+   }
+  },
+  "errors": [
+   "{\"basketball\": {\"new\": 148, \"refused\": 0, \"offered\": 296, \"outcomes\": 17, \"errors\": 0}, \"football\": {\"new\": 3, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": ",
+   "{\"basketball\": {\"new\": 113, \"refused\": 0, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0",
+   "{\"basketball\": {\"new\": 60, \"refused\": 2, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0,"
+  ],
+  "tail": [
+   "{\"basketball\": {\"new\": 148, \"refused\": 0, \"offered\": 296, \"outcomes\": 17, \"errors\": 0}, \"football\": {\"new\": 3, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}}",
+   "recorded 0 outcomes; 0 elapsed forecasts still without a final score",
+   "{\"basketball\": {\"new\": 113, \"refused\": 0, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}}",
+   "recorded 0 outcomes; 1 elapsed forecasts still without a final score",
+   "{\"basketball\": {\"new\": 60, \"refused\": 2, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}}"
+  ]
+ },
+ "last_cycle": {
+  "started": "2026-12-15T20:01:14.130962+00:00",
+  "finished": "2026-12-15T23:05:47.478956+00:00",
+  "ledger_records": 1178,
+  "ok": true
+ },
+ "last_successful_cycle": {
+  "started": "2026-12-15T20:01:14.130962+00:00",
+  "finished": "2026-12-15T23:05:47.478956+00:00",
+  "ledger_records": 1178
+ },
+ "plugins": {
+  "basketball": {
+   "last_run_finished": "2026-12-15T23:05:47.478956+00:00",
+   "outcome": "ok",
+   "new_records": 60,
+   "offered": 296,
+   "outcomes_recorded": 0,
+   "errors": []
+  },
+  "football": {
+   "last_run_finished": "2026-12-15T23:05:47.478956+00:00",
+   "outcome": "ok",
+   "new_records": 0,
+   "offered": 312,
+   "outcomes_recorded": 0,
+   "errors": []
+  },
+  "intelligence": {
+   "last_run_finished": "2026-12-15T23:05:47.478956+00:00",
+   "outcome": "ok",
+   "new_records": 0,
+   "offered": 0,
+   "outcomes_recorded": 0,
+   "errors": []
+  },
+  "tennis": {
+   "last_run_finished": "2026-12-15T23:05:47.478956+00:00",
+   "outcome": "ok",
+   "new_records": 0,
+   "offered": 0,
+   "outcomes_recorded": 0,
+   "errors": []
+  }
+ },
+ "errors": [
+  "{\"basketball\": {\"new\": 148, \"refused\": 0, \"offered\": 296, \"outcomes\": 17, \"errors\": 0}, \"football\": {\"new\": 3, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": ",
+  "{\"basketball\": {\"new\": 113, \"refused\": 0, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0",
+  "{\"basketball\": {\"new\": 60, \"refused\": 2, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0,"
+ ],
+ "last_data_refresh": {
+  "nba: NBA official injury report (public PDF)": "2026-12-15T23:29:49.286582+00:00",
+  "nba: sportsdataverse-data (official NBA injury reports)": "2026-12-15T23:29:49.142128+00:00",
+  "ncaam: ESPN public scoreboard": "2026-12-15T23:29:47.196623+00:00",
+  "nba: ESPN public scoreboard": "2026-12-15T23:29:42.233721+00:00",
+  "tennis: ESPN public scoreboard": "2026-12-15T23:05:45.680831+00:00",
+  "tennis: stats.tennismylife.org (refresh)": "2026-12-15T23:05:37.203080+00:00",
+  "nfl: open-meteo": "2026-12-15T23:03:18.855028+00:00",
+  "nfl: espn": "2026-12-15T23:03:10.902932+00:00",
+  "nba: espn": "2026-12-15T23:03:10.075708+00:00",
+  "nfl: nflverse": "2026-12-15T23:03:08.829168+00:00",
+  "nba: nba.com": "2026-12-15T23:03:03.993669+00:00",
+  "nfl: nflverse-data snap_counts (refresh)": "2026-12-15T22:49:13.929357+00:00",
+  "nfl: nflverse-data injuries (refresh)": "2026-12-15T22:49:13.230585+00:00",
+  "nfl: nflverse-data stats_player (refresh)": "2026-12-15T22:49:06.180304+00:00",
+  "nfl: nflverse-data pbp (refresh)": "2026-12-15T22:49:05.458320+00:00",
+  "nfl: nflverse-data schedules (refresh)": "2026-12-15T22:49:04.128948+00:00",
+  "mlb: Retrosheet game logs": "2026-12-15T07:36:52.489019+00:00",
+  "tennis: Aneeshers/tennis-sackmann-archive mirror of Sackmann tennis_wta": "2026-12-15T07:35:41.728124+00:00",
+  "tennis: Aneeshers/tennis-sackmann-archive mirror of Sackmann tennis_atp": "2026-12-15T07:35:40.659699+00:00",
+  "nba: bluesky public AppView": "2026-12-15T07:35:37.708051+00:00",
+  "ncaam: sportsdataverse-data releases (ESPN-derived box scores/schedules)": "2026-12-15T07:35:33.965427+00:00",
+  "tennis: Aneeshers/tennis-sackmann-archive mirror (pre-2000, Phase III holdout)": "2026-12-15T07:35:31.100206+00:00",
+  "nba: sportsdataverse-data espn_nba_pbp (ESPN-derived play by play)": "2026-12-15T07:35:19.965414+00:00",
+  "nba: sportsdataverse-data releases (ESPN-derived box scores/schedules)": "2026-12-15T07:35:11.141609+00:00",
+  "nfl: nflverse-data schedules": "2026-12-15T06:39:25.770396+00:00",
+  "tennis: APEX archive collector": "2026-12-15T06:34:14.719696+00:00",
+  "nfl: APEX archive collector": "2026-12-15T06:34:14.716444+00:00",
+  "nba: APEX archive collector": "2026-12-15T06:34:14.698011+00:00",
+  "nba: ESPN public game summary": "2026-12-15T06:28:49.540282+00:00",
+  "soccer: football-data.co.uk English leagues": "2026-12-14T22:48:51.749319+00:00",
+  "mlb: Open-Meteo previous-runs API (day-1 lead forecast)": "2026-12-14T22:28:27.223070+00:00",
+  "soccer: football-data.co.uk Premier League": "2026-12-14T22:28:08.873712+00:00",
+  "mlb: Retrosheet season CSVs": "2026-12-14T22:26:51.646834+00:00",
+  "mlb: Chadwick Baseball Bureau register": "2026-12-14T22:25:15.576922+00:00",
+  "mlb: Open-Meteo historical archive": "2026-12-14T04:23:06.529731+00:00",
+  "nba: NBA official injury report": "2026-12-14T03:59:40.154148+00:00",
+  "mlb: MLB Stats API schedule": "2026-12-14T03:57:18.699088+00:00",
+  "mlb: MLB Stats API teams": "2026-12-14T03:55:57.557269+00:00",
+  "mlb: sportsdataverse-data mlb_parks (MLB Stats API venues)": "2026-12-14T03:55:57.245799+00:00",
+  "mlb: sportsdataverse-data mlb_statcast (Baseball Savant)": "2026-12-14T03:55:56.018280+00:00",
+  "tennis: stats.tennismylife.org": "2026-12-14T03:54:51.430199+00:00",
+  "tennis: stats.tennismylife.org (WTA)": "2026-12-14T03:54:50.216399+00:00",
+  "tennis: stats.tennismylife.org (ATP)": "2026-12-14T03:54:49.073430+00:00",
+  "nba: sportsdataverse": "2026-12-14T03:54:45.436935+00:00",
+  "tennis: JeffSackmann/tennis_MatchChartingProject": "2026-12-14T03:53:31.143617+00:00",
+  "nfl: nflverse-data stats_player": "2026-12-14T03:53:19.495409+00:00",
+  "nfl: nflverse-data pbp": "2026-12-14T03:53:18.976375+00:00",
+  "tennis: ppaulojr/tennis_wta (2015 fork of Sackmann tennis_wta)": "2026-12-14T03:53:14.382132+00:00",
+  "tennis: Tennismylife/TML-Database": "2026-12-14T03:53:12.759298+00:00",
+  "tennis: Aneeshers/tennis-sackmann-archive": "2026-12-14T03:53:06.476260+00:00",
+  "nfl: nflverse/nfldata": "2026-12-14T03:52:32.491199+00:00"
+ },
+ "ledger": {
+  "records": 1178,
+  "last_generated_at": "2026-12-15T22:48:58.930563+00:00",
+  "outcomes": 198
+ },
+ "next_expected_slot_local": "2026-12-15T19:00:00-05:00",
+ "warnings": [
+  "LaunchAgent loaded but has never run (runs = 0); normal until its first slot"
+ ]
+}

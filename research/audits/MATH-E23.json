@@ -1,0 +1,20 @@
+{
+ "id": "MATH-E23",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review: tau chosen on validation log loss, same events, no lab test value used in fitting.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline -0.01132 [-0.01462,-0.00813], p=1.6e-11; Holm over 24 MATH p=3.7e-10, over all 62 primary tests p=7.2e-10 (week-clustered 6.9e-10), BH q(62)=5.5e-11.",
+  "Pre-registered decision rule reapplied: Preliminary (matches author). Seasons better 3/3; minimum 0.002 met.",
+  "labs/audit/phase2/math_tennis.py (own vectorised Markov chain; lab serve-point inputs): own tau 0.035, uncertain vs point -0.01243 [-0.01650,-0.00852]; vs val-fitted Platt map of the point model -0.00007 [-0.00036,+0.00016]; vs val-fitted serve-gap shrinkage -0.00022 [-0.00046,+0.00000]. Total games (not pre-registered as primary): log score vs empirical lookup table -0.02496 [-0.03154,-0.01854], vs best gap-shrinkage -0.03720 [-0.04307,-0.03136]."
+ ],
+ "issues": [
+  "The pre-registered baseline is the uncalibrated simulator. For match winner the uncertainty term is no better than one-parameter recalibration (Platt, gap shrinkage, or the lab's markov_recal): it is shrinkage.",
+  "Metadata calls lab_markov_recal 'val-recalibrated'; labs/tennis/experiments.py fits it on all pre-split seasons.",
+  "Serve-point inputs are the tennis lab's (hyperparameters chosen on validation); test seasons were already seen.",
+  "The total-games gain is a secondary, descriptive result; it needs its own pre-registered test."
+ ],
+ "note": "Replicated as stated (uncertainty beats the raw simulator). Not Validated: the baseline is not strong.",
+ "audited_at": "2026-12-14"
+}

@@ -1,0 +1,92 @@
+{
+ "id": "NFL-E11",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 2,
+ "title": "Roster-aware features (injuries, snaps, offensive line) over tuned QB Elo",
+ "hypothesis_ids": [
+  "NFL-H16",
+  "NFL-H17"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse schedules/games.csv",
+   "nflverse pbp",
+   "nflverse injuries",
+   "nflverse snap_counts",
+   "nflverse players"
+  ],
+  "n_train": 3204,
+  "n_val": 1083,
+  "n_test": 1341,
+  "train_period": "2006-2017",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously seen)"
+ },
+ "models": {
+  "qbelo_tuned": {
+   "description": "NFL-E10 model",
+   "params": {},
+   "complexity": "low"
+  },
+  "qbelo_recal": {
+   "description": "recalibration of its logit only",
+   "params": {
+    "C": 0.1
+   },
+   "complexity": "low"
+  },
+  "roster_inj": {
+   "description": "plus snap-weighted injury absences",
+   "params": {
+    "C": 0.1
+   },
+   "complexity": "low"
+  },
+  "roster_ol": {
+   "description": "plus offensive-line injuries and continuity",
+   "params": {
+    "C": 0.1
+   },
+   "complexity": "low"
+  },
+  "roster_both": {
+   "description": "plus both groups",
+   "params": {
+    "C": 0.1
+   },
+   "complexity": "low"
+  },
+  "logit_full_v1": {
+   "description": "Phase I full logistic",
+   "params": {},
+   "complexity": "low"
+  },
+  "market": {
+   "description": "BENCHMARK ONLY",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "qbelo_tuned",
+ "primary": "roster_both",
+ "status": "Inconclusive",
+ "interpretation": "Test log-loss difference roster_both minus qbelo_tuned: -0.0014 [-0.0047,+0.0020], n=1341; minimum effect -0.003. roster_both minus qbelo_recal -0.0017 [-0.0050,+0.0016]; roster_both minus roster_inj +0.0001 [-0.0016,+0.0019]; roster_both minus roster_ol -0.0008 [-0.0035,+0.0019]; roster_both minus logit_full_v1 +0.0057 [-0.0015,+0.0132]; roster_both minus market +0.0180 [+0.0079,+0.0282]. ",
+ "weaknesses": "Test seasons 2022-2026 were already seen in Phase I. Starting QB is the schedule file's (announced-starter assumption). About 14 Elo parameters tuned on one 4-season validation window. 2025-26 injury rows have no timestamp. IR players are absent from reports (role decays instead). Depth charts not used.",
+ "next_action": "Archive injury reports prospectively.",
+ "run_command": "uv run python -m labs.football.phase2.games",
+ "ablations": [
+  {
+   "added": "injury absences",
+   "model": "roster_inj",
+   "note": "vs qbelo_recal"
+  },
+  {
+   "added": "offensive line",
+   "model": "roster_ol",
+   "note": "vs qbelo_recal"
+  }
+ ],
+ "saved_at": "2026-12-14T22:27:18.671168+00:00"
+}

@@ -1,0 +1,70 @@
+{
+ "id": "MATH-E09",
+ "agent": "apex-mathematics",
+ "sport": "NBA",
+ "title": "Recalibration of INT-E03 primary (inj_fresh_plus_points)",
+ "hypothesis_ids": [
+  "MATH-H01"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse nba_stats_injury_report",
+   "nba_stats_schedules",
+   "nba_stats_player_game_logs",
+   "espn_nba_schedules (tip times)"
+  ],
+  "n_train": 4313,
+  "n_val": 2539,
+  "n_test": 2559,
+  "train_period": "2018-19 to 2021-22",
+  "val_period": "2022-23 to 2023-24",
+  "test_period": "2024-25 to 2025-26",
+  "injury_row_audit": {
+   "report_rows": 1293958,
+   "rows_after_cutoff_excluded": 199219,
+   "listed_player_rows": 92594,
+   "listed_rows_without_player_id": 1231,
+   "games": 10231,
+   "no_tip_time": 4,
+   "games_with_both_reports": 9411
+  }
+ },
+ "models": {
+  "lab_primary": {
+   "description": "INT-E03 primary 'inj_fresh_plus_points' as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "platt": {
+   "description": "Platt scaling on logit(p)",
+   "complexity": "low",
+   "params": {
+    "a": 0.08218295967483027,
+    "b": 0.9504992209921043
+   }
+  },
+  "isotonic": {
+   "description": "isotonic regression",
+   "complexity": "low",
+   "params": {}
+  },
+  "beta": {
+   "description": "beta calibration",
+   "complexity": "low",
+   "params": {
+    "a": 1.1362754115294187,
+    "b": 0.7876735631903203,
+    "c": 0.34540569296361734
+   }
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "platt",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline +0.0016 (95% CI +0.0002 to +0.0031); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:47.522202+00:00"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "BB-E11",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; rerun; future-perturbation tests (bb_leak.py); own stronger baselines (bb_baseline.py); for E09/E10/E15/E17/E18 an independent reimplementation (bb_replicate.py).",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.02141 [-0.02448,-0.01888], date-clustered p=5.2e-51; Holm over the 34 batch-one primaries p=1.3e-49 (week-clustered 1.3e-22).",
+  "Against the auditor's stronger simple baseline (teammate availability added): -0.01157 [-0.01336,-0.01010]; pre-registered minimum 0.01 met."
+ ],
+ "issues": [
+  "The lab baseline ignores teammate absences, so part of the headline gain is information, not modelling.",
+  "Test seasons had been seen by earlier APEX work; no clean holdout.",
+  "Injury reports are a retrospective archive; publication times cannot be proven.",
+  "No independent reimplementation for this target; rerun and baseline check only."
+ ],
+ "note": "Effect holds against a fairer baseline, smaller than claimed. Not Validated: no fresh holdout.",
+ "audited_at": "2026-12-15"
+}

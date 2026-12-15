@@ -1,0 +1,622 @@
+{
+ "sport": "tennis",
+ "title": "Tennis: point-to-match forecasting",
+ "as_of": "2026-12-14",
+ "datasets": [
+  {
+   "name": "ATP and WTA match results with serve statistics",
+   "source": "TennisMyLife",
+   "url": "https://stats.tennismylife.org/tennis-match-database",
+   "license": "Personal, educational, non-commercial research only; no commercial use or raw redistribution",
+   "rows": 153405,
+   "coverage": "2000 to 2026-12-13",
+   "limitations": "Third-party compilation; tournament start dates only; WTA minutes missing before 2016."
+  },
+  {
+   "name": "Match Charting Project points",
+   "source": "Jeff Sackmann / Tennis Abstract volunteers",
+   "url": "https://github.com/JeffSackmann/tennis_MatchChartingProject",
+   "license": "CC BY-NC-SA 4.0",
+   "rows": 1975850,
+   "coverage": "charted matches to 2026-11",
+   "limitations": "Volunteer sample, not random."
+  },
+  {
+   "name": "Sackmann archive mirror (integrity cross-check only)",
+   "source": "Aneeshers mirror",
+   "url": "https://github.com/Aneeshers/tennis-sackmann-archive",
+   "license": "CC BY-NC-SA 4.0",
+   "rows": 152013,
+   "coverage": "2000 to 2026-05",
+   "limitations": "Unofficial mirror; upstream repositories return 404."
+  }
+ ],
+ "tables": [
+  {
+   "title": "Pre-registered experiments (test 2024-2026)",
+   "columns": [
+    "id",
+    "experiment",
+    "n",
+    "loss",
+    "baseline",
+    "baseline loss",
+    "primary",
+    "primary loss",
+    "delta",
+    "95% CI",
+    "audit status"
+   ],
+   "rows": [
+    [
+     "TEN-E01",
+     "ATP match win probability",
+     8786,
+     "log_loss",
+     "elo",
+     0.631,
+     "logit",
+     0.6066,
+     -0.0244,
+     "-0.0307 to -0.0183",
+     "Validated"
+    ],
+    [
+     "TEN-E02",
+     "WTA match win probability",
+     7814,
+     "log_loss",
+     "elo",
+     0.6246,
+     "logit",
+     0.606,
+     -0.0187,
+     "-0.0234 to -0.0141",
+     "Replicated"
+    ],
+    [
+     "TEN-E03",
+     "ATP Markov serve/return model vs blended Elo (match winner)",
+     8786,
+     "log_loss",
+     "blend_elo",
+     0.6283,
+     "markov",
+     0.6301,
+     0.0018,
+     "-0.0030 to +0.0066",
+     "Rejected"
+    ],
+    [
+     "TEN-E04",
+     "WTA Markov serve/return model vs blended Elo (match winner)",
+     7814,
+     "log_loss",
+     "blend_elo",
+     0.6211,
+     "markov",
+     0.6248,
+     0.0037,
+     "-0.0012 to +0.0089",
+     "Rejected"
+    ],
+    [
+     "TEN-E05",
+     "ATP total games distribution",
+     8472,
+     "crps",
+     "empirical",
+     3.7546,
+     "markov_sr",
+     3.8485,
+     0.0939,
+     "+0.0520 to +0.1369",
+     "Rejected"
+    ],
+    [
+     "TEN-E06",
+     "WTA total games distribution",
+     7580,
+     "crps",
+     "empirical",
+     3.3228,
+     "markov_sr",
+     3.4472,
+     0.1244,
+     "+0.0874 to +0.1622",
+     "Rejected"
+    ],
+    [
+     "TEN-E07",
+     "ATP probability of a deciding set",
+     8472,
+     "log_loss",
+     "empirical",
+     0.6325,
+     "markov_sr",
+     0.6408,
+     0.0083,
+     "+0.0023 to +0.0147",
+     "Rejected"
+    ],
+    [
+     "TEN-E08",
+     "WTA probability of a deciding set",
+     7580,
+     "log_loss",
+     "empirical",
+     0.6458,
+     "markov_sr",
+     0.6543,
+     0.0084,
+     "+0.0014 to +0.0156",
+     "Rejected"
+    ],
+    [
+     "TEN-E09",
+     "ATP iid-points test (momentum and pressure)",
+     296888,
+     "log_loss",
+     "iid",
+     0.6462,
+     "dynamic",
+     0.6461,
+     -0.0001,
+     "-0.0001 to -0.0000",
+     "Rejected"
+    ],
+    [
+     "TEN-E10",
+     "WTA iid-points test (momentum and pressure)",
+     199056,
+     "log_loss",
+     "iid",
+     0.6792,
+     "dynamic",
+     0.6792,
+     -0.0,
+     "-0.0001 to +0.0000",
+     "Rejected"
+    ]
+   ],
+   "note": "Negative delta means the primary model is better. Authors' statuses; not audited."
+  },
+  {
+   "title": "Match-winner models (test)",
+   "columns": [
+    "tour",
+    "model",
+    "log loss",
+    "Brier",
+    "accuracy",
+    "ECE"
+   ],
+   "rows": [
+    [
+     "ATP",
+     "rank",
+     0.6287,
+     0.2197,
+     0.644,
+     0.024
+    ],
+    [
+     "ATP",
+     "elo",
+     0.631,
+     0.2204,
+     0.6387,
+     0.0381
+    ],
+    [
+     "ATP",
+     "surface_elo",
+     0.6403,
+     0.2246,
+     0.6315,
+     0.0397
+    ],
+    [
+     "ATP",
+     "blend_elo",
+     0.6283,
+     0.2194,
+     0.64,
+     0.0298
+    ],
+    [
+     "ATP",
+     "logit",
+     0.6066,
+     0.2104,
+     0.6654,
+     0.0199
+    ],
+    [
+     "ATP",
+     "gbm",
+     0.6061,
+     0.2101,
+     0.6647,
+     0.0174
+    ],
+    [
+     "WTA",
+     "rank",
+     0.6278,
+     0.2193,
+     0.638,
+     0.0199
+    ],
+    [
+     "WTA",
+     "elo",
+     0.6246,
+     0.2177,
+     0.6481,
+     0.0397
+    ],
+    [
+     "WTA",
+     "surface_elo",
+     0.633,
+     0.2213,
+     0.6394,
+     0.0404
+    ],
+    [
+     "WTA",
+     "blend_elo",
+     0.6211,
+     0.2163,
+     0.6513,
+     0.031
+    ],
+    [
+     "WTA",
+     "logit",
+     0.606,
+     0.2096,
+     0.6648,
+     0.0152
+    ],
+    [
+     "WTA",
+     "gbm",
+     0.6048,
+     0.2097,
+     0.6636,
+     0.0124
+    ]
+   ],
+   "note": "Computed by apex.scoring."
+  },
+  {
+   "title": "Total-games distributions (test, exact discrete scores)",
+   "columns": [
+    "tour",
+    "model",
+    "CRPS",
+    "50% cover",
+    "80% cover",
+    "95% cover"
+   ],
+   "rows": [
+    [
+     "ATP",
+     "empirical",
+     3.71,
+     0.512,
+     0.809,
+     0.956
+    ],
+    [
+     "ATP",
+     "markov_sr",
+     3.752,
+     0.472,
+     0.76,
+     0.922
+    ],
+    [
+     "ATP",
+     "markov_elo",
+     3.86,
+     0.461,
+     0.745,
+     0.911
+    ],
+    [
+     "ATP",
+     "markov_hybrid",
+     3.836,
+     0.458,
+     0.751,
+     0.915
+    ],
+    [
+     "WTA",
+     "empirical",
+     3.276,
+     0.516,
+     0.813,
+     0.956
+    ],
+    [
+     "WTA",
+     "markov_sr",
+     3.346,
+     0.455,
+     0.75,
+     0.921
+    ],
+    [
+     "WTA",
+     "markov_elo",
+     3.404,
+     0.453,
+     0.736,
+     0.915
+    ],
+    [
+     "WTA",
+     "markov_hybrid",
+     3.406,
+     0.45,
+     0.734,
+     0.916
+    ]
+   ],
+   "note": "Coverage uses randomised PIT; completed standard-format matches."
+  },
+  {
+   "title": "Phase II experiments (test 2024-2026, previously seen)",
+   "columns": [
+    "id",
+    "experiment",
+    "n",
+    "loss",
+    "baseline",
+    "baseline loss",
+    "primary",
+    "primary loss",
+    "delta",
+    "95% CI",
+    "audit status"
+   ],
+   "rows": [
+    [
+     "TEN-E11",
+     "ATP match winner: dynamic serve/return state added to the strong logistic",
+     8786,
+     "log_loss",
+     "logit_strong",
+     0.6071,
+     "logit_ss",
+     0.6061,
+     -0.001,
+     "-0.0019 to -0.0001",
+     "Rejected"
+    ],
+    [
+     "TEN-E12",
+     "WTA match winner: dynamic serve/return state added to the strong logistic",
+     7814,
+     "log_loss",
+     "logit_strong",
+     0.6056,
+     "logit_ss",
+     0.6049,
+     -0.0006,
+     "-0.0011 to -0.0002",
+     "Rejected"
+    ],
+    [
+     "TEN-E13",
+     "ATP total games distribution: point-level model vs Elo-conditional history",
+     8472,
+     "crps",
+     "elo_cond",
+     3.6749,
+     "ss_anchored",
+     3.6127,
+     -0.0622,
+     "-0.0784 to -0.0468",
+     "Inconclusive"
+    ],
+    [
+     "TEN-E14",
+     "WTA total games distribution: point-level model vs Elo-conditional history",
+     7580,
+     "crps",
+     "elo_cond",
+     3.2469,
+     "ss_anchored",
+     3.2148,
+     -0.0321,
+     "-0.0419 to -0.0218",
+     "Inconclusive"
+    ],
+    [
+     "TEN-E15",
+     "ATP deciding set: point-level model vs Elo-conditional history",
+     8472,
+     "log_loss",
+     "elo_cond",
+     0.6277,
+     "ss_anchored",
+     0.6246,
+     -0.0032,
+     "-0.0050 to -0.0014",
+     "Rejected"
+    ],
+    [
+     "TEN-E16",
+     "WTA deciding set: point-level model vs Elo-conditional history",
+     7580,
+     "log_loss",
+     "elo_cond",
+     0.6419,
+     "ss_anchored",
+     0.6386,
+     -0.0033,
+     "-0.0050 to -0.0015",
+     "Rejected"
+    ]
+   ],
+   "note": "Negative delta means the primary model is better. Not audited."
+  },
+  {
+   "title": "Hypotheses",
+   "columns": [
+    "id",
+    "title",
+    "status",
+    "finding"
+   ],
+   "rows": [
+    [
+     "TEN-H01",
+     "Elo beats the official ranking",
+     "Inconclusive",
+     "ATP test log loss difference +0.0023 (95% CI -0.0044 to +0.0091); WTA test log loss difference -0.0032 (95% CI -0.0112 to +0.0053)"
+    ],
+    [
+     "TEN-H02",
+     "Blending surface Elo improves on overall Elo",
+     "Inconclusive",
+     "ATP test log loss difference -0.0027 (95% CI -0.0047 to -0.0008); WTA test log loss difference -0.0036 (95% CI -0.0054 to -0.0018)"
+    ],
+    [
+     "TEN-H03",
+     "Multivariate model beats Elo",
+     "Preliminary",
+     "ATP test log loss difference -0.0244 (95% CI -0.0307 to -0.0183); WTA test log loss difference -0.0187 (95% CI -0.0234 to -0.0141)"
+    ],
+    [
+     "TEN-H04",
+     "Recent form adds information",
+     "Inconclusive",
+     "ATP test log loss difference +0.0000 (95% CI -0.0004 to +0.0005); WTA test log loss difference -0.0002 (95% CI -0.0010 to +0.0005) (full minus ablated)"
+    ],
+    [
+     "TEN-H05",
+     "Recent workload lowers win probability",
+     "Rejected",
+     "ATP test log loss difference -0.0000 (95% CI -0.0001 to +0.0001); WTA test log loss difference +0.0003 (95% CI -0.0000 to +0.0007) (full minus ablated)"
+    ],
+    [
+     "TEN-H06",
+     "Rest and layoffs matter",
+     "Rejected",
+     "ATP test log loss difference +0.0007 (95% CI -0.0002 to +0.0015); WTA test log loss difference -0.0002 (95% CI -0.0010 to +0.0006) (full minus ablated)"
+    ],
+    [
+     "TEN-H07",
+     "Age adds information beyond ratings",
+     "Preliminary",
+     "ATP test log loss difference -0.0036 (95% CI -0.0051 to -0.0021); WTA test log loss difference -0.0018 (95% CI -0.0029 to -0.0007) (full minus ablated)"
+    ],
+    [
+     "TEN-H08",
+     "Head-to-head record adds information",
+     "Inconclusive",
+     "ATP test log loss difference -0.0006 (95% CI -0.0010 to -0.0002); WTA test log loss difference -0.0004 (95% CI -0.0008 to +0.0001) (full minus ablated)"
+    ],
+    [
+     "TEN-H09",
+     "Point-level Markov model beats blended Elo on match winners",
+     "Rejected",
+     "ATP test log loss difference +0.0018 (95% CI -0.0030 to +0.0066); WTA test log loss difference +0.0037 (95% CI -0.0012 to +0.0089)"
+    ],
+    [
+     "TEN-H10",
+     "Markov serve/return model gives better total-games distributions than history",
+     "Rejected",
+     "ATP test Gaussian CRPS (games) difference +0.0939 (95% CI +0.0520 to +0.1369); WTA test Gaussian CRPS (games) difference +0.1244 (95% CI +0.0874 to +0.1622)"
+    ],
+    [
+     "TEN-H11",
+     "Momentum: winning a serve point raises the next",
+     "Rejected",
+     "ATP test effect +0.38 pp (null 95% -0.35 to +0.35, p=0.035); WTA test effect +0.42 pp (null 95% -0.42 to +0.40, p=0.046)"
+    ],
+    [
+     "TEN-H12",
+     "Servers underperform on break points",
+     "Inconclusive",
+     "ATP test effect -0.86 pp (null 95% -0.58 to +0.59, p=0.003); WTA test effect -0.78 pp (null 95% -0.59 to +0.63, p=0.012)"
+    ],
+    [
+     "TEN-H13",
+     "Gradient boosting beats logistic regression",
+     "Rejected",
+     "ATP test log loss difference -0.0005 (95% CI -0.0021 to +0.0011); WTA test log loss difference -0.0011 (95% CI -0.0026 to +0.0004)"
+    ],
+    [
+     "TEN-H14",
+     "Serve/return ratings add to win/loss ratings",
+     "Preliminary",
+     "ATP test log loss difference -0.0027 (95% CI -0.0042 to -0.0011); WTA test log loss difference -0.0020 (95% CI -0.0032 to -0.0009) (full minus ablated)"
+    ],
+    [
+     "TEN-H15",
+     "Surface-specific features add information",
+     "Preliminary",
+     "ATP test log loss difference -0.0037 (95% CI -0.0059 to -0.0013); WTA test log loss difference -0.0031 (95% CI -0.0047 to -0.0015) (full minus ablated)"
+    ],
+    [
+     "TEN-H16",
+     "Dynamic Bayesian serve/return state adds to a strong logistic model",
+     "Rejected",
+     "ATP test logit_ss minus logit_strong -0.0010 (95% CI -0.0019 to -0.0001); WTA test logit_ss minus logit_strong -0.0006 (95% CI -0.0011 to -0.0002)"
+    ],
+    [
+     "TEN-H17",
+     "State-space serve/return point model beats margin-aware Elo on match winners",
+     "Preliminary",
+     "ATP test ss_point minus strong_elo -0.0054 (95% CI -0.0091 to -0.0019); WTA test ss_point minus strong_elo -0.0055 (95% CI -0.0087 to -0.0023)"
+    ],
+    [
+     "TEN-H18",
+     "A point-level model with serve-skill uncertainty beats Elo-conditional history on totals",
+     "Preliminary",
+     "ATP test ss_anchored minus elo_cond -0.0622 (95% CI -0.0784 to -0.0468); WTA test ss_anchored minus elo_cond -0.0321 (95% CI -0.0419 to -0.0218)"
+    ],
+    [
+     "TEN-H19",
+     "Integrating serve-skill uncertainty improves point-model total-games forecasts",
+     "Preliminary",
+     "ATP test ss_unc minus ss_nounc -0.1386 (95% CI -0.1701 to -0.1098); WTA test ss_unc minus ss_nounc -0.1170 (95% CI -0.1426 to -0.0916)"
+    ]
+   ],
+   "note": "Hypothesis statuses are the authoring lab's own and were not individually audited."
+  }
+ ],
+ "assumptions": [
+  "Points are independent with a fixed serve-win probability per player and match.",
+  "P(A wins point on serve) = tour_spw + serve_A - return_B.",
+  "tour_spw is the mean of the ATP and WTA levels; each tour's offset is inside serve deviations, so only same-tour matchups are meaningful."
+ ],
+ "limitations": [
+  "The simulator uses the Markov serve/return model, which is less accurate on match winners than the logistic model (see experiments TEN-E01 to E04).",
+  "Raw Markov probabilities are overconfident: on test, forecasts above 90% won 89% (ATP) and 90% (WTA) of the time.",
+  "No injuries, fitness, weather or off-season changes; ratings stop at the last 2026 match.",
+  "Non-commercial research use only; not betting advice.",
+  "Audit verdicts per experiment are in research/audits/ and apply to backtests only, not to the simulator.",
+  "Simulator NOT replaced: state-space means did not beat Phase I estimates on every validation metric."
+ ],
+ "simulator": {
+  "kind": "tennis",
+  "surfaces": [
+   "Hard",
+   "Clay",
+   "Grass"
+  ],
+  "tour_spw": {
+   "Hard": 0.616,
+   "Clay": 0.5858,
+   "Grass": 0.624
+  }
+ }
+}

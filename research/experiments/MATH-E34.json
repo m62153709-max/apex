@@ -1,0 +1,87 @@
+{
+ "agent": "apex-mathematics",
+ "phase": 3,
+ "run_command": "uv run python -m labs.mathematics.phase3.exp_qr_nfl rec_yds",
+ "id": "MATH-E34",
+ "sport": "nfl",
+ "title": "Additive quantile regression vs boosted/MC: Receiving yards given playing",
+ "hypothesis_ids": [
+  "MATH-H14"
+ ],
+ "task": "quantile",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "nflverse snap_counts",
+   "nflverse injuries",
+   "nflverse schedules/games.csv",
+   "nflverse players"
+  ],
+  "n_train": null,
+  "n_val": 16703,
+  "n_test": 19999,
+  "train_period": "walk-forward all earlier seasons from 2013",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (previously examined seasons)"
+ },
+ "models": {
+  "baseline": {
+   "description": "Phase II tuned empirical-quantile baseline",
+   "params": {},
+   "complexity": "low"
+  },
+  "qgb": {
+   "description": "Phase II quantile xgboost",
+   "params": {},
+   "complexity": "medium"
+  },
+  "mc": {
+   "description": "Phase II NB workload x efficiency Monte Carlo",
+   "params": {},
+   "complexity": "medium"
+  },
+  "blend": {
+   "description": "Phase II qgb+mc blend (lab primary)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "aqr": {
+   "description": "additive penalised quantile regression lambda=30.0 smooth=key transform=sqrt",
+   "params": {},
+   "complexity": "medium"
+  },
+  "lqr": {
+   "description": "linear (near-unpenalised) quantile regression, same transform",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "blend",
+ "primary": "aqr",
+ "status": "Rejected",
+ "n_variants_tried": 9,
+ "selection_data": "validation 2018-2021 walk-forward only",
+ "min_effect": 0.12327671101680084,
+ "interpretation": "Test quantile-CRPS aqr minus blend -0.0485 [-0.0755, -0.0215] (-0.39% of blend); vs qgb -0.1363, vs mc -0.0336, vs baseline -0.2051. Non-inferior within 1%: True. Test means baseline 12.484, qgb 12.415, mc 12.313, blend 12.328, aqr 12.279, lqr 12.352",
+ "weaknesses": "Same features as the Phase II models; QR extrapolation in tails; rows restricted to those present in the source experiment; test seasons previously examined; quantile-CRPS uses nine levels.",
+ "next_action": "If it matches, use as the cheap strong baseline for Phase III workload work.",
+ "ablations": [
+  {
+   "removed": "spline terms and penalty",
+   "model": "lqr",
+   "note": "compare with aqr"
+  }
+ ],
+ "saved_at": "2026-12-15T18:20:17.711282+00:00"
+}

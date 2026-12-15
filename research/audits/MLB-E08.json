@@ -1,0 +1,20 @@
+{
+ "id": "MLB-E08",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); suspended-game exclusion analysis (mlb_susp_compare.py). A full scratch rerun with suspended games removed was started but abandoned because machine load made it infeasible.",
+ "checks": [
+  "Own rescoring, test: multinom_lineup minus rate_x_bf -0.02456 [-0.03068,-0.01851] (date-clustered); widest-cluster CI [-0.03119,-0.01816], Holm over 24 primaries p=0.012.",
+  "By season: 2024 -0.02159, 2025 -0.02404, 2026 -0.02805.",
+  "Suspended-game exclusion (231 test rows in open windows removed): delta -0.02456 -> -0.02376.",
+  "Decomposition (own scoring): boosted workload alone -0.0139, PA model over tuned log5 with same lineup and workload -0.0024 [-0.0057,+0.0007] (not significant), projected vs actual lineup +0.0065."
+ ],
+ "issues": [
+  "Headline gain is mostly the batters-faced model plus lineup; the multinomial PA model itself is not distinguishable from tuned log5.",
+  "EWMA workload baseline half-life sits at the grid edge.",
+  "Actual starter stands in for the announced probable.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Pre-registered comparison reproduced and survives the suspended-game exclusion. Not Validated.",
+ "audited_at": "2026-12-15"
+}

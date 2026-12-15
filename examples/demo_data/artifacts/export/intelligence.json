@@ -1,0 +1,120 @@
+{
+ "archive": {
+  "note": "SYNTHETIC DEMONSTRATION DATA - not real forecasts",
+  "snapshots": 0
+ },
+ "as_of": "2026-12-15T11:15:00+00:00",
+ "items": [
+  {
+   "affected_variables": [
+    "win_probability",
+    "margin"
+   ],
+   "corroboration": "corroborated",
+   "credibility": "high",
+   "event": "demo-nba-034",
+   "event_time": "2026-12-15T15:00:00+00:00",
+   "evidence_note": "synthetic demonstration item",
+   "headline": "Marlow Heights Owls: guard listed Questionable (synthetic injury item, SYNTHETIC DEMONSTRATION DATA - not real forecasts)",
+   "id": "DEMO-I0001",
+   "kind": "official",
+   "published_at": "2026-12-15T10:00:00+00:00",
+   "retrieved_at": "2026-12-15T11:15:00+00:00",
+   "source": "SYNTHETIC DEMO FEED",
+   "sport": "NBA",
+   "url": null,
+   "validated_signal": false
+  },
+  {
+   "affected_variables": [
+    "win_probability",
+    "margin"
+   ],
+   "corroboration": "corroborated",
+   "credibility": "high",
+   "event": "demo-nba-035",
+   "event_time": "2026-12-15T21:00:00+00:00",
+   "evidence_note": "synthetic demonstration item",
+   "headline": "Tidewater Pikes: guard listed Questionable (synthetic injury item, SYNTHETIC DEMONSTRATION DATA - not real forecasts)",
+   "id": "DEMO-I0002",
+   "kind": "official",
+   "published_at": "2026-12-15T09:00:00+00:00",
+   "retrieved_at": "2026-12-15T11:15:00+00:00",
+   "source": "SYNTHETIC DEMO FEED",
+   "sport": "NBA",
+   "url": null,
+   "validated_signal": false
+  },
+  {
+   "affected_variables": [
+    "win_probability",
+    "margin"
+   ],
+   "corroboration": "corroborated",
+   "credibility": "high",
+   "event": "demo-nba-036",
+   "event_time": "2026-12-16T07:00:00+00:00",
+   "evidence_note": "synthetic demonstration item",
+   "headline": "Vale Hollow Comets: guard listed Questionable (synthetic injury item, SYNTHETIC DEMONSTRATION DATA - not real forecasts)",
+   "id": "DEMO-I0003",
+   "kind": "official",
+   "published_at": "2026-12-15T08:00:00+00:00",
+   "retrieved_at": "2026-12-15T11:15:00+00:00",
+   "source": "SYNTHETIC DEMO FEED",
+   "sport": "NBA",
+   "url": null,
+   "validated_signal": false
+  },
+  {
+   "affected_variables": [
+    "win_probability",
+    "margin"
+   ],
+   "corroboration": "corroborated",
+   "credibility": "high",
+   "event": "demo-nba-037",
+   "event_time": "2026-12-16T14:00:00+00:00",
+   "evidence_note": "synthetic demonstration item",
+   "headline": "Stonefield Rams: guard listed Questionable (synthetic injury item, SYNTHETIC DEMONSTRATION DATA - not real forecasts)",
+   "id": "DEMO-I0004",
+   "kind": "official",
+   "published_at": "2026-12-15T07:00:00+00:00",
+   "retrieved_at": "2026-12-15T11:15:00+00:00",
+   "source": "SYNTHETIC DEMO FEED",
+   "sport": "NBA",
+   "url": null,
+   "validated_signal": false
+  },
+  {
+   "affected_variables": [
+    "win_probability",
+    "margin"
+   ],
+   "corroboration": "corroborated",
+   "credibility": "high",
+   "event": "demo-nba-038",
+   "event_time": "2026-12-16T21:00:00+00:00",
+   "evidence_note": "synthetic demonstration item",
+   "headline": "Glenrock Stags: guard listed Questionable (synthetic injury item, SYNTHETIC DEMONSTRATION DATA - not real forecasts)",
+   "id": "DEMO-I0005",
+   "kind": "official",
+   "published_at": "2026-12-15T06:00:00+00:00",
+   "retrieved_at": "2026-12-15T11:15:00+00:00",
+   "source": "SYNTHETIC DEMO FEED",
+   "sport": "NBA",
+   "url": null,
+   "validated_signal": false
+  }
+ ],
+ "monid": {
+  "available": false,
+  "note": "Not used in the demonstration."
+ },
+ "signal_validation": [
+  {
+   "signal": "synthetic injury items",
+   "status": "no experiment; not a validated signal"
+  }
+ ],
+ "validated_signal_meaning": "true only after the independent auditor marks the supporting experiment Validated; none of the items here is such a signal"
+}

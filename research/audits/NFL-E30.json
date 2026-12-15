@@ -1,0 +1,18 @@
+{
+ "id": "NFL-E30",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer with corrected quantile-level weights; day/week/game/player clusters); independent strong baseline (nfl_strong_baseline.py: lab's frozen tuned mean x walk-forward Poisson context adjustment); lab's own leak test read, pre-registration order from file times. The 5-season structural simulation (about 1.5 min/season) and the 421-evaluation baseline tuning were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=103174: structural minus tuned -0.00006 [-0.00202,+0.00204] (day-clustered); CIs by cluster: day -0.00202..+0.00204, week -0.00196..+0.00212, game -0.00105..+0.00098, player -0.00123..+0.00120; widest [-0.00202,+0.00212].",
+  "By season: 2022 +0.00023, 2023 -0.00020, 2024 -0.00137, 2025 -0.00086, 2026 +0.00277.",
+  "Stacked standardised unconditional mixture; difference -0.00006, indistinguishable from zero (minimum -0.0030)."
+ ],
+ "issues": [
+  "Phase III workload has no FROZEN.md hash listing (PROTOCOL_HOLDOUT section 1); acceptable only because no prospective proposal is made.",
+  "Structural simulator uses game-context team-volume inputs (pre-game Elo margin, points for/against, weather, QB change/out) that the tuned baseline does not; where it loses anyway this is moot, where it wins (pass attempts) the information advantage is a confounder.",
+  "Test seasons were already seen in Phase I/II; no fresh holdout, so nothing here can be Validated."
+ ],
+ "note": "Author status confirmed.",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "NFL-E11",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); future-perturbation test of the player table (nfl_leak.py: no pre-cut column changed); scratch-copy rerun (E10, E11, E12, E20 only; others not rerun for lack of compute).",
+ "checks": [
+  "Own rescoring, test: roster_both minus qbelo_tuned -0.00137 [-0.00484,+0.00205] (date-clustered); widest-cluster CI [-0.00487,+0.00221], Holm over 24 primaries p=0.834.",
+  "By season: 2022 -0.00167, 2023 +0.00076, 2024 -0.00430, 2025 +0.00069, 2026 -0.00273.",
+  "Scratch rerun: roster_ol and roster_both predictions differ from the saved ones by up to 0.015 (roster_inj, qbelo, market identical). Cause: roster_features builds `is_ol` as a set and breaks ties among equal role values by set iteration order, so d_ol_ready depends on PYTHONHASHSEED (116 of 2499 games differ between seeds 1 and 2). Headline delta -0.0014 vs -0.0014 on rerun."
+ ],
+ "issues": [
+  "Not bit-reproducible (hash-seed dependent tie-break).",
+  "roster_both is worse than the Phase I logit_full_v1 (+0.0057), so the baseline is not the best available.",
+  "Test seasons were already seen in Phase I; no fresh holdout."
+ ],
+ "note": "Author status confirmed; gain below the 0.003 minimum and CI includes zero.",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,34 @@
+{
+ "atp": {
+  "elo": {
+   "max_change_pre_mu": 0.0,
+   "max_change_pre_var": 0.0,
+   "max_change_post_mu_(power)": 8.073947128432595,
+   "n_pre": 71554,
+   "n_post": 8786
+  },
+  "dyn": {
+   "max_change_pre_mu": 0.0,
+   "max_change_pre_var": 0.0,
+   "max_change_post_mu_(power)": 8.694355992579716,
+   "n_pre": 71554,
+   "n_post": 8786
+  }
+ },
+ "wta": {
+  "elo": {
+   "max_change_pre_mu": 0.0,
+   "max_change_pre_var": 0.0,
+   "max_change_post_mu_(power)": 8.830520852790212,
+   "n_pre": 64397,
+   "n_post": 7814
+  },
+  "dyn": {
+   "max_change_pre_mu": 0.0,
+   "max_change_pre_var": 0.0,
+   "max_change_post_mu_(power)": 8.114811550769925,
+   "n_pre": 64397,
+   "n_post": 7814
+  }
+ }
+}

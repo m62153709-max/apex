@@ -1,0 +1,17 @@
+{
+ "id": "TEN-E03",
+ "status": "Rejected",
+ "replicated": false,
+ "method": "Code review; experiments/iid rerun from the lab's feature tables; lab leakage tests pass.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline +0.00182 [-0.00315,+0.00682], p=0.47, Holm-adjusted p=0.47 (week-clustered 0.46), BH q=0.47, over 38 primary tests.",
+  "Seasons better than baseline: 1/3; pre-registered minimum 0.003 NOT met.",
+  "Rerun and independent rescoring only."
+ ],
+ "issues": [
+  "Markov not better than blended Elo."
+ ],
+ "note": "Rejection confirmed.",
+ "audited_at": "2026-12-13"
+}

@@ -1,0 +1,284 @@
+{
+ "id": "TEN-E14",
+ "agent": "tennis",
+ "sport": "tennis",
+ "phase": 2,
+ "title": "WTA total games distribution: point-level model vs Elo-conditional history",
+ "hypothesis_ids": [
+  "TEN-H18",
+  "TEN-H19"
+ ],
+ "task": "count",
+ "baseline": "elo_cond",
+ "primary": "ss_anchored",
+ "models": {
+  "empirical": {
+   "description": "Historical frequency by surface and best-of",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 1
+  },
+  "elo_cond": {
+   "description": "Historical frequency by surface, best-of and strong-Elo closeness, shrunk",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 5
+  },
+  "ss_nounc": {
+   "description": "State-space posterior means, no uncertainty integration",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 6
+  },
+  "ss_unc": {
+   "description": "Point-to-match chain integrated over serve-skill and match-day uncertainty",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 8
+  },
+  "ss_anchored": {
+   "description": "ss_unc with serve gap shifted to match the logit_ss win probability",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 40
+  },
+  "ss_blend": {
+   "description": "Weighted ss_anchored and elo_cond (weight from validation)",
+   "params": {
+    "elo": {
+     "c": 350,
+     "mov": 1.0,
+     "idle": 1.0,
+     "smult": 1.0
+    },
+    "ss": {
+     "v0": 0.02,
+     "vsurf": 0.001,
+     "q": 1e-05,
+     "tau2": 0.025,
+     "vcourt": 0.001,
+     "entry": 0.05
+    },
+    "ss_val_loglik": -0.3190374395900973,
+    "c_win": 2.0,
+    "c_gap": 2.0,
+    "c_level": 0.0,
+    "c_p1": 0.1,
+    "c_strong": 0.1,
+    "c_ss": 0.1,
+    "nbins": 10,
+    "shrink": 20.0,
+    "w_blend": 1.0,
+    "totals_primary": "ss_anchored",
+    "export_gate": {
+     "p1_point": {
+      "win_ll": 0.6198412981842144,
+      "games_crps": 3.4062971222237284
+     },
+     "ss_export": {
+      "win_ll": 0.6293589050825601,
+      "games_crps": 3.3769086530120456
+     }
+    }
+   },
+   "complexity": 45
+  }
+ },
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; non-commercial research only)"
+  ],
+  "n_train": 42860,
+  "n_val": 7650,
+  "n_test": 7580,
+  "train_period": "2005-2020 (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-22"
+ },
+ "status": "Preliminary",
+ "interpretation": "Test CRPS (games) difference ss_anchored minus elo_cond: -0.0321 (95% date-clustered CI -0.0419 to -0.0218); minimum meaningful effect 0.03. Completed standard-format matches only. Secondary: ss_anchored-empirical -0.0616 [-0.0775, -0.0465]; ss_unc-ss_nounc -0.1170 [-0.1426, -0.0916]; ss_unc-elo_cond -0.0390 [-0.0494, -0.0284]; ss_anchored-elo_cond -0.0321 [-0.0419, -0.0218].",
+ "weaknesses": [
+  "The 2024-2026 test block was already seen in Phase I and by the audit; no fresh holdout exists. Only prospective results would be clean.",
+  "The design (uncertainty, anchoring) was motivated by Phase I test failures (TEN-E03..E08, MATH-E22/E23).",
+  "Tournament start dates only; no injuries, withdrawals, weather; no qualifying/Challenger history.",
+  "Diagonal Kalman approximation; hyper-parameters and variance scales chosen on 2021-2023."
+ ],
+ "next_action": "Independent audit; prospective scoring from January 2027.",
+ "run_command": "uv run python -m labs.tennis.pipeline && uv run python -m labs.tennis.phase2.experiments --stage val && uv run python -m labs.tennis.phase2.experiments --stage test",
+ "saved_at": "2026-12-14T22:32:36.205988+00:00"
+}

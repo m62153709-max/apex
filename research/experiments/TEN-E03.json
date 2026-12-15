@@ -1,0 +1,72 @@
+{
+ "id": "TEN-E03",
+ "agent": "tennis",
+ "sport": "tennis",
+ "title": "ATP Markov serve/return model vs blended Elo (match winner)",
+ "hypothesis_ids": [
+  "TEN-H09"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; personal/educational/non-commercial research only, no commercial use)",
+   "Integrity cross-check: Aneeshers/tennis-sackmann-archive mirror (CC BY-NC-SA 4.0, Jeff Sackmann)"
+  ],
+  "n_train": 46613,
+  "n_val": 8588,
+  "n_test": 8786,
+  "train_period": "2005-2020 (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-29",
+  "tuned": {
+   "elo": {
+    "k_overall": 150,
+    "k_surface": 150,
+    "w_surface": 0.4
+   },
+   "serve_return": {
+    "prior": 800,
+    "half_life": 180,
+    "surface_prior": 5000
+   },
+   "ml": {
+    "logit_c": 0.01,
+    "gbm": {
+     "max_depth": 3,
+     "n_estimators": 600
+    }
+   }
+  }
+ },
+ "baseline": "blend_elo",
+ "primary": "markov",
+ "models": {
+  "blend_elo": {
+   "description": "Weighted overall + surface Elo (weight chosen on val)",
+   "params": {},
+   "complexity": 3
+  },
+  "markov": {
+   "description": "Point-level Markov chain from shrunk opponent-adjusted serve/return rates",
+   "params": {},
+   "complexity": 5
+  },
+  "markov_recal": {
+   "description": "Markov probability with a fitted logit slope",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "status": "Rejected",
+ "interpretation": "Test log-loss difference markov minus blend_elo: +0.0018 (95% date-clustered CI -0.0030 to +0.0066).",
+ "weaknesses": [
+  "Source gives tournament start dates only: rest and load are coarse, and schedules of concurrent events are ordered by round, not by clock time.",
+  "No injury, withdrawal-risk, weather, ball or altitude information; qualifying and lower-tier matches excluded, so newcomers are poorly rated.",
+  "Third-party compiled data; cross-checked against a Sackmann mirror but not against official records.",
+  "Test-fold ML and calibration fits use 2005-2023; hyper-parameters were chosen on 2021-2023.",
+  "iid points and a single serve probability per player per match."
+ ],
+ "next_action": "Independent audit; add qualifying/Challenger history and match-day timestamps.",
+ "run_command": "uv run python -m labs.tennis.download && uv run python -m labs.tennis.pipeline && uv run python -m labs.tennis.experiments --stage test",
+ "saved_at": "2026-12-14T04:24:11.905552+00:00"
+}

@@ -1,0 +1,19 @@
+{
+ "kf_max_abs_rows_dated_le_T0": {
+  "mu": 0.0,
+  "v": 0.0,
+  "gp_h": 0.0,
+  "gp_a": 0.0
+ },
+ "kf_max_abs_rows_after": 47.38366932959918,
+ "elo_max_abs_rows_dated_le_T0": {
+  "elo": 0.0,
+  "gp_h": 0.0,
+  "gp_a": 0.0
+ },
+ "elo_max_abs_rows_after": 699.0370035390572,
+ "head_G0_2020_max_abs_p_diff": 0.0,
+ "head_G0_2020_n": 5298,
+ "head_T1v_2020_max_abs_p_diff": 0.0,
+ "head_T1v_2020_n": 5298
+}

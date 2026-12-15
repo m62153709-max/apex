@@ -1,0 +1,15 @@
+{
+ "id": "REP-E06",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report.",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.00025 [-0.00034,-0.00016], date-clustered p=4.1e-08; Holm over the 34 batch-one primaries p=8.1e-07 (week-clustered 1e-05)."
+ ],
+ "issues": [
+  "Effect is below the pre-registered 0.001; in-play, not pre-game."
+ ],
+ "note": "Confirmed.",
+ "audited_at": "2026-12-15"
+}

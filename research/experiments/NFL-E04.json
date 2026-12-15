@@ -1,0 +1,57 @@
+{
+ "id": "NFL-E04",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Home win probability: starting-QB adjusted Elo",
+ "hypothesis_ids": [
+  "NFL-H05"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3198,
+  "n_val": 1083,
+  "n_test": 1341,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "elo": {
+   "description": "Elo with margin-of-victory multiplier and offseason regression",
+   "params": {
+    "k": 20,
+    "hfa": 25,
+    "carry": 0.67
+   },
+   "complexity": "low"
+  },
+  "elo_qb": {
+   "description": "Elo plus starting-QB value change",
+   "params": {
+    "k": 20,
+    "hfa": 25,
+    "carry": 0.67,
+    "qb_c": 600
+   },
+   "complexity": "low"
+  },
+  "market": {
+   "description": "BENCHMARK ONLY: de-vigged closing moneyline (never a feature)",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "elo",
+ "primary": "elo_qb",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference elo_qb minus elo: -0.0073 [95% CI -0.0125, -0.0020], n=1341; pre-registered minimum effect -0.005. Status assigned by rule: Preliminary. Closing-market benchmark minus elo_qb: -0.0168 [-0.0275, -0.0063].",
+ "weaknesses": "Starting QB and temperature/wind come from the final schedule file (observed, not forecast). No injury information beyond the starting QB. About five test seasons; games on one day are clustered. Hyperparameters tuned on one 4-season validation window.",
+ "next_action": "Add depth-chart based QB priors for rookies.",
+ "run_command": "uv run python -m labs.football.games",
+ "saved_at": "2026-12-14T03:56:42.152414+00:00"
+}

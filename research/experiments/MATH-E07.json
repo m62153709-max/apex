@@ -1,0 +1,69 @@
+{
+ "id": "MATH-E07",
+ "agent": "apex-mathematics",
+ "sport": "tennis",
+ "title": "Recalibration of TEN-E02 primary (logit)",
+ "hypothesis_ids": [
+  "MATH-H01"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; personal/educational/non-commercial research only, no commercial use)",
+   "Integrity cross-check: Aneeshers/tennis-sackmann-archive mirror (CC BY-NC-SA 4.0, Jeff Sackmann)"
+  ],
+  "n_train": 42860,
+  "n_val": 7925,
+  "n_test": 7814,
+  "train_period": "2005-2020 (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-22",
+  "tuned": {
+   "elo": {
+    "k_overall": 200,
+    "k_surface": 200,
+    "w_surface": 0.3
+   },
+   "serve_return": {
+    "prior": 800,
+    "half_life": 180,
+    "surface_prior": 5000
+   },
+   "ml": {
+    "logit_c": 0.1,
+    "gbm": {
+     "max_depth": 3,
+     "n_estimators": 600
+    }
+   }
+  }
+ },
+ "models": {
+  "lab_primary": {
+   "description": "TEN-E02 primary 'logit' as saved",
+   "complexity": "low",
+   "params": {}
+  },
+  "platt": {
+   "description": "Platt scaling on logit(p) (no intercept)",
+   "complexity": "low",
+   "params": {
+    "a": 0.0,
+    "b": 1.0
+   }
+  },
+  "isotonic": {
+   "description": "isotonic regression",
+   "complexity": "low",
+   "params": {}
+  }
+ },
+ "baseline": "lab_primary",
+ "primary": "platt",
+ "status": "Rejected",
+ "interpretation": "Test log loss primary minus baseline -0.0000 (95% CI -0.0000 to +0.0000); pre-set minimum improvement 0.002.",
+ "weaknesses": "Calibrator/weights fitted on the lab's validation block, which the lab also used for model selection; where labs refit base models on a longer window for test, the val-fitted map is applied to a shifted model. Test blocks were already scored by the source labs. No multiplicity correction.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.recal_ensemble",
+ "saved_at": "2026-12-14T04:30:47.463588+00:00"
+}

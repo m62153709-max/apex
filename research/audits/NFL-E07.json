@@ -1,0 +1,17 @@
+{
+ "id": "NFL-E07",
+ "status": "Validated",
+ "replicated": true,
+ "method": "Code review; games/players rerun; future-perturbation test on team_features/Elo.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.01993 [-0.02553,-0.01446], p=1.2e-12, Holm-adjusted p=2.7e-11 (week-clustered 2.2e-11), BH q=2.8e-12, over 38 primary tests.",
+  "Seasons better than baseline: 5/5; pre-registered minimum 0.005 met.",
+  "Own Elo-linear mean plus prior-season key-number weights: -0.0203 [-0.0259,-0.0147], all 5 seasons."
+ ],
+ "issues": [
+  "Baseline is a smooth discretised Gaussian, so the gain reflects known score discreteness."
+ ],
+ "note": "Validated.",
+ "audited_at": "2026-12-13"
+}

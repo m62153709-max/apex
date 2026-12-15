@@ -1,0 +1,225 @@
+{
+ "bias": [
+  {
+   "n": 3,
+   "k": 1,
+   "p": 0.5,
+   "E_prop": 0.4166666666666667,
+   "paper": 0.4166666666666667
+  },
+  {
+   "n": 100,
+   "k": 5,
+   "p": 0.5,
+   "E_prop": 0.36510016778250515,
+   "paper": 0.35,
+   "E_diff": -0.2772789169535975
+  },
+  {
+   "n": 100,
+   "k": 3,
+   "p": 0.25,
+   "E_prop": 0.16024507658607517,
+   "paper": 0.16,
+   "E_diff": -0.10520087211635752
+  },
+  {
+   "n": 100,
+   "k": 3,
+   "p": 0.5,
+   "E_prop": 0.46029966834339486,
+   "paper": null,
+   "E_diff": -0.07919263304099407
+  },
+  {
+   "n": 40,
+   "k": 3,
+   "p": 0.5,
+   "E_prop": 0.40219232845645236,
+   "paper": null,
+   "E_diff": -0.2018431219741731
+  }
+ ],
+ "gvt": {
+  "players": 25,
+  "raw_mean_diff": 0.032799999999999996,
+  "bias_adjusted_mean_diff": 0.12506611228782055,
+  "se": 0.045784640651627406,
+  "paired_t_p_raw": 0.49938477796775993,
+  "n_positive_adj": 19,
+  "paper": {
+   "raw_mean_diff": 0.03,
+   "bias_adjusted_mean_diff": 0.13,
+   "se": 0.047
+  }
+ },
+ "ft_rows": 931911,
+ "ft_streaks": {
+  "2011-2018 k=1": {
+   "player_seasons": 1667,
+   "attempts": 390593,
+   "raw_mean_diff": 0.0015933752340152485,
+   "mean_bias": -0.005497716350520201,
+   "adjusted_mean_diff": 0.0070910915845354494,
+   "z_equal_weight": 3.9383008600668643,
+   "adjusted_precision_weighted": 0.007622919724616206,
+   "z_precision_weighted": 4.781497952702231
+  },
+  "2011-2018 k=1 trip-position strata": {
+   "player_seasons": 1667,
+   "attempts": 390593,
+   "raw_mean_diff": 0.0015933752340152485,
+   "mean_bias": -0.007872540924534524,
+   "adjusted_mean_diff": 0.009465916158549774,
+   "z_equal_weight": 5.330762034033731,
+   "adjusted_precision_weighted": 0.009833001433194256,
+   "z_precision_weighted": 6.236513397319337
+  },
+  "2011-2018 k=2": {
+   "player_seasons": 1650,
+   "attempts": 387953,
+   "raw_mean_diff": -0.012656576481010982,
+   "mean_bias": -0.02661346785163994,
+   "adjusted_mean_diff": 0.013956891370628959,
+   "z_equal_weight": 4.128422220177881,
+   "adjusted_precision_weighted": 0.019437685568102755,
+   "z_precision_weighted": 6.425185281225634
+  },
+  "2011-2018 k=2 trip-position strata": {
+   "player_seasons": 1650,
+   "attempts": 387953,
+   "raw_mean_diff": -0.012656576481010982,
+   "mean_bias": -0.027490603298302694,
+   "adjusted_mean_diff": 0.014834026817291712,
+   "z_equal_weight": 4.388235536244394,
+   "adjusted_precision_weighted": 0.020098218333466724,
+   "z_precision_weighted": 6.640549347686787
+  },
+  "2011-2018 k=3": {
+   "player_seasons": 1285,
+   "attempts": 318662,
+   "raw_mean_diff": -0.045796754614344744,
+   "mean_bias": -0.06755285954632978,
+   "adjusted_mean_diff": 0.021756104931985043,
+   "z_equal_weight": 3.914202410990613,
+   "adjusted_precision_weighted": 0.023072784190592013,
+   "z_precision_weighted": 4.438814544468233
+  },
+  "2011-2018 k=3 trip-position strata": {
+   "player_seasons": 1285,
+   "attempts": 318662,
+   "raw_mean_diff": -0.045796754614344744,
+   "mean_bias": -0.0692211277713837,
+   "adjusted_mean_diff": 0.023424373157038967,
+   "z_equal_weight": 4.2225105669718355,
+   "adjusted_precision_weighted": 0.024833713349135495,
+   "z_precision_weighted": 4.775238353000461
+  },
+  "2019-2026 k=1": {
+   "player_seasons": 1585,
+   "attempts": 363404,
+   "raw_mean_diff": 0.0025507298708405614,
+   "mean_bias": -0.00565554662664192,
+   "adjusted_mean_diff": 0.00820627649748248,
+   "z_equal_weight": 4.389971535167331,
+   "adjusted_precision_weighted": 0.007786677617135366,
+   "z_precision_weighted": 4.718125775480282
+  },
+  "2019-2026 k=1 trip-position strata": {
+   "player_seasons": 1585,
+   "attempts": 363404,
+   "raw_mean_diff": 0.0025507298708405614,
+   "mean_bias": -0.007769655897071694,
+   "adjusted_mean_diff": 0.010320385767912258,
+   "z_equal_weight": 5.601107026838254,
+   "adjusted_precision_weighted": 0.00963634102905593,
+   "z_precision_weighted": 5.914522759734992
+  },
+  "2019-2026 k=2": {
+   "player_seasons": 1564,
+   "attempts": 360517,
+   "raw_mean_diff": -0.015755889682708756,
+   "mean_bias": -0.02871068808024318,
+   "adjusted_mean_diff": 0.012954798397534424,
+   "z_equal_weight": 3.620777692943426,
+   "adjusted_precision_weighted": 0.01590846123377212,
+   "z_precision_weighted": 4.941167510837087
+  },
+  "2019-2026 k=2 trip-position strata": {
+   "player_seasons": 1564,
+   "attempts": 360517,
+   "raw_mean_diff": -0.015755889682708756,
+   "mean_bias": -0.028781220351799072,
+   "adjusted_mean_diff": 0.013025330669090316,
+   "z_equal_weight": 3.6439401658958253,
+   "adjusted_precision_weighted": 0.016009809719422296,
+   "z_precision_weighted": 4.975555196992916
+  },
+  "2019-2026 k=3": {
+   "player_seasons": 1135,
+   "attempts": 274149,
+   "raw_mean_diff": -0.05299616373068586,
+   "mean_bias": -0.06933209836353527,
+   "adjusted_mean_diff": 0.01633593463284942,
+   "z_equal_weight": 2.7379980820038075,
+   "adjusted_precision_weighted": 0.019585810174921215,
+   "z_precision_weighted": 3.4755685199959654
+  },
+  "2019-2026 k=3 trip-position strata": {
+   "player_seasons": 1135,
+   "attempts": 274149,
+   "raw_mean_diff": -0.05299616373068586,
+   "mean_bias": -0.07108755960533109,
+   "adjusted_mean_diff": 0.018091395874645224,
+   "z_equal_weight": 3.0459963606810514,
+   "adjusted_precision_weighted": 0.02138970875786643,
+   "z_precision_weighted": 3.81892761595294
+  }
+ },
+ "E06": {
+  "shrink_m": 20,
+  "career_weight": 0.25,
+  "coefs_final": {
+   "hit1": [
+    0.2705991790402595,
+    0.027517676897594667
+   ],
+   "miss1": [
+    0.2283664741825423,
+    0.027715823411976263
+   ],
+   "hit3": [
+    0.0642250664940706,
+    0.006716109097939976
+   ],
+   "miss3": [
+    -0.10205152692852633,
+    0.01862794315787681
+   ]
+  },
+  "val": {
+   "n": 222195,
+   "ll_base": 0.5171462471232638,
+   "ll_streak": 0.5168197305332637,
+   "diff_ci_by_player": [
+    -0.00032651659000010644,
+    [
+     -0.00043626014363891153,
+     -0.00021714951731434534
+    ]
+   ]
+  },
+  "test": {
+   "n": 237720,
+   "ll_base": 0.507958716452675,
+   "ll_streak": 0.5077064995911272,
+   "diff_ci_by_player": [
+    -0.0002522168615477528,
+    [
+     -0.0003461015382628559,
+     -0.00016034163149830462
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,1986 @@
+[
+ {
+  "id": "LIT-001",
+  "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+  "authors": [
+   "Gneiting, T.",
+   "Raftery, A.E."
+  ],
+  "year": 2007,
+  "venue": "JASA 102(477)",
+  "url": "https://apps.dtic.mil/sti/html/tr/ADA459827/index.html",
+  "topic": "proper scoring rules",
+  "sport": "general",
+  "summary": "Theory of proper and strictly proper scoring rules, including quantile and interval scores.",
+  "key_claim": "A strictly proper rule is uniquely optimised in expectation by reporting one's true belief.",
+  "data_availability": "Theory; no data required.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 5,
+   "relevance": 5
+  },
+  "rank": 1,
+  "reproduction_target": false,
+  "how_apex_could_test": "Use log, Brier and interval/CRPS scores in apex.scoring; check no lab ranks models on an improper metric."
+ },
+ {
+  "id": "LIT-002",
+  "title": "Predicting Good Probabilities with Supervised Learning",
+  "authors": [
+   "Niculescu-Mizil, A.",
+   "Caruana, R."
+  ],
+  "year": 2005,
+  "venue": "ICML",
+  "url": "https://mlanthology.org/icml/2005/niculescumizil2005icml-predicting",
+  "topic": "calibration",
+  "sport": "general",
+  "summary": "Compares calibration of learning algorithms and Platt/isotonic correction.",
+  "key_claim": "Boosted trees distort probabilities sigmoidally; neural nets and bagged trees of that era were well calibrated.",
+  "data_availability": "Benchmark ML datasets (not sports).",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 31,
+  "reproduction_target": false,
+  "how_apex_could_test": "Fit XGBoost per sport, compare raw vs Platt vs isotonic log loss on a later test block."
+ },
+ {
+  "id": "LIT-003",
+  "title": "On Calibration of Modern Neural Networks",
+  "authors": [
+   "Guo, C.",
+   "Pleiss, G.",
+   "Sun, Y.",
+   "Weinberger, K."
+  ],
+  "year": 2017,
+  "venue": "ICML, PMLR 70",
+  "url": "https://proceedings.mlr.press/v70/guo17a.html",
+  "topic": "calibration",
+  "sport": "general",
+  "summary": "Studies miscalibration of deep nets and post-hoc fixes.",
+  "key_claim": "Modern neural networks are poorly calibrated; temperature scaling is surprisingly effective.",
+  "data_availability": "Public vision/NLP benchmarks.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 4,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 38,
+  "reproduction_target": false,
+  "how_apex_could_test": "Temperature scaling as the minimal recalibration baseline for any neural model."
+ },
+ {
+  "id": "LIT-004",
+  "title": "Beta calibration: a well-founded and easily implemented improvement on logistic calibration for binary classifiers",
+  "authors": [
+   "Kull, M.",
+   "Silva Filho, T.",
+   "Flach, P."
+  ],
+  "year": 2017,
+  "venue": "AISTATS, PMLR 54",
+  "url": "https://proceedings.mlr.press/v54/kull17a.html",
+  "topic": "calibration",
+  "sport": "general",
+  "summary": "Three-parameter calibration map that contains the identity, unlike logistic calibration.",
+  "key_claim": "Beta calibration improves on logistic calibration for several classifiers.",
+  "data_availability": "Public UCI-type data; open-source betacal package.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 4,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 22,
+  "reproduction_target": false,
+  "how_apex_could_test": "Compare identity/Platt/beta/isotonic on each sport's validation block."
+ },
+ {
+  "id": "LIT-005",
+  "title": "Stable reliability diagrams for probabilistic classifiers",
+  "authors": [
+   "Dimitriadis, T.",
+   "Gneiting, T.",
+   "Jordan, A.I."
+  ],
+  "year": 2021,
+  "venue": "PNAS 118(8)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7923594",
+  "topic": "calibration diagnostics",
+  "sport": "general",
+  "summary": "CORP reliability diagrams via isotonic regression with consistency bands and score decomposition.",
+  "key_claim": "Binned reliability diagrams are unstable; PAV-based diagrams are tuning-free and reproducible.",
+  "data_availability": "Open access; R package reliabilitydiag.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 4,
+   "rigor": 5,
+   "relevance": 5
+  },
+  "rank": 3,
+  "reproduction_target": false,
+  "how_apex_could_test": "Implement PAV decomposition (MCB/DSC/UNC) for every saved prediction set."
+ },
+ {
+  "id": "LIT-006",
+  "title": "Solving the Problem of Inadequate Scoring Rules for Assessing Probabilistic Football Forecast Models",
+  "authors": [
+   "Constantinou, A.",
+   "Fenton, N."
+  ],
+  "year": 2012,
+  "venue": "JQAS 8(1)",
+  "url": "https://qmro.qmul.ac.uk/xmlui/handle/123456789/10783",
+  "topic": "proper scoring rules",
+  "sport": "soccer",
+  "summary": "Argues for the ranked probability score for ordered outcomes.",
+  "key_claim": "Rules that ignore outcome ordering are inadequate; RPS rewards near-miss probability.",
+  "data_availability": "Conceptual examples.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 3,
+   "relevance": 2
+  },
+  "rank": 59,
+  "reproduction_target": false,
+  "how_apex_could_test": "Only relevant to ordered multi-class targets (margin buckets, set scores)."
+ },
+ {
+  "id": "LIT-007",
+  "title": "Evaluating probabilistic forecasts of football matches: the case against the ranked probability score",
+  "authors": [
+   "Wheatcroft, E."
+  ],
+  "year": 2021,
+  "venue": "JQAS 17(4)",
+  "url": "https://researchonline.lse.ac.uk/id/eprint/111494",
+  "topic": "proper scoring rules",
+  "sport": "soccer",
+  "summary": "Simulation comparison of ignorance, Brier and RPS for model selection.",
+  "key_claim": "Ignorance (log) score outperforms RPS and Brier in the paper's simulations; distance sensitivity is of doubtful value.",
+  "data_availability": "Simulation; open access CC BY.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 39,
+  "reproduction_target": false,
+  "how_apex_could_test": "Simulate two near-equal models and measure which score picks the true one at our sample sizes."
+ },
+ {
+  "id": "LIT-008",
+  "title": "Combining probability forecasts",
+  "authors": [
+   "Ranjan, R.",
+   "Gneiting, T."
+  ],
+  "year": 2010,
+  "venue": "JRSS B 72(1)",
+  "url": "https://econpapers.repec.org/RePEc:bla:jorssb:v:72:y:2010:i:1:p:71-91",
+  "topic": "forecast combination",
+  "sport": "general",
+  "summary": "Shows linear pools of calibrated forecasts are miscalibrated and proposes a beta-transformed pool.",
+  "key_claim": "Any non-trivial linear pool of distinct calibrated forecasts is uncalibrated; a beta transform repairs it.",
+  "data_availability": "Theory, simulation, weather forecasts.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 4,
+   "rigor": 5,
+   "relevance": 5
+  },
+  "rank": 4,
+  "reproduction_target": false,
+  "how_apex_could_test": "Linear vs logit vs beta-transformed pool of Elo, GLM and boosted models."
+ },
+ {
+  "id": "LIT-009",
+  "title": "Combining multiple probability predictions using a simple logit model",
+  "authors": [
+   "Satopaa, V.",
+   "Baron, J.",
+   "Foster, D.",
+   "Mellers, B.",
+   "Tetlock, P.",
+   "Ungar, L."
+  ],
+  "year": 2014,
+  "venue": "IJF 30(2)",
+  "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:30:y:2014:i:2:p:344-356",
+  "topic": "forecast combination",
+  "sport": "general",
+  "summary": "One-parameter extremising aggregator of log-odds.",
+  "key_claim": "Extremising the average log-odds gives a simple, overfit-resistant aggregator.",
+  "data_availability": "Human forecast data; arXiv related versions.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 3,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 42,
+  "reproduction_target": false,
+  "how_apex_could_test": "Fit the single exponent on validation when pooling APEX models; expect near 1 if models share information."
+ },
+ {
+  "id": "LIT-010",
+  "title": "Psychological Strategies for Winning a Geopolitical Forecasting Tournament",
+  "authors": [
+   "Mellers, B.",
+   "Ungar, L.",
+   "Baron, J.",
+   "et al.",
+   "Tetlock, P."
+  ],
+  "year": 2014,
+  "venue": "Psychological Science 25(5)",
+  "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614524255/",
+  "topic": "forecasting competitions",
+  "sport": "general",
+  "summary": "IARPA tournament experiment on training, teaming and tracking.",
+  "key_claim": "Probability training, teaming and tracking improved calibration and resolution.",
+  "data_availability": "Tournament data not checked.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 2,
+   "data": 2,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 67,
+  "reproduction_target": false,
+  "how_apex_could_test": "Process rule: track per-model calibration and resolution over time in the prospective ledger."
+ },
+ {
+  "id": "LIT-011",
+  "title": "The M4 Competition: 100,000 time series and 61 forecasting methods",
+  "authors": [
+   "Makridakis, S.",
+   "Spiliotis, E.",
+   "Assimakopoulos, V."
+  ],
+  "year": 2020,
+  "venue": "IJF 36(1)",
+  "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:36:y:2020:i:1:p:54-74",
+  "topic": "forecasting competitions",
+  "sport": "general",
+  "summary": "Large forecasting competition; details here come partly from secondary summaries.",
+  "key_claim": "Combinations did well; pure ML entries trailed a simple statistical combination benchmark (secondary summary).",
+  "data_availability": "M4 series public.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 48,
+  "reproduction_target": false,
+  "how_apex_could_test": "Require a simple-combination baseline next to any ML model."
+ },
+ {
+  "id": "LIT-012",
+  "title": "M5 accuracy competition: Results, findings, and conclusions",
+  "authors": [
+   "Makridakis, S.",
+   "Spiliotis, E.",
+   "Assimakopoulos, V."
+  ],
+  "year": 2022,
+  "venue": "IJF 38(4)",
+  "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:38:y:2022:i:4:p:1346-1364",
+  "topic": "forecasting competitions",
+  "sport": "general",
+  "summary": "Hierarchical retail sales forecasting competition with preregistered organiser predictions.",
+  "key_claim": "Specific findings not read; cited only for design (hypotheses filed before launch).",
+  "data_availability": "Retail data; not sports.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 3,
+   "rigor": 4,
+   "relevance": 2
+  },
+  "rank": 64,
+  "reproduction_target": false,
+  "how_apex_could_test": "Adopt the filed-predictions-before-results design (already in PROTOCOL)."
+ },
+ {
+  "id": "LIT-013",
+  "title": "Comparing Predictive Accuracy",
+  "authors": [
+   "Diebold, F.",
+   "Mariano, R."
+  ],
+  "year": 1995,
+  "venue": "JBES 13(3)",
+  "url": "https://econpapers.repec.org/RePEc:bes:jnlbes:v:13:y:1995:i:3:p:253-63",
+  "topic": "forecast evaluation",
+  "sport": "general",
+  "summary": "Test of equal forecast accuracy on loss differentials.",
+  "key_claim": "Equal accuracy can be tested under general loss; later retrospective says it compares forecasts, not models.",
+  "data_availability": "Method only.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 5
+  },
+  "rank": 6,
+  "reproduction_target": false,
+  "how_apex_could_test": "Paired loss-differential tests with week/day block clustering for every min-effect claim."
+ },
+ {
+  "id": "LIT-014",
+  "title": "Why do tree-based models still outperform deep learning on tabular data?",
+  "authors": [
+   "Grinsztajn, L.",
+   "Oyallon, E.",
+   "Varoquaux, G."
+  ],
+  "year": 2022,
+  "venue": "NeurIPS Datasets and Benchmarks",
+  "url": "https://arxiv.org/abs/2207.08815",
+  "topic": "statistical learning",
+  "sport": "general",
+  "summary": "Benchmark of 45 tabular datasets.",
+  "key_claim": "Tree models remain state of the art on medium-sized tabular data.",
+  "data_availability": "Public benchmark released by authors.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 4,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 40,
+  "reproduction_target": false,
+  "how_apex_could_test": "Do not spend effort on deep tabular models unless they beat logistic and XGBoost on validation."
+ },
+ {
+  "id": "LIT-015",
+  "title": "Data Analysis Using Stein's Estimator and Its Generalizations",
+  "authors": [
+   "Efron, B.",
+   "Morris, C."
+  ],
+  "year": 1975,
+  "venue": "JASA 70(350)",
+  "url": "https://www.medicine.mcgill.ca/epidemiology/hanley/bios602/MultilevelData/EfronMorrisJASA1975.pdf",
+  "topic": "hierarchical/shrinkage",
+  "sport": "MLB",
+  "summary": "Empirical Bayes James-Stein applied to early-season batting averages.",
+  "key_claim": "Shrinkage predicts remaining-season averages better than raw early averages.",
+  "data_availability": "18-player dataset in R pscl.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 19,
+  "reproduction_target": false,
+  "how_apex_could_test": "Unit test for the lab's shrinkage code before scaling to all players."
+ },
+ {
+  "id": "LIT-016",
+  "title": "In-season prediction of batting averages: a field test of empirical Bayes and Bayes methodologies",
+  "authors": [
+   "Brown, L.D."
+  ],
+  "year": 2008,
+  "venue": "Annals of Applied Statistics 2(1)",
+  "url": "https://arxiv.org/pdf/0803.3697",
+  "topic": "hierarchical/shrinkage",
+  "sport": "MLB",
+  "summary": "Field test of EB and hierarchical Bayes predictors on 2005 season.",
+  "key_claim": "The naive current average is the worst predictor in all settings; nonparametric EB does well on the full data.",
+  "data_availability": "2005 data reconstructible from Retrosheet.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 5,
+   "relevance": 5
+  },
+  "rank": 2,
+  "reproduction_target": true,
+  "how_apex_could_test": "Reproduce on 2005 then test 2015-2025 with same estimators and error metric."
+ },
+ {
+  "id": "LIT-017",
+  "title": "Hierarchical Bayesian modeling of hitting performance in baseball",
+  "authors": [
+   "Jensen, S.",
+   "McShane, B.",
+   "Wyner, A."
+  ],
+  "year": 2009,
+  "venue": "Bayesian Analysis 4(4)",
+  "url": "https://arxiv.org/pdf/0902.1360",
+  "topic": "hierarchical Bayes",
+  "sport": "MLB",
+  "summary": "Home-run rate model with age, position and latent status, 1990-2005 seasons.",
+  "key_claim": "A hierarchical model balances past consistency against age when projecting home runs.",
+  "data_availability": "Lahman/Retrosheet-type data.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 47,
+  "reproduction_target": false,
+  "how_apex_could_test": "Compare against Marcel on next-season HR rate."
+ },
+ {
+  "id": "LIT-018",
+  "title": "Marcel the Monkey Forecasting System",
+  "authors": [
+   "Tango, T."
+  ],
+  "year": 2003,
+  "venue": "Sabermetric method (descriptions: MLB glossary, Baseball-Reference)",
+  "url": "https://www.mlb.com/glossary/projection-systems/marcel-the-monkey-forecasting-system",
+  "topic": "performance projection",
+  "sport": "MLB",
+  "summary": "Deliberately minimal projection: weighted recent seasons, regression to mean, age adjustment.",
+  "key_claim": "A minimal competence baseline for any player forecaster.",
+  "data_availability": "Method public; inputs from Retrosheet/MLB API.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 2,
+   "relevance": 4
+  },
+  "rank": 46,
+  "reproduction_target": false,
+  "how_apex_could_test": "Mandatory baseline for every player-level MLB projection."
+ },
+ {
+  "id": "LIT-019",
+  "title": "A Bayesian analysis of the time through the order penalty in baseball",
+  "authors": [
+   "Brill, R.",
+   "Deshpande, S.",
+   "Wyner, A."
+  ],
+  "year": 2023,
+  "venue": "arXiv 2210.06724 (journal version not verified)",
+  "url": "https://arxiv.org/pdf/2210.06724",
+  "topic": "performance modelling / fatigue",
+  "sport": "MLB",
+  "summary": "Multinomial Bayesian model separating continuous pitcher decline from discrete order effects.",
+  "key_claim": "Little evidence of a strong discontinuity between times through the order after adjusting for confounders.",
+  "data_availability": "Retrosheet/Statcast.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 5
+  },
+  "rank": 11,
+  "reproduction_target": true,
+  "how_apex_could_test": "Fit smooth batters-faced term plus TTO indicators on later seasons; test indicators' out-of-sample value."
+ },
+ {
+  "id": "LIT-020",
+  "title": "The impact of pitch counts and days of rest on performance among major-league baseball pitchers",
+  "authors": [
+   "Bradbury, J.C.",
+   "Forman, S."
+  ],
+  "year": 2012,
+  "venue": "J Strength Cond Res 26(5)",
+  "url": "https://digitalcommons.kennesaw.edu/facpubs/2168",
+  "topic": "workload/rest",
+  "sport": "MLB",
+  "summary": "Starting pitchers 1988-2009, fractional polynomial regression.",
+  "key_claim": "High pitch counts lower later performance only slightly; rest days have weak association.",
+  "data_availability": "Retrosheet/MLB API.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 4
+  },
+  "rank": 34,
+  "reproduction_target": false,
+  "how_apex_could_test": "Refit 2010-2025; measure log-loss value of pitch-count and rest features."
+ },
+ {
+  "id": "LIT-021",
+  "title": "Out of gas: quantifying fatigue in MLB relievers",
+  "authors": [
+   "Burris, K.",
+   "Coleman, J."
+  ],
+  "year": 2018,
+  "venue": "JQAS 14(2)",
+  "url": "https://www.degruyterbrill.com/document/doi/10.1515/jqas-2018-0007/html",
+  "topic": "workload/fatigue",
+  "sport": "MLB",
+  "summary": "Bayesian pitch-as-toxin model of reliever fatigue measured by fastball velocity.",
+  "key_claim": "Outings above 15 pitches (more above 20) cause small short-term velocity loss that decays quickly.",
+  "data_availability": "Statcast.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 32,
+  "reproduction_target": false,
+  "how_apex_could_test": "Replicate velocity decline on Statcast; then test whether it moves run forecasts."
+ },
+ {
+  "id": "LIT-022",
+  "title": "How jet lag impairs Major League Baseball performance",
+  "authors": [
+   "Song, A.",
+   "Severini, T.",
+   "Allada, R."
+  ],
+  "year": 2017,
+  "venue": "PNAS 114",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5307448",
+  "topic": "physiology: circadian/travel",
+  "sport": "MLB",
+  "summary": "46,535 games 1992-2011; jet lag defined as at least 2 h residual misalignment. Uses one-tailed tests for harm metrics.",
+  "key_claim": "Home teams after eastward jet lag lose 3.5 points of win percentage (P<0.05); westward -2.0 (P=0.11); away eastward about -2.1 (P=0.075).",
+  "data_availability": "Retrosheet game logs.",
+  "verification": "fulltext",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 5
+  },
+  "rank": 13,
+  "reproduction_target": true,
+  "how_apex_could_test": "Recompute on 1992-2011, then holdout 2012-2025 with two-sided tests and team-strength control.",
+  "verification_note": "Article text queried through WebFetch extraction; targeted sections, not cover to cover."
+ },
+ {
+  "id": "LIT-023",
+  "title": "Circadian disadvantage / jet lag and winning percentage in the NBA, NHL and NFL (J Sleep Res short report)",
+  "authors": [
+   "Roy, J.",
+   "Forest, G."
+  ],
+  "year": 2018,
+  "venue": "J Sleep Research 27(1)",
+  "url": "https://aasm.org/nfl-nba-and-nhl-teams-have-a-disadvantage-when-traveling-west",
+  "topic": "physiology: circadian/travel",
+  "sport": "multi",
+  "summary": "Five seasons of visiting-team results by travel direction. Listed title is descriptive, exact title not verified.",
+  "key_claim": "Away evening games show a westward-travel disadvantage.",
+  "data_availability": "nflverse/sportsdataverse schedules.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 3,
+   "data": 4,
+   "rigor": 2,
+   "relevance": 4
+  },
+  "rank": 53,
+  "reproduction_target": false,
+  "how_apex_could_test": "Retest with team-strength-adjusted residuals."
+ },
+ {
+  "id": "LIT-024",
+  "title": "Reanalysis of travel and game-time effects on team performance (medRxiv preprint)",
+  "authors": [
+   "Tenan, M.",
+   "Rezai, A.",
+   "Vigotsky, A."
+  ],
+  "year": 2023,
+  "venue": "medRxiv 2023.10.19.23296960 (not peer reviewed as seen)",
+  "url": "https://medrxiv.org/content/10.1101/2023.10.19.23296960v1.full.pdf",
+  "topic": "physiology: circadian/travel",
+  "sport": "multi",
+  "summary": "Causal-inference reanalysis of earlier travel studies; descriptive title, exact title not verified.",
+  "key_claim": "Data compatible with no effect of hours gained/lost in travel and game time (P=0.142).",
+  "data_availability": "Public schedules and results.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 33,
+  "reproduction_target": false,
+  "how_apex_could_test": "Use its weighting design as the primary analysis for NFL/NBA travel."
+ },
+ {
+  "id": "LIT-025",
+  "title": "The negative influence of air travel on health and performance in the NBA: a narrative review",
+  "authors": [
+   "Huyghe, T.",
+   "Scanlan, A.",
+   "Dalbo, V.",
+   "Calleja-Gonzalez, J."
+  ],
+  "year": 2018,
+  "venue": "Sports 6(3):89",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162549",
+  "topic": "physiology: travel",
+  "sport": "NBA",
+  "summary": "Narrative review of travel, sleep and recovery.",
+  "key_claim": "NBA-specific evidence is scarce; westward travel flagged as harmful.",
+  "data_availability": "Review.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 2,
+   "data": 2,
+   "rigor": 2,
+   "relevance": 3
+  },
+  "rank": 72,
+  "reproduction_target": false,
+  "how_apex_could_test": "Source of mechanisms only."
+ },
+ {
+  "id": "LIT-026",
+  "title": "The effects of sleep extension on the athletic performance of collegiate basketball players",
+  "authors": [
+   "Mah, C.",
+   "Mah, K.",
+   "Kezirian, E.",
+   "Dement, W."
+  ],
+  "year": 2011,
+  "venue": "Sleep 34(7)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3119836",
+  "topic": "sports physiology: sleep",
+  "sport": "NCAAB",
+  "summary": "Uncontrolled within-subject study of 11 players.",
+  "key_claim": "Sleep extension improved sprint time and shooting.",
+  "data_availability": "Private; not reproducible by us.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 2,
+   "data": 1,
+   "rigor": 2,
+   "relevance": 2
+  },
+  "rank": 74,
+  "reproduction_target": false,
+  "how_apex_could_test": "Not directly testable; motivates schedule-based sleep proxies only."
+ },
+ {
+  "id": "LIT-027",
+  "title": "The role of rest in the NBA home-court advantage",
+  "authors": [
+   "Entine, O.",
+   "Small, D."
+  ],
+  "year": 2008,
+  "venue": "JQAS 4(2)",
+  "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Nba.pdf",
+  "topic": "rest/home advantage",
+  "sport": "NBA",
+  "summary": "Seasons 2004-05 and 2005-06 margin models with rest.",
+  "key_claim": "Road-team rest deficit is a real but not dominant part of home advantage.",
+  "data_availability": "sportsdataverse schedules and scores.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 5
+  },
+  "rank": 14,
+  "reproduction_target": true,
+  "how_apex_could_test": "Reproduce then estimate rest coefficients on 2010s-2020s with team strength."
+ },
+ {
+  "id": "LIT-028",
+  "title": "Game injuries in relation to game schedules in the National Basketball Association",
+  "authors": [
+   "Teramoto, M.",
+   "Cross, C.",
+   "et al."
+  ],
+  "year": 2017,
+  "venue": "J Sci Med Sport 20(3)",
+  "url": "https://oasis.library.unlv.edu/som_fac_articles/207",
+  "topic": "injury/schedule",
+  "sport": "NBA",
+  "summary": "681 injuries to 280 players, 2012-13 to 2014-15.",
+  "key_claim": "Back-to-backs alone did not raise injury rate; road back-to-backs did.",
+  "data_availability": "Injury data not in our listed sources.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 3,
+   "rigor": 3,
+   "relevance": 3
+  },
+  "rank": 61,
+  "reproduction_target": false,
+  "how_apex_could_test": "Only via DNP proxies in box scores; otherwise Data unavailable."
+ },
+ {
+  "id": "LIT-029",
+  "title": "NBA/IQVIA load management report (coverage)",
+  "authors": [
+   "IQVIA",
+   "NBA"
+  ],
+  "year": 2024,
+  "venue": "League report, as covered by NBA.com",
+  "url": "https://www.nba.com/news/nba-sends-data-load-management-study",
+  "topic": "injury/load",
+  "sport": "NBA",
+  "summary": "League-commissioned analysis of 10 seasons; full report not read.",
+  "key_claim": "No association found between missed games for rest and lower injury risk in starters and stars.",
+  "data_availability": "Proprietary inputs.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 1,
+   "data": 1,
+   "rigor": 2,
+   "relevance": 3
+  },
+  "rank": 73,
+  "reproduction_target": false,
+  "how_apex_could_test": "Not reproducible; treat as contested context."
+ },
+ {
+  "id": "LIT-030",
+  "title": "Basketball performance is affected by the schedule congestion: NBA back-to-backs under the microscope",
+  "authors": [
+   "Esteves, P.",
+   "Mikolajec, K.",
+   "Schelling, X.",
+   "Sampaio, J."
+  ],
+  "year": 2020,
+  "venue": "Eur J Sport Sci",
+  "url": "https://api.crossref.org/works/10.1080/17461391.2020.1736179",
+  "topic": "rest/congestion",
+  "sport": "NBA",
+  "summary": "Box-score statistics by congestion cycle, 2016-17.",
+  "key_claim": "Congestion affects shooting efficacy and outcomes.",
+  "data_availability": "sportsdataverse box scores.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 3,
+   "data": 5,
+   "rigor": 2,
+   "relevance": 4
+  },
+  "rank": 50,
+  "reproduction_target": false,
+  "how_apex_could_test": "Test effect on four factors with opponent adjustment."
+ },
+ {
+  "id": "LIT-031",
+  "title": "The training-injury prevention paradox: should athletes be training smarter and harder?",
+  "authors": [
+   "Gabbett, T."
+  ],
+  "year": 2016,
+  "venue": "BJSM 50(5)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4789704",
+  "topic": "workload",
+  "sport": "multi",
+  "summary": "Proposes acute:chronic workload ratio.",
+  "key_claim": "Load spikes, more than load itself, drive non-contact injury.",
+  "data_availability": "Team-private training data.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 2,
+   "data": 1,
+   "rigor": 2,
+   "relevance": 2
+  },
+  "rank": 75,
+  "reproduction_target": false,
+  "how_apex_could_test": "Only as a minutes/pitches ACWR feature, expected null given critique."
+ },
+ {
+  "id": "LIT-032",
+  "title": "Acute:Chronic Workload Ratio: Conceptual Issues and Fundamental Pitfalls",
+  "authors": [
+   "Impellizzeri, F.",
+   "Tenan, M.",
+   "Kempton, T.",
+   "Novak, A.",
+   "Coutts, A."
+  ],
+  "year": 2020,
+  "venue": "IJSPP 15(6)",
+  "url": "https://opus.lib.uts.edu.au/handle/10453/141898",
+  "topic": "workload critique",
+  "sport": "multi",
+  "summary": "Conceptual and statistical critique of ACWR.",
+  "key_claim": "The ratio is not established as causal and adds noise and artefacts.",
+  "data_availability": "Conceptual.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 2,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 60,
+  "reproduction_target": false,
+  "how_apex_could_test": "Compare ratio feature with its raw acute and chronic components."
+ },
+ {
+  "id": "LIT-033",
+  "title": "Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers",
+  "authors": [
+   "Miller, J.",
+   "Sanjurjo, A."
+  ],
+  "year": 2018,
+  "venue": "Econometrica 86(6)",
+  "url": "https://pdf.arxiv.org/pdf/1902.01265",
+  "topic": "sports psychology: streaks",
+  "sport": "NBA",
+  "summary": "Shows streak-conditional proportions are biased in finite sequences.",
+  "key_claim": "Correcting the bias reverses the classic no-hot-hand conclusion.",
+  "data_availability": "Simulable; shooting play-by-play in sportsdataverse.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 4,
+   "rigor": 5,
+   "relevance": 4
+  },
+  "rank": 17,
+  "reproduction_target": false,
+  "how_apex_could_test": "Use permutation-based bias correction in every streak analysis."
+ },
+ {
+  "id": "LIT-034",
+  "title": "The Hot-Hand Fallacy: Cognitive Mistakes or Equilibrium Adjustments? Evidence from Major League Baseball",
+  "authors": [
+   "Green, B.",
+   "Zwiebel, J."
+  ],
+  "year": 2018,
+  "venue": "Management Science 64(11)",
+  "url": "https://econpapers.repec.org/RePEc:inm:ormnsc:v:64:y:2018:i:11:p:5315-5348",
+  "topic": "sports psychology / game theory",
+  "sport": "MLB",
+  "summary": "Recent performance effects for batters and pitchers in 10 categories.",
+  "key_claim": "Hot hand present in all 10 categories; size one half to one standard deviation of player ability.",
+  "data_availability": "Retrosheet.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 5
+  },
+  "rank": 21,
+  "reproduction_target": true,
+  "how_apex_could_test": "Reproduce with leakage-free ability estimates; test out-of-sample log-loss gain (small-sample bias risk)."
+ },
+ {
+  "id": "LIT-035",
+  "title": "Performing best when it matters most: evidence from professional tennis",
+  "authors": [
+   "Gonzalez-Diaz, J.",
+   "Gossner, O.",
+   "Rogers, B."
+  ],
+  "year": 2012,
+  "venue": "JEBO 84(3)",
+  "url": "https://researchonline.lse.ac.uk/id/eprint/47141",
+  "topic": "sports psychology: pressure",
+  "sport": "tennis",
+  "summary": "Point-level US Open data to estimate critical ability.",
+  "key_claim": "Players differ persistently in performance on important points.",
+  "data_availability": "MatchCharting point data (selection-biased).",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 3,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 43,
+  "reproduction_target": false,
+  "how_apex_could_test": "Estimate player pressure effect on past matches; test persistence."
+ },
+ {
+  "id": "LIT-036",
+  "title": "Choking under pressure and gender: evidence from professional tennis",
+  "authors": [
+   "Cohen-Zada, D.",
+   "Krumer, A.",
+   "Rosenboim, M.",
+   "Shapir, O."
+  ],
+  "year": 2017,
+  "venue": "J Econ Psych 61 (IZA DP 10587)",
+  "url": "https://docs.iza.org/dp10587.pdf",
+  "topic": "sports psychology: pressure",
+  "sport": "tennis",
+  "summary": "First sets of 2010 Grand Slams, game level.",
+  "key_claim": "Men consistently underperform in high-stakes games; women results mixed.",
+  "data_availability": "TML lacks game sequence; MatchCharting partial.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 3,
+   "rigor": 3,
+   "relevance": 3
+  },
+  "rank": 62,
+  "reproduction_target": false,
+  "how_apex_could_test": "Recompute on charted matches across years."
+ },
+ {
+  "id": "LIT-037",
+  "title": "Is Tiger Woods Loss Averse? Persistent Bias in the Face of Experience, Competition, and High Stakes",
+  "authors": [
+   "Pope, D.",
+   "Schweitzer, M."
+  ],
+  "year": 2011,
+  "venue": "AER 101(1)",
+  "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Is-Tiger-Woods-Loss-Averse.pdf",
+  "topic": "sports psychology",
+  "sport": "golf",
+  "summary": "Over 2.5 million putts.",
+  "key_claim": "Birdie putts made about 2 points less often than comparable par putts.",
+  "data_availability": "Golf shot data not in our sources.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 2,
+   "rigor": 4,
+   "relevance": 2
+  },
+  "rank": 70,
+  "reproduction_target": false,
+  "how_apex_could_test": "Transfer test only: reference-point behaviour in other sports."
+ },
+ {
+  "id": "LIT-038",
+  "title": "Minimax Play at Wimbledon",
+  "authors": [
+   "Walker, M.",
+   "Wooders, J."
+  ],
+  "year": 2001,
+  "venue": "AER 91(5)",
+  "url": "https://ideas.repec.org/a/aea/aecrev/v91y2001i5p1521-1538.html",
+  "topic": "game theory",
+  "sport": "tennis",
+  "summary": "Serve direction choices in championship matches.",
+  "key_claim": "Win rates consistent with minimax; choices not serially independent.",
+  "data_availability": "MatchCharting serve directions.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 4,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 23,
+  "reproduction_target": false,
+  "how_apex_could_test": "Test equality of win rates and serial correlation on charted matches."
+ },
+ {
+  "id": "LIT-039",
+  "title": "Expertise, Gender, and Equilibrium Play",
+  "authors": [
+   "Gauriot, R.",
+   "Page, L.",
+   "Wooders, J."
+  ],
+  "year": 2023,
+  "venue": "Quantitative Economics 14",
+  "url": "https://www.econometricsociety.org/doi/10.3982/QE1563",
+  "topic": "game theory",
+  "sport": "tennis",
+  "summary": "Hawk-Eye serve data, more powerful equilibrium tests.",
+  "key_claim": "Conformity with equilibrium depends on expertise; men conform closely in subsamples (partial snippet).",
+  "data_availability": "Hawk-Eye data not ours; MatchCharting is a partial substitute.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 3,
+   "data": 2,
+   "rigor": 5,
+   "relevance": 3
+  },
+  "rank": 55,
+  "reproduction_target": false,
+  "how_apex_could_test": "Power-aware version of the Walker-Wooders test."
+ },
+ {
+  "id": "LIT-040",
+  "title": "Professionals Do Not Play Minimax: Evidence from Major League Baseball and the National Football League",
+  "authors": [
+   "Kovash, K.",
+   "Levitt, S."
+  ],
+  "year": 2009,
+  "venue": "NBER WP 15347",
+  "url": "https://www.nber.org/papers/w15347",
+  "topic": "game theory",
+  "sport": "MLB/NFL",
+  "summary": "Over 3 million pitches and about 125,000 NFL plays.",
+  "key_claim": "Systematic deviations: too many fastballs, too little passing, predictable serial patterns.",
+  "data_availability": "Statcast and nflverse.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 24,
+  "reproduction_target": false,
+  "how_apex_could_test": "Re-estimate run/pass serial dependence 2015-2025; test next-play prediction."
+ },
+ {
+  "id": "LIT-041",
+  "title": "Do Firms Maximize? Evidence from Professional Football",
+  "authors": [
+   "Romer, D."
+  ],
+  "year": 2006,
+  "venue": "JPE 114(2)",
+  "url": "https://eml.berkeley.edu/~dromer/papers/JPE_April06.pdf",
+  "topic": "game theory/decisions",
+  "sport": "NFL",
+  "summary": "Dynamic programming value of fourth-down choices.",
+  "key_claim": "Teams kick too often relative to win-maximising play.",
+  "data_availability": "nflverse.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 2
+  },
+  "rank": 49,
+  "reproduction_target": false,
+  "how_apex_could_test": "Context for coach-tendency features only."
+ },
+ {
+  "id": "LIT-042",
+  "title": "Analytics, have some humility: a statistical view of fourth-down decision making",
+  "authors": [
+   "Brill, R.",
+   "Yurko, R.",
+   "Wyner, A."
+  ],
+  "year": 2023,
+  "venue": "arXiv 2311.03490 (v6 2025)",
+  "url": "https://arxiv.org/html/2311.03490v6",
+  "topic": "uncertainty quantification",
+  "sport": "NFL",
+  "summary": "Clustered bootstrap of win-probability models; nflFastR 1999-2022 data.",
+  "key_claim": "Only 48% of 2018-2022 fourth-down decisions can be called with confidence; outcomes clustered by game cut effective sample size.",
+  "data_availability": "nflverse; code at github.com/snoopryan123/fourth_down.",
+  "verification": "fulltext",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 18,
+  "reproduction_target": false,
+  "how_apex_could_test": "Adopt game-clustered bootstrap for all play-level uncertainty.",
+  "verification_note": "arXiv HTML queried through WebFetch extraction; targeted sections."
+ },
+ {
+  "id": "LIT-043",
+  "title": "nflWAR: a reproducible method for offensive player evaluation in football",
+  "authors": [
+   "Yurko, R.",
+   "Ventura, S.",
+   "Horowitz, M."
+  ],
+  "year": 2019,
+  "venue": "JQAS 15(3)",
+  "url": "https://arxiv.org/abs/1802.00998v2",
+  "topic": "performance modelling",
+  "sport": "NFL",
+  "summary": "Expected points, win probability and multilevel player effects.",
+  "key_claim": "Public play-by-play supports reproducible player value with uncertainty.",
+  "data_availability": "nflverse.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 30,
+  "reproduction_target": false,
+  "how_apex_could_test": "Use multilevel EPA effects as QB inputs; test game-forecast gain."
+ },
+ {
+  "id": "LIT-044",
+  "title": "Predictions for National Football League games via linear-model methodology",
+  "authors": [
+   "Harville, D."
+  ],
+  "year": 1980,
+  "venue": "JASA 75",
+  "url": "https://informahealthcare.com/doi/full/10.1080/01621459.1980.10477504",
+  "topic": "state-space/mixed model",
+  "sport": "NFL",
+  "summary": "Mixed linear model on past score differences, 1,320 games 1971-1977.",
+  "key_claim": "Model mean absolute error 10.68 vs bookmaker 10.49.",
+  "data_availability": "nflverse starts 1999; same design testable.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 41,
+  "reproduction_target": false,
+  "how_apex_could_test": "Benchmark ridge/mixed ratings against closing line MAE (benchmark only)."
+ },
+ {
+  "id": "LIT-045",
+  "title": "On the probability of winning a football game",
+  "authors": [
+   "Stern, H."
+  ],
+  "year": 1991,
+  "venue": "American Statistician 45(3)",
+  "url": "https://arxiv.org/pdf/2212.08116",
+  "topic": "margin distribution",
+  "sport": "NFL",
+  "summary": "Normal model for margin minus point spread.",
+  "key_claim": "Error approximately normal with SD a little under 14 points.",
+  "data_availability": "nflverse schedules include spread lines.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 4
+  },
+  "rank": 29,
+  "reproduction_target": false,
+  "how_apex_could_test": "Re-estimate SD and normality; compare discrete key-number distribution.",
+  "verification_note": "URL is a citing paper; original not opened."
+ },
+ {
+  "id": "LIT-046",
+  "title": "A state-space model for National Football League scores",
+  "authors": [
+   "Glickman, M.",
+   "Stern, H."
+  ],
+  "year": 1998,
+  "venue": "JASA 93",
+  "url": "https://arxiv.org/pdf/1701.05976",
+  "topic": "state-space",
+  "sport": "NFL",
+  "summary": "Team strengths follow autoregressive processes within and between seasons. Existence seen via citing paper and reprint listing.",
+  "key_claim": "Time-varying strength with shrinkage to league mean models NFL scores.",
+  "data_availability": "nflverse scores.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 5,
+   "relevance": 5
+  },
+  "rank": 5,
+  "reproduction_target": false,
+  "how_apex_could_test": "Kalman/Bayesian version vs Elo on margin CRPS and win log loss.",
+  "verification_note": "URL is a citing paper (Lopez et al.) that extends the model; original article not opened."
+ },
+ {
+  "id": "LIT-047",
+  "title": "Parameter estimation in large dynamic paired comparison experiments",
+  "authors": [
+   "Glickman, M."
+  ],
+  "year": 1999,
+  "venue": "JRSS C 48(3)",
+  "url": "https://econpapers.repec.org/RePEc:bla:jorssc:v:48:y:1999:i:3:p:377-394",
+  "topic": "paired comparison/state-space",
+  "sport": "tennis",
+  "summary": "Non-iterative approximate Bayesian rating with uncertainty (Glicko).",
+  "key_claim": "Carrying rating uncertainty improves on Elo updating.",
+  "data_availability": "TML match results.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 20,
+  "reproduction_target": false,
+  "how_apex_could_test": "Glicko vs Elo, emphasising comeback and new players."
+ },
+ {
+  "id": "LIT-048",
+  "title": "Modelling association football scores and inefficiencies in the football betting market",
+  "authors": [
+   "Dixon, M.",
+   "Coles, S."
+  ],
+  "year": 1997,
+  "venue": "JRSS C 46(2)",
+  "url": "https://eprints.lancs.ac.uk/id/eprint/19492",
+  "topic": "score models / market benchmark",
+  "sport": "soccer",
+  "summary": "Time-weighted Poisson regression for scores.",
+  "key_claim": "Dynamic team-strength Poisson model exposed some market inefficiency.",
+  "data_availability": "Soccer not an APEX sport.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 3,
+   "rigor": 4,
+   "relevance": 2
+  },
+  "rank": 58,
+  "reproduction_target": false,
+  "how_apex_could_test": "Borrow time-decay likelihood weighting."
+ },
+ {
+  "id": "LIT-049",
+  "title": "Prediction and retrospective analysis of soccer matches in a league",
+  "authors": [
+   "Rue, H.",
+   "Salvesen, O."
+  ],
+  "year": 2000,
+  "venue": "JRSS D 49(3)",
+  "url": "https://ftp.math.utah.edu/pub/tex/bib/idx/jrss-d-2000/49/3/399-418.html",
+  "topic": "Bayesian state-space",
+  "sport": "soccer",
+  "summary": "Continuous-time dynamic extension of double Poisson.",
+  "key_claim": "Time-varying attack and defence strengths can be estimated in a Bayesian dynamic model.",
+  "data_availability": "Soccer.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 3,
+   "data": 3,
+   "rigor": 4,
+   "relevance": 2
+  },
+  "rank": 66,
+  "reproduction_target": false,
+  "how_apex_could_test": "Method template for attack/defence in MLB runs."
+ },
+ {
+  "id": "LIT-050",
+  "title": "A dynamic bivariate Poisson model for analysing and forecasting match results in the English Premier League",
+  "authors": [
+   "Koopman, S.J.",
+   "Lit, R."
+  ],
+  "year": 2015,
+  "venue": "JRSS A 178(1)",
+  "url": "https://econpapers.repec.org/RePEc:bla:jorssa:v:178:y:2015:i:1:p:167-186",
+  "topic": "time series/state-space",
+  "sport": "soccer",
+  "summary": "State-space bivariate Poisson with importance sampling.",
+  "key_claim": "Stochastically varying intensities forecast well enough to report positive returns out of sample.",
+  "data_availability": "Soccer.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 3,
+   "rigor": 4,
+   "relevance": 2
+  },
+  "rank": 65,
+  "reproduction_target": false,
+  "how_apex_could_test": "Adapt to run scoring."
+ },
+ {
+  "id": "LIT-051",
+  "title": "Bayesian hierarchical model for the prediction of football results",
+  "authors": [
+   "Baio, G.",
+   "Blangiardo, M."
+  ],
+  "year": 2010,
+  "venue": "J Applied Statistics 37(2)",
+  "url": "https://discovery-pp.ucl.ac.uk/16040/1/16040.pdf",
+  "topic": "hierarchical Bayes",
+  "sport": "soccer",
+  "summary": "Poisson-lognormal team effects with mixture to limit overshrinkage.",
+  "key_claim": "Basic hierarchical models overshrink extreme teams.",
+  "data_availability": "Soccer.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 3,
+   "rigor": 3,
+   "relevance": 2
+  },
+  "rank": 68,
+  "reproduction_target": false,
+  "how_apex_could_test": "Check shrinkage of extreme NCAAB teams with a mixture prior."
+ },
+ {
+  "id": "LIT-052",
+  "title": "How often does the best team win? A unified approach to understanding randomness in North American sport",
+  "authors": [
+   "Lopez, M.",
+   "Matthews, G.",
+   "Baumer, B."
+  ],
+  "year": 2018,
+  "venue": "Annals of Applied Statistics 12(4)",
+  "url": "https://arxiv.org/pdf/1701.05976",
+  "topic": "Bayesian state-space / cross-sport",
+  "sport": "multi",
+  "summary": "Bayesian state-space models on betting-market data for NFL, NBA, MLB, NHL.",
+  "key_claim": "NBA/NFL strengths spread far more than NHL/MLB; typical NBA home side wins 62.0% vs like opponent, Denver 66.1%; no lineup adjustment.",
+  "data_availability": "Market data partly; scores from nflverse/sportsdataverse/Retrosheet.",
+  "verification": "fulltext",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 5,
+   "relevance": 5
+  },
+  "rank": 9,
+  "reproduction_target": true,
+  "how_apex_could_test": "Refit on scores/margins, compare variance components and venue effects out of sample.",
+  "verification_note": "arXiv PDF text extracted locally; targeted sections read."
+ },
+ {
+  "id": "LIT-053",
+  "title": "Building an NCAA men's basketball predictive model and quantifying its success",
+  "authors": [
+   "Lopez, M.",
+   "Matthews, G."
+  ],
+  "year": 2015,
+  "venue": "JQAS 11(1)",
+  "url": "https://arxiv.org/pdf/1412.0248",
+  "topic": "forecasting competition",
+  "sport": "NCAAB",
+  "summary": "Blend of point-spread and efficiency-metric logistic models; simulation of contest luck.",
+  "key_claim": "Winning 2014 Kaggle score 0.52951 log loss; even true probabilities win only about 12-15% of the time in that field.",
+  "data_availability": "Scores via sportsdataverse; KenPom is paid and spreads are benchmark-only.",
+  "verification": "fulltext",
+  "scores": {
+   "reproducibility": 4,
+   "data": 3,
+   "rigor": 4,
+   "relevance": 5
+  },
+  "rank": 27,
+  "reproduction_target": false,
+  "how_apex_could_test": "Build own efficiency ratings; bootstrap tournament outcomes to size luck in model ranking.",
+  "verification_note": "arXiv PDF text extracted locally; targeted sections read."
+ },
+ {
+  "id": "LIT-054",
+  "title": "Predicting college basketball match outcomes using machine learning techniques: some results and lessons learned",
+  "authors": [
+   "Shi, Z.",
+   "Moorthy, S.",
+   "Zimmermann, A."
+  ],
+  "year": 2013,
+  "venue": "arXiv 1310.3607",
+  "url": "https://arxiv.org/abs/1310.3607v1",
+  "topic": "statistical learning",
+  "sport": "NCAAB",
+  "summary": "ML on four factors and adjusted efficiencies.",
+  "key_claim": "Attribute choice and ML methods compared for NCAAB; conclusions not read.",
+  "data_availability": "sportsdataverse.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 3,
+   "relevance": 4
+  },
+  "rank": 45,
+  "reproduction_target": false,
+  "how_apex_could_test": "Ablate four factors vs raw efficiency margin."
+ },
+ {
+  "id": "LIT-055",
+  "title": "Modeling and forecasting the outcomes of NBA basketball games",
+  "authors": [
+   "Manner, H."
+  ],
+  "year": 2016,
+  "venue": "JQAS 12(1)",
+  "url": "https://kups.ub.uni-koeln.de/28389/",
+  "topic": "state-space",
+  "sport": "NBA",
+  "summary": "Heteroscedastic state-space margin model over eight seasons.",
+  "key_claim": "Beating the market is hard; combining model with market gives slight gains.",
+  "data_availability": "sportsdataverse scores; market benchmark only.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 5
+  },
+  "rank": 12,
+  "reproduction_target": false,
+  "how_apex_could_test": "Dynamic vs static strength on margin log score."
+ },
+ {
+  "id": "LIT-056",
+  "title": "A starting point for analyzing basketball statistics",
+  "authors": [
+   "Kubatko, J.",
+   "Oliver, D.",
+   "Pelton, K.",
+   "Rosenbaum, D."
+  ],
+  "year": 2007,
+  "venue": "JQAS 3(3)",
+  "url": "https://econpapers.repec.org/RePEc:bpj:jqsprt:v:3:y:2007:i:3:n:1",
+  "topic": "performance modelling",
+  "sport": "NBA",
+  "summary": "Possession-based definitions and pace adjustment.",
+  "key_claim": "Common formulas are special cases of a possession framework.",
+  "data_availability": "sportsdataverse.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 4
+  },
+  "rank": 28,
+  "reproduction_target": false,
+  "how_apex_could_test": "Shared definitions for NBA/NCAAB features."
+ },
+ {
+  "id": "LIT-057",
+  "title": "Improved NBA adjusted +/- using regularization and out-of-sample testing",
+  "authors": [
+   "Sill, J."
+  ],
+  "year": 2010,
+  "venue": "MIT Sloan Sports Analytics Conference",
+  "url": "https://www.sloansportsconference.com/research-papers/improved-nba-adjusted-using-regularization-and-out-of-sample-testing",
+  "topic": "statistical learning/player value",
+  "sport": "NBA",
+  "summary": "Ridge-regularised adjusted plus-minus.",
+  "key_claim": "Regularisation improves adjusted plus-minus.",
+  "data_availability": "sportsdataverse play-by-play/lineups.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 4
+  },
+  "rank": 35,
+  "reproduction_target": false,
+  "how_apex_could_test": "RAPM-weighted availability vs team-only rating."
+ },
+ {
+  "id": "LIT-058",
+  "title": "Machine learning for sports betting: should model selection be based on accuracy or calibration?",
+  "authors": [
+   "Walsh, C.",
+   "Joshi, A."
+  ],
+  "year": 2024,
+  "venue": "Machine Learning with Applications 16 (arXiv 2303.06021v4)",
+  "url": "https://arxiv.org/pdf/2303.06021",
+  "topic": "calibration / model selection",
+  "sport": "NBA",
+  "summary": "Selects NBA models by classwise-ECE or accuracy; single test season (2018/19). A 2025 corrigendum exists, not read.",
+  "key_claim": "Calibration-selected system averaged +34.69% vs -35.17% return; accuracy 64.27 vs 64.62 (one season, one model family shown).",
+  "data_availability": "sportsdataverse for games; odds benchmark only. No wagering replication in APEX.",
+  "verification": "fulltext",
+  "scores": {
+   "reproducibility": 3,
+   "data": 4,
+   "rigor": 2,
+   "relevance": 4
+  },
+  "rank": 52,
+  "reproduction_target": true,
+  "how_apex_could_test": "Test only the forecasting part: does selection by ECE, accuracy or log loss give best later log loss, over many seasons?",
+  "verification_note": "arXiv PDF v4 text extracted locally; abstract, results table and discussion read. Corrigendum not read."
+ },
+ {
+  "id": "LIT-059",
+  "title": "Exploiting sports-betting market using machine learning",
+  "authors": [
+   "Hubacek, O.",
+   "Sourek, G.",
+   "Zelezny, F."
+  ],
+  "year": 2019,
+  "venue": "IJF 35(2)",
+  "url": "https://ida.fel.cvut.cz/papers/hubacek2019exploiting.html",
+  "topic": "market efficiency",
+  "sport": "NBA",
+  "summary": "NBA 2007-2014 models decorrelated from market.",
+  "key_claim": "Reports positive cumulative profit; accuracy alone is not the objective.",
+  "data_availability": "Odds required for profit claim.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 4,
+   "rigor": 3,
+   "relevance": 3
+  },
+  "rank": 57,
+  "reproduction_target": false,
+  "how_apex_could_test": "Measure correlation and incremental information versus benchmark only."
+ },
+ {
+  "id": "LIT-060",
+  "title": "Why are gambling markets organised so differently from financial markets?",
+  "authors": [
+   "Levitt, S."
+  ],
+  "year": 2004,
+  "venue": "Economic Journal 114(495)",
+  "url": "https://www.nber.org/papers/w9422",
+  "topic": "sports economics",
+  "sport": "NFL",
+  "summary": "About 20,000 NFL wagers from 285 bettors.",
+  "key_claim": "Bookmakers set prices to exploit bettor bias; little evidence of consistently skilled bettors.",
+  "data_availability": "Proprietary wagers.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 2,
+   "data": 2,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 69,
+  "reproduction_target": false,
+  "how_apex_could_test": "Reason not to treat closing lines as unbiased truth."
+ },
+ {
+  "id": "LIT-061",
+  "title": "Asset Pricing and Sports Betting",
+  "authors": [
+   "Moskowitz, T."
+  ],
+  "year": 2021,
+  "venue": "Journal of Finance 76(6)",
+  "url": "https://conference.nber.org/conf_papers/f92072/f92072.pdf",
+  "topic": "market efficiency",
+  "sport": "multi",
+  "summary": "Over 100,000 contracts across four US leagues.",
+  "key_claim": "Momentum and value exist in line movements but are too small to cover costs.",
+  "data_availability": "Proprietary/aggregated odds.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 2,
+   "rigor": 5,
+   "relevance": 3
+  },
+  "rank": 54,
+  "reproduction_target": false,
+  "how_apex_could_test": "Analogue: does recent form in model residuals show over-reaction?"
+ },
+ {
+  "id": "LIT-062",
+  "title": "Odds-setters as forecasters: the case of English football",
+  "authors": [
+   "Forrest, D.",
+   "Goddard, J.",
+   "Simmons, R."
+  ],
+  "year": 2005,
+  "venue": "IJF 21(3)",
+  "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:21:y:2005:i:3:p:551-564",
+  "topic": "market as forecasting benchmark",
+  "sport": "soccer",
+  "summary": "Compares bookmaker odds with a statistical model.",
+  "key_claim": "Bookmaker forecasts became more accurate as competition rose.",
+  "data_availability": "Soccer odds.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 3,
+   "data": 3,
+   "rigor": 4,
+   "relevance": 3
+  },
+  "rank": 56,
+  "reproduction_target": false,
+  "how_apex_could_test": "Treat market benchmark quality as era-dependent."
+ },
+ {
+  "id": "LIT-063",
+  "title": "Predicting the outcomes of National Football League games",
+  "authors": [
+   "Boulier, B.",
+   "Stekler, H."
+  ],
+  "year": 2003,
+  "venue": "IJF 19(2)",
+  "url": "https://brendanwhit.github.io/ds1-final-project/lit-review/boulier2003.pdf",
+  "topic": "sports forecasting baselines",
+  "sport": "NFL",
+  "summary": "Power scores vs naive and other methods, 1994-2000.",
+  "key_claim": "Evaluates whether power rankings beat naive rules.",
+  "data_availability": "nflverse from 1999.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 3,
+   "relevance": 3
+  },
+  "rank": 51,
+  "reproduction_target": false,
+  "how_apex_could_test": "Always report home-team and market benchmarks."
+ },
+ {
+  "id": "LIT-064",
+  "title": "Issues in sports forecasting",
+  "authors": [
+   "Stekler, H.",
+   "Sendor, D.",
+   "Verlander, R."
+  ],
+  "year": 2010,
+  "venue": "IJF 26(3)",
+  "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:26:y::i:3:p:606-621",
+  "topic": "survey",
+  "sport": "multi",
+  "summary": "Survey of sports forecasting across racing and team sports.",
+  "key_claim": "Frames comparison of markets, models and experts; conclusions not read.",
+  "data_availability": "Survey.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 2,
+   "data": 2,
+   "rigor": 3,
+   "relevance": 3
+  },
+  "rank": 71,
+  "reproduction_target": false,
+  "how_apex_could_test": "Checklist of benchmarks."
+ },
+ {
+  "id": "LIT-065",
+  "title": "Are points in tennis independent and identically distributed? Evidence from a dynamic binary panel data model",
+  "authors": [
+   "Klaassen, F.",
+   "Magnus, J."
+  ],
+  "year": 2001,
+  "venue": "JASA 96(454)",
+  "url": "https://informahealthcare.com/doi/abs/10.1198/016214501753168217",
+  "topic": "performance modelling / momentum",
+  "sport": "tennis",
+  "summary": "Wimbledon 1992-95 points, 481 matches.",
+  "key_claim": "iid rejected: winning the previous point helps; a later analysis says divergence is small.",
+  "data_availability": "MatchCharting point sequences.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 4,
+   "rigor": 5,
+   "relevance": 5
+  },
+  "rank": 10,
+  "reproduction_target": true,
+  "how_apex_could_test": "Dynamic panel logit with player effects; test value for match forecasts."
+ },
+ {
+  "id": "LIT-066",
+  "title": "Combining player statistics to predict outcomes of tennis matches",
+  "authors": [
+   "Barnett, T.",
+   "Clarke, S."
+  ],
+  "year": 2005,
+  "venue": "IMA J Management Math 16(2)",
+  "url": "https://vuir.vu.edu.au/8502/",
+  "topic": "performance modelling",
+  "sport": "tennis",
+  "summary": "Additive opponent adjustment of serve probabilities feeding a Markov chain.",
+  "key_claim": "ATP serve statistics can be combined to predict match probabilities and length.",
+  "data_availability": "TML match stats.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 5
+  },
+  "rank": 15,
+  "reproduction_target": false,
+  "how_apex_could_test": "Required point-model baseline."
+ },
+ {
+  "id": "LIT-067",
+  "title": "Searching for the GOAT of tennis win prediction",
+  "authors": [
+   "Kovalchik, S."
+  ],
+  "year": 2016,
+  "venue": "JQAS 12(3)",
+  "url": "https://vuir.vu.edu.au/34652/",
+  "topic": "sports forecasting comparison",
+  "sport": "tennis",
+  "summary": "Compares 11 pre-match models on 2014 ATP matches.",
+  "key_claim": "Regression, point-based and paired comparison families differ; bookmakers most accurate (as cited by later work).",
+  "data_availability": "TML.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 5
+  },
+  "rank": 7,
+  "reproduction_target": false,
+  "how_apex_could_test": "Re-run the model families on 2015-2025."
+ },
+ {
+  "id": "LIT-068",
+  "title": "Forecasting serve performance in professional tennis matches",
+  "authors": [
+   "Gollub, J."
+  ],
+  "year": 2021,
+  "venue": "Journal of Sports Analytics",
+  "url": "https://content.iospress.com:443/articles/journal-of-sports-analytics/jsa200345",
+  "topic": "hierarchical/performance",
+  "sport": "tennis",
+  "summary": "Opponent-adjusted, Bayesian and Elo-consistent serve forecasts on 7,622 ATP matches 2014-16.",
+  "key_claim": "All three proposed methods beat Barnett-Clarke at serve performance forecasting.",
+  "data_availability": "TML.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 5
+  },
+  "rank": 16,
+  "reproduction_target": true,
+  "how_apex_could_test": "Direct reproduction plus 2017-2025 extension."
+ },
+ {
+  "id": "LIT-069",
+  "title": "Weighted Elo rating for tennis match predictions",
+  "authors": [
+   "Angelini, G.",
+   "Candila, V.",
+   "De Angelis, L."
+  ],
+  "year": 2022,
+  "venue": "EJOR 297(1)",
+  "url": "https://cris.unibo.it/handle/11585/821483",
+  "topic": "paired comparison",
+  "sport": "tennis",
+  "summary": "Elo update weighted by scoreline of previous match; R package welo.",
+  "key_claim": "WElo beats competing models on accuracy.",
+  "data_availability": "TML.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 5
+  },
+  "rank": 8,
+  "reproduction_target": true,
+  "how_apex_could_test": "WElo vs Elo log loss on later seasons."
+ },
+ {
+  "id": "LIT-070",
+  "title": "Extension of the Elo rating system to margin of victory",
+  "authors": [
+   "Kovalchik, S."
+  ],
+  "year": 2020,
+  "venue": "IJF",
+  "url": "https://ar5iv.labs.arxiv.org/html/2010.11187",
+  "topic": "paired comparison",
+  "sport": "tennis",
+  "summary": "Framework for margin-of-victory Elo; seen only through citing papers.",
+  "key_claim": "Margin information can be built into Elo updates.",
+  "data_availability": "TML.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 4
+  },
+  "rank": 36,
+  "reproduction_target": false,
+  "how_apex_could_test": "Games-margin Elo vs standard.",
+  "verification_note": "URL is a citing paper; original not found."
+ },
+ {
+  "id": "LIT-071",
+  "title": "A Bradley-Terry type model for forecasting tennis match results",
+  "authors": [
+   "McHale, I.",
+   "Morton, A."
+  ],
+  "year": 2011,
+  "venue": "IJF 27(2)",
+  "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:27:y::i:2:p:619-630",
+  "topic": "paired comparison",
+  "sport": "tennis",
+  "summary": "Surface and time weighted Bradley-Terry on games.",
+  "key_claim": "Outperforms competing models on five criteria.",
+  "data_availability": "TML.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 25,
+  "reproduction_target": false,
+  "how_apex_could_test": "Weighted-likelihood BT vs Elo."
+ },
+ {
+  "id": "LIT-072",
+  "title": "Are differences in ranks good predictors for Grand Slam tennis matches?",
+  "authors": [
+   "Del Corral, J.",
+   "Prieto-Rodriguez, J."
+  ],
+  "year": 2010,
+  "venue": "IJF 26(3)",
+  "url": "https://econpapers.repec.org/RePEc:eee:intfor:v:26:y::i:3:p:551-563",
+  "topic": "baselines",
+  "sport": "tennis",
+  "summary": "Probit on rank differences, 2005-08 with 2009 holdout.",
+  "key_claim": "Rank difference predicts Grand Slam winners; evaluated by Brier score.",
+  "data_availability": "TML.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 3,
+   "relevance": 3
+  },
+  "rank": 44,
+  "reproduction_target": false,
+  "how_apex_could_test": "Ranking baseline."
+ },
+ {
+  "id": "LIT-073",
+  "title": "Capturing intransitive dominance in tennis forecasting: a graph neural network approach",
+  "authors": [
+   "Clegg",
+   "Cartlidge"
+  ],
+  "year": 2025,
+  "venue": "arXiv 2510.20454",
+  "url": "https://arxiv.org/abs/2510.20454v1",
+  "topic": "statistical learning",
+  "sport": "tennis",
+  "summary": "Directed-graph network over match history vs WElo.",
+  "key_claim": "Competitive with WElo; combination significantly better (preprint).",
+  "data_availability": "TML.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 3,
+   "data": 4,
+   "rigor": 2,
+   "relevance": 3
+  },
+  "rank": 63,
+  "reproduction_target": false,
+  "how_apex_could_test": "Simple intransitivity (head-to-head residual) feature first."
+ },
+ {
+  "id": "LIT-074",
+  "title": "Introducing NFL Elo ratings",
+  "authors": [
+   "Silver, N. / FiveThirtyEight"
+  ],
+  "year": 2014,
+  "venue": "Methodology article",
+  "url": "https://fivethirtyeight.com/features/introducing-nfl-elo-ratings",
+  "topic": "rating method",
+  "sport": "NFL",
+  "summary": "Elo with log margin-of-victory multiplier and favourite correction.",
+  "key_claim": "Margin multiplier ln(abs(PD)+1)*2.2/(0.001*gap+2.2).",
+  "data_availability": "nflverse.",
+  "verification": "snippet",
+  "scores": {
+   "reproducibility": 5,
+   "data": 5,
+   "rigor": 2,
+   "relevance": 4
+  },
+  "rank": 37,
+  "reproduction_target": false,
+  "how_apex_could_test": "Public-method baseline for NFL."
+ },
+ {
+  "id": "LIT-075",
+  "title": "Bayesian analysis of home advantage in North American professional sports before and during COVID-19",
+  "authors": [
+   "Higgs, N.",
+   "Stavness, I."
+  ],
+  "year": 2021,
+  "venue": "Scientific Reports 11:14521",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8282683",
+  "topic": "home advantage natural experiment",
+  "sport": "multi",
+  "summary": "Negative binomial team-strength models for four leagues.",
+  "key_claim": "Home advantage fell in restricted NHL/NBA playoffs; little change in MLB/NFL seasons.",
+  "data_availability": "All our score sources.",
+  "verification": "abstract",
+  "scores": {
+   "reproducibility": 4,
+   "data": 5,
+   "rigor": 4,
+   "relevance": 4
+  },
+  "rank": 26,
+  "reproduction_target": false,
+  "how_apex_could_test": "Time-varying home advantage vs constant."
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "elo": {
+  "k": 10,
+  "hfa": 35,
+  "carry": 0.6,
+  "c": 500,
+  "clev": 550,
+  "beta": 0.0,
+  "qb_hl": 32,
+  "qb_k": 250,
+  "qb_prior": 0.0,
+  "draft": 0.04,
+  "rest": 3,
+  "hfa_lr": 3.0,
+  "playoff": 0.85,
+  "mov": true
+ },
+ "val_log_loss_qbelo": 0.6203411272650774,
+ "evaluations": 448,
+ "roster_model": "roster_both",
+ "C": 0.1,
+ "roster_val": 0.620250787121205
+}

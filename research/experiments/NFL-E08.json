@@ -1,0 +1,73 @@
+{
+ "id": "NFL-E08",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Starting-QB passing yards distribution",
+ "hypothesis_ids": [
+  "NFL-H13"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 6408,
+  "n_val": 2176,
+  "n_test": 2634,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "roll8": {
+   "description": "mean of the player's last 8 games",
+   "params": {},
+   "complexity": "low"
+  },
+  "ewma": {
+   "description": "exponentially weighted mean",
+   "params": {},
+   "complexity": "low"
+  },
+  "ridge": {
+   "description": "walk-forward ridge",
+   "params": {
+    "alpha": 1,
+    "features": [
+     "roll8",
+     "ewma",
+     "n",
+     "att",
+     "team_py",
+     "team_att",
+     "opp_py",
+     "lg",
+     "margin",
+     "home",
+     "dome",
+     "wind",
+     "cold"
+    ]
+   },
+   "complexity": "medium"
+  },
+  "gbm": {
+   "description": "walk-forward xgboost",
+   "params": {
+    "max_depth": 2,
+    "n_estimators": 250
+   },
+   "complexity": "high"
+  }
+ },
+ "baseline": "roll8",
+ "primary": "ridge",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference ridge minus roll8: -2.1490 [95% CI -2.6289, -1.6587], n=2634; pre-registered minimum effect -1.0. Status assigned by rule: Preliminary. gbm minus ridge CRPS +0.0811 [-0.0960,+0.2617]. Ridge Gaussian coverage 50/80/95: 0.525/0.824/0.956.",
+ "weaknesses": "Population is the schedule file's listed QB conditional on appearing (early injury exits included). Corrected after the first test run, which wrongly kept 56 listed QBs who never appeared (that run: ridge minus roll8 CRPS -1.84 [-2.46,-1.22], n=2690). No injury, depth-chart or forecast-weather inputs. Gaussian constant sd.",
+ "next_action": "Condition on opponent coverage and pass-rate-over-expected.",
+ "run_command": "uv run python -m labs.football.players",
+ "saved_at": "2026-12-14T04:00:04.971814+00:00"
+}

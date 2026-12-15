@@ -1,0 +1,36 @@
+{
+ "finished": "2026-12-15T11:25:00+00:00",
+ "labs": {
+  "basketball": {
+   "errors": [],
+   "new": 6,
+   "offered": 40,
+   "outcomes": 0,
+   "refused": 0
+  },
+  "football": {
+   "errors": [],
+   "new": 0,
+   "offered": 18,
+   "outcomes": 0,
+   "refused": 0
+  },
+  "intelligence": {
+   "errors": [],
+   "new": 0,
+   "offered": 0,
+   "outcomes": 0,
+   "refused": 0
+  },
+  "tennis": {
+   "errors": [],
+   "new": 4,
+   "offered": 8,
+   "outcomes": 0,
+   "refused": 0
+  }
+ },
+ "ledger_records": 266,
+ "started": "2026-12-15T11:12:00+00:00",
+ "synthetic": true
+}

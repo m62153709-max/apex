@@ -1,0 +1,384 @@
+[
+ {
+  "id": "TEN-H01",
+  "title": "Elo beats the official ranking",
+  "mechanism": "Elo weights opponent strength and recency",
+  "literature": "Kovalchik 2016",
+  "method": "Chronological test comparison of elo vs rank",
+  "null": "No difference in log loss",
+  "metrics": "log loss",
+  "min_effect": 0.003,
+  "status": "Inconclusive",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference +0.0023 (95% CI -0.0044 to +0.0091); WTA test log loss difference -0.0032 (95% CI -0.0112 to +0.0053)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H02",
+  "title": "Blending surface Elo improves on overall Elo",
+  "mechanism": "Surface-specific skill",
+  "literature": "Sackmann surface Elo",
+  "method": "Chronological test comparison of blend_elo vs elo",
+  "null": "No difference in log loss",
+  "metrics": "log loss",
+  "min_effect": 0.003,
+  "status": "Inconclusive",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference -0.0027 (95% CI -0.0047 to -0.0008); WTA test log loss difference -0.0036 (95% CI -0.0054 to -0.0018)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H03",
+  "title": "Multivariate model beats Elo",
+  "mechanism": "Complementary pre-match information",
+  "literature": "Kovalchik 2016",
+  "method": "Chronological test comparison of logit vs elo",
+  "null": "No difference in log loss",
+  "metrics": "log loss",
+  "min_effect": 0.003,
+  "status": "Preliminary",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference -0.0244 (95% CI -0.0307 to -0.0183); WTA test log loss difference -0.0187 (95% CI -0.0234 to -0.0141)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H04",
+  "title": "Recent form adds information",
+  "mechanism": "Short-run level shifts",
+  "literature": "Folklore; Klaassen & Magnus 2001",
+  "method": "Leave-one-group-out ablation of the logistic model (threshold set with the ablation, not in the pre-registration)",
+  "null": "Removing the group does not change log loss",
+  "metrics": "log loss",
+  "min_effect": 0.001,
+  "status": "Inconclusive",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference +0.0000 (95% CI -0.0004 to +0.0005); WTA test log loss difference -0.0002 (95% CI -0.0010 to +0.0005) (full minus ablated)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H05",
+  "title": "Recent workload lowers win probability",
+  "mechanism": "Physical fatigue",
+  "literature": "Workload literature",
+  "method": "Leave-one-group-out ablation of the logistic model (threshold set with the ablation, not in the pre-registration)",
+  "null": "Removing the group does not change log loss",
+  "metrics": "log loss",
+  "min_effect": 0.001,
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference -0.0000 (95% CI -0.0001 to +0.0001); WTA test log loss difference +0.0003 (95% CI -0.0000 to +0.0007) (full minus ablated)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H06",
+  "title": "Rest and layoffs matter",
+  "mechanism": "Rust or recovery after absence",
+  "literature": "Workload literature",
+  "method": "Leave-one-group-out ablation of the logistic model (threshold set with the ablation, not in the pre-registration)",
+  "null": "Removing the group does not change log loss",
+  "metrics": "log loss",
+  "min_effect": 0.001,
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference +0.0007 (95% CI -0.0002 to +0.0015); WTA test log loss difference -0.0002 (95% CI -0.0010 to +0.0006) (full minus ablated)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H07",
+  "title": "Age adds information beyond ratings",
+  "mechanism": "Ratings lag development and decline",
+  "literature": "Age-curve literature",
+  "method": "Leave-one-group-out ablation of the logistic model (threshold set with the ablation, not in the pre-registration)",
+  "null": "Removing the group does not change log loss",
+  "metrics": "log loss",
+  "min_effect": 0.001,
+  "status": "Preliminary",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference -0.0036 (95% CI -0.0051 to -0.0021); WTA test log loss difference -0.0018 (95% CI -0.0029 to -0.0007) (full minus ablated)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H08",
+  "title": "Head-to-head record adds information",
+  "mechanism": "Style matchups",
+  "literature": "Folklore",
+  "method": "Leave-one-group-out ablation of the logistic model (threshold set with the ablation, not in the pre-registration)",
+  "null": "Removing the group does not change log loss",
+  "metrics": "log loss",
+  "min_effect": 0.001,
+  "status": "Inconclusive",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference -0.0006 (95% CI -0.0010 to -0.0002); WTA test log loss difference -0.0004 (95% CI -0.0008 to +0.0001) (full minus ablated)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H09",
+  "title": "Point-level Markov model beats blended Elo on match winners",
+  "mechanism": "Hierarchical structure of scoring",
+  "literature": "Barnett & Clarke 2005; Klaassen & Magnus 2003",
+  "method": "Chronological test comparison of markov vs blend_elo",
+  "null": "No difference in log loss",
+  "metrics": "log loss",
+  "min_effect": 0.003,
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E03",
+   "TEN-E04"
+  ],
+  "finding": "ATP test log loss difference +0.0018 (95% CI -0.0030 to +0.0066); WTA test log loss difference +0.0037 (95% CI -0.0012 to +0.0089)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H10",
+  "title": "Markov serve/return model gives better total-games distributions than history",
+  "mechanism": "Serve dominance drives set length",
+  "literature": "Barnett & Clarke 2005",
+  "method": "Predictive distribution of total games and deciding sets",
+  "null": "No better than surface x best-of history",
+  "metrics": "CRPS, coverage, log loss",
+  "min_effect": 0.05,
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E05",
+   "TEN-E07",
+   "TEN-E06",
+   "TEN-E08"
+  ],
+  "finding": "ATP test Gaussian CRPS (games) difference +0.0939 (95% CI +0.0520 to +0.1369); WTA test Gaussian CRPS (games) difference +0.1244 (95% CI +0.0874 to +0.1622)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H11",
+  "title": "Momentum: winning a serve point raises the next",
+  "mechanism": "Psychological carry-over or hot hand",
+  "literature": "Klaassen & Magnus 2001",
+  "method": "Permutation test within match x server",
+  "null": "Points are iid given server and match",
+  "metrics": "percentage points",
+  "min_effect": 0.01,
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E09",
+   "TEN-E10"
+  ],
+  "finding": "ATP test effect +0.38 pp (null 95% -0.35 to +0.35, p=0.035); WTA test effect +0.42 pp (null 95% -0.42 to +0.40, p=0.046)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H12",
+  "title": "Servers underperform on break points",
+  "mechanism": "Pressure",
+  "literature": "Klaassen & Magnus 2001",
+  "method": "iid game-simulation null",
+  "null": "Points are iid given server and match",
+  "metrics": "percentage points",
+  "min_effect": 0.01,
+  "status": "Inconclusive",
+  "experiments": [
+   "TEN-E09",
+   "TEN-E10"
+  ],
+  "finding": "ATP test effect -0.86 pp (null 95% -0.58 to +0.59, p=0.003); WTA test effect -0.78 pp (null 95% -0.59 to +0.63, p=0.012)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H13",
+  "title": "Gradient boosting beats logistic regression",
+  "mechanism": "Non-linear interactions",
+  "literature": "Sipko 2015",
+  "method": "Chronological test comparison of gbm vs logit",
+  "null": "No difference in log loss",
+  "metrics": "log loss",
+  "min_effect": 0.003,
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference -0.0005 (95% CI -0.0021 to +0.0011); WTA test log loss difference -0.0011 (95% CI -0.0026 to +0.0004)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H14",
+  "title": "Serve/return ratings add to win/loss ratings",
+  "mechanism": "Points carry more information than match results",
+  "literature": "Barnett & Clarke 2005",
+  "method": "Leave-one-group-out ablation of the logistic model (threshold set with the ablation, not in the pre-registration)",
+  "null": "Removing the group does not change log loss",
+  "metrics": "log loss",
+  "min_effect": 0.001,
+  "status": "Preliminary",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference -0.0027 (95% CI -0.0042 to -0.0011); WTA test log loss difference -0.0020 (95% CI -0.0032 to -0.0009) (full minus ablated)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H15",
+  "title": "Surface-specific features add information",
+  "mechanism": "Surface-specific skill",
+  "literature": "Surface Elo practice",
+  "method": "Leave-one-group-out ablation of the logistic model (threshold set with the ablation, not in the pre-registration)",
+  "null": "Removing the group does not change log loss",
+  "metrics": "log loss",
+  "min_effect": 0.001,
+  "status": "Preliminary",
+  "experiments": [
+   "TEN-E01",
+   "TEN-E02"
+  ],
+  "finding": "ATP test log loss difference -0.0037 (95% CI -0.0059 to -0.0013); WTA test log loss difference -0.0031 (95% CI -0.0047 to -0.0015) (full minus ablated)",
+  "sport": "tennis",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026; Match Charting Project points",
+  "confounders": "Selection into late rounds, unreported injuries, tournament-start dates only"
+ },
+ {
+  "id": "TEN-H16",
+  "title": "Dynamic Bayesian serve/return state adds to a strong logistic model",
+  "sport": "tennis",
+  "mechanism": "Point-level skill with uncertainty carries information beyond ratings and summary features",
+  "literature": "Glickman 1999; Ingram 2019; Barnett & Clarke 2005",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026",
+  "method": "Chronological test comparison logit_ss vs logit_strong (hyper-parameters on 2021-2023)",
+  "null": "No difference",
+  "metrics": "log loss",
+  "min_effect": 0.002,
+  "confounders": "Test block previously seen; tournament-start dates; injuries unobserved",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E11",
+   "TEN-E12"
+  ],
+  "finding": "ATP test logit_ss minus logit_strong -0.0010 (95% CI -0.0019 to -0.0001); WTA test logit_ss minus logit_strong -0.0006 (95% CI -0.0011 to -0.0002)"
+ },
+ {
+  "id": "TEN-H17",
+  "title": "State-space serve/return point model beats margin-aware Elo on match winners",
+  "sport": "tennis",
+  "mechanism": "Serve and return points carry more information than results",
+  "literature": "Ingram 2019",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026",
+  "method": "Chronological test comparison ss_point vs strong_elo (hyper-parameters on 2021-2023)",
+  "null": "No difference",
+  "metrics": "log loss",
+  "min_effect": 0.003,
+  "confounders": "Test block previously seen; tournament-start dates; injuries unobserved",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "status": "Preliminary",
+  "experiments": [
+   "TEN-E11",
+   "TEN-E12"
+  ],
+  "finding": "ATP test ss_point minus strong_elo -0.0054 (95% CI -0.0091 to -0.0019); WTA test ss_point minus strong_elo -0.0055 (95% CI -0.0087 to -0.0023)"
+ },
+ {
+  "id": "TEN-H18",
+  "title": "A point-level model with serve-skill uncertainty beats Elo-conditional history on totals",
+  "sport": "tennis",
+  "mechanism": "Serve levels and skill gap drive set length",
+  "literature": "Barnett & Clarke 2005",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026",
+  "method": "Chronological test comparison ss_anchored vs elo_cond (hyper-parameters on 2021-2023)",
+  "null": "No difference",
+  "metrics": "games CRPS",
+  "min_effect": 0.03,
+  "confounders": "Test block previously seen; tournament-start dates; injuries unobserved",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "status": "Preliminary",
+  "experiments": [
+   "TEN-E13",
+   "TEN-E14"
+  ],
+  "finding": "ATP test ss_anchored minus elo_cond -0.0622 (95% CI -0.0784 to -0.0468); WTA test ss_anchored minus elo_cond -0.0321 (95% CI -0.0419 to -0.0218)"
+ },
+ {
+  "id": "TEN-H19",
+  "title": "Integrating serve-skill uncertainty improves point-model total-games forecasts",
+  "sport": "tennis",
+  "mechanism": "Parameter and match-day uncertainty widen an over-narrow iid chain",
+  "literature": "MATH-E22/E23 lead",
+  "data": "TennisMyLife ATP/WTA match files 2000-2026",
+  "method": "Chronological test comparison ss_unc vs ss_nounc (hyper-parameters on 2021-2023)",
+  "null": "No difference",
+  "metrics": "games CRPS",
+  "min_effect": 0.03,
+  "confounders": "Test block previously seen; tournament-start dates; injuries unobserved",
+  "replication": "ATP and WTA run separately; independent audit pending",
+  "status": "Preliminary",
+  "experiments": [
+   "TEN-E13",
+   "TEN-E14"
+  ],
+  "finding": "ATP test ss_unc minus ss_nounc -0.1386 (95% CI -0.1701 to -0.1098); WTA test ss_unc minus ss_nounc -0.1170 (95% CI -0.1426 to -0.0916)"
+ }
+]

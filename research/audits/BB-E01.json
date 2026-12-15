@@ -1,0 +1,18 @@
+{
+ "id": "BB-E01",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; full basketball pipeline rerun from raw; future-perturbation tests on ratings, schedule and availability features (no earlier row changed).",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.00480 [-0.00847,-0.00114], p=0.01, Holm-adjusted p=0.11 (week-clustered 0.1), BH q=0.013, over 38 primary tests.",
+  "Seasons better than baseline: 4/5; pre-registered minimum 0.002 met.",
+  "labs/audit/nba.py (own features, ESPN raw): context over own Elo -0.0067 [-0.0092,-0.0043]; over Elo+trailing home advantage -0.0061."
+ ],
+ "issues": [
+  "Lab primary does not survive Holm across 38 primary tests.",
+  "Baseline is the raw Elo formula; gain is small."
+ ],
+ "note": "Effect reproduced; not Validated because the pre-registered comparison fails the family-wise correction.",
+ "audited_at": "2026-12-13"
+}

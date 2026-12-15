@@ -1,0 +1,76 @@
+{
+ "id": "NFL-E19",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 2,
+ "title": "Workload: offensive snaps: full distribution given playing",
+ "hypothesis_ids": [
+  "NFL-H22"
+ ],
+ "task": "quantile",
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "nflverse snap_counts",
+   "nflverse injuries",
+   "nflverse schedules/games.csv",
+   "nflverse players"
+  ],
+  "n_train": 29563,
+  "n_val": 24315,
+  "n_test": 30045,
+  "train_period": "2013-2017 (walk-forward)",
+  "val_period": "2018-2021",
+  "test_period": "2022-2026 (seasons previously seen by the lab for some targets)"
+ },
+ "models": {
+  "baseline": {
+   "description": "tuned shrunk rate x expected opportunities with empirical conditional quantiles",
+   "params": {
+    "hl": 2,
+    "form": "share",
+    "k": 0,
+    "bypos": true,
+    "val_crps": 4.713031199612359
+   },
+   "complexity": "low"
+  },
+  "qgb": {
+   "description": "quantile xgboost",
+   "params": {
+    "max_depth": 5,
+    "n_estimators": 250
+   },
+   "complexity": "high"
+  },
+  "mc": {
+   "description": "negative-binomial workload model, then efficiency (Monte Carlo)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "blend": {
+   "description": "average of qgb and mc quantiles",
+   "params": {},
+   "complexity": "high"
+  }
+ },
+ "baseline": "baseline",
+ "primary": "qgb",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference qgb minus baseline: -0.0939 [-0.1182,-0.0695], n=30045; minimum effect -0.0446. Test CRPS baseline 4.461, qgb 4.367. 50%/80% coverage baseline 0.527/0.831, qgb 0.548/0.847. Unconditional (p_play mixture, n=42286): CRPS 4.089 -> 4.044, difference -0.0444 [-0.0626,-0.0254].",
+ "weaknesses": "Candidates exclude new arrivals with no snap for the team in its last four games. Weather is observed, not forecast. 2025-26 injury rows have no timestamp. Stats are conditional on playing; participation is modelled separately. Quantile-based CRPS (nine levels). Test seasons were partly seen in Phase I.",
+ "next_action": "Add forecast weather, coverage and pass-rate-over-expected features.",
+ "run_command": "uv run python -m labs.football.phase2.players",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "saved_at": "2026-12-15T03:49:43.020723+00:00"
+}

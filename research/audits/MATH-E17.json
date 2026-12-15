@@ -1,0 +1,17 @@
+{
+ "id": "MATH-E17",
+ "status": "Rejected",
+ "replicated": false,
+ "method": "Code review: all games of a date predicted before any result of that date is absorbed; tuning stops at the last validation date.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline +0.11139 [+0.03058,+0.19421], p=0.0072; Holm over 24 MATH p=0.14, over all 62 primary tests p=0.22 (week-clustered 0.18), BH q(62)=0.014.",
+  "Pre-registered decision rule reapplied: Rejected (matches author). Seasons better 1/5; minimum 0.05 NOT met.",
+  "Rerun only."
+ ],
+ "issues": [
+  "Kalman margin mean tuned on win log loss is over-dispersed; CRPS worse than Elo-linear."
+ ],
+ "note": "Rejection confirmed.",
+ "audited_at": "2026-12-14"
+}

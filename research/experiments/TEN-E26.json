@@ -1,0 +1,60 @@
+{
+ "id": "TEN-E26",
+ "agent": "tennis",
+ "sport": "tennis",
+ "phase": 3,
+ "title": "WTA older-era holdout 1996-1999: dynamic filter vs tuned Elo (frozen)",
+ "hypothesis_ids": [
+  "TEN-H20",
+  "TEN-H21"
+ ],
+ "task": "binary",
+ "baseline": "e3_cal",
+ "primary": "dyn_cal",
+ "models": {
+  "e3_cal": {
+   "description": "e3_cal",
+   "params": {},
+   "complexity": 1
+  },
+  "dyn_cal": {
+   "description": "dyn_cal",
+   "params": {},
+   "complexity": 1
+  },
+  "stack_e3": {
+   "description": "stack_e3",
+   "params": {},
+   "complexity": 1
+  },
+  "stack_dyn": {
+   "description": "stack_dyn",
+   "params": {},
+   "complexity": 1
+  }
+ },
+ "dataset": {
+  "sources": [
+   "Aneeshers/tennis-sackmann-archive mirror, pre-2000 files (CC BY-NC-SA 4.0, non-commercial)"
+  ],
+  "n_train": 50785,
+  "n_val": 0,
+  "n_test": 11431,
+  "train_period": "stack fit 2005-2023 (frozen)",
+  "val_period": "none",
+  "test_period": "1996-1999 (1991-1995 warm-up)"
+ },
+ "status": "Inconclusive",
+ "interpretation": "Older-era holdout WTA 1996-1999 (n=11431): dyn_cal minus e3_cal -0.0001 (95% CI -0.0024 to +0.0022); minimum 0.002. Secondary: stack_dyn-stack_e3 -0.0019 [-0.0030, -0.0008]. Log loss: e3_cal 0.5709, dyn_cal 0.5709, stack_e3 0.5631, stack_dyn 0.5612",
+ "weaknesses": [
+  "Different era (rules, equipment, ranking system, coverage); WTA has no serve statistics so the stack drops serve features.",
+  "Hyper-parameters were tuned on 2014-2023 and not re-fitted: a transfer test, not a re-tuned comparison.",
+  "Stack coefficients come from later seasons (backward in time).",
+  "Mirror data are unofficial compilations; not independently verified."
+ ],
+ "n_variants_tried": 0,
+ "selection_data": "none (frozen from modern tuning)",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.tennis.phase3.old",
+ "saved_at": "2026-12-15T19:00:08.754002+00:00"
+}

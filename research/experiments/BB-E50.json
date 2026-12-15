@@ -1,0 +1,58 @@
+{
+ "id": "BB-E50",
+ "agent": "basketball",
+ "phase": 3,
+ "workstream": "bb_ncaam",
+ "sport": "ncaam",
+ "title": "NCAAM win: hierarchical dynamic margin filter vs tuned Elo and Phase I logit",
+ "hypothesis_ids": [
+  "BB-H50"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data ESPN-derived NCAAM schedules/team box (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results)"
+  ],
+  "n_train": null,
+  "n_val": 14173,
+  "n_test": 24535,
+  "train_period": "2013-2019 (+ all earlier seasons; heads refit every season); ratings warm-up 2011-12",
+  "val_period": "2020-2022 (rolling-origin selection 2017-2022)",
+  "test_period": "2023-2027 (previously examined seasons; 2027 partial to 2026-12-13)",
+  "population": "games where both teams played >=15 games the previous season (Phase I Division I proxy)"
+ },
+ "models": {
+  "phase1_logit_full": {
+   "description": "phase1 logit full",
+   "params": {},
+   "complexity": 5
+  },
+  "elo_tuned_G0": {
+   "description": "elo tuned G0",
+   "params": {},
+   "complexity": 5
+  },
+  "kf_G0": {
+   "description": "kf G0",
+   "params": {},
+   "complexity": 5
+  },
+  "hybrid_phase1_kf": {
+   "description": "hybrid phase1 kf",
+   "params": {},
+   "complexity": 5
+  }
+ },
+ "baseline": "elo_tuned_G0",
+ "primary": "kf_G0",
+ "status": "Preliminary",
+ "interpretation": "Frozen specification evaluated walk-forward; see report for equations and tables.",
+ "weaknesses": "Previously examined seasons (2023-27 scored in Phase I): not clean evidence. Ratings are not tuned on them but Phase I baselines were. 2027 is partial (early season, large mismatches). No injuries/rosters except the continuity ablation.",
+ "next_action": "see research/reports/bb_ncaam_phase3.md",
+ "run_command": "uv run python -m labs.basketball.phase3.ncaam.run_test",
+ "n_variants_tried": 669,
+ "selection_data": "seasons 2017-2022 only (rolling-origin); test 2023-2027 scored once",
+ "quantile_levels": null,
+ "saved_at": "2026-12-15T18:26:09.151722+00:00"
+}

@@ -1,0 +1,137 @@
+{
+ "id": "BB-E01",
+ "agent": "basketball",
+ "sport": "nba",
+ "title": "NBA win probability: ratings, context ablations",
+ "hypothesis_ids": [
+  "BB-H01",
+  "BB-H02",
+  "BB-H09",
+  "BB-H10",
+  "BB-H11"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_team_boxscores / player_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 4949,
+  "n_test": 5651,
+  "train_period": "2006-2018 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2019-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "all NBA regular-season, play-in and playoff games"
+ },
+ "models": {
+  "record": {
+   "description": "logistic on season-to-date win percentage difference",
+   "params": {},
+   "complexity": 2
+  },
+  "eff_ratings": {
+   "description": "online opponent-adjusted efficiency and pace ratings",
+   "params": {},
+   "complexity": 4
+  },
+  "logit_ratings": {
+   "description": "logistic regression on Elo + efficiency ratings",
+   "params": {},
+   "complexity": 5
+  },
+  "logit_full": {
+   "description": "logistic regression: ratings, rest, travel, form, lagged availability",
+   "params": {},
+   "complexity": 6
+  },
+  "gbm_full": {
+   "description": "xgboost on the same features as logit_full",
+   "params": {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.02,
+    "min_child_weight": 20,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0
+   },
+   "complexity": 8
+  },
+  "logit_full_minus_rest": {
+   "description": "ablation: logit_full_minus_rest",
+   "params": {},
+   "complexity": 6
+  },
+  "logit_full_minus_travel": {
+   "description": "ablation: logit_full_minus_travel",
+   "params": {},
+   "complexity": 6
+  },
+  "logit_full_minus_form": {
+   "description": "ablation: logit_full_minus_form",
+   "params": {},
+   "complexity": 6
+  },
+  "logit_full_minus_availability_lagged": {
+   "description": "ablation: logit_full_minus_availability_lagged",
+   "params": {},
+   "complexity": 6
+  },
+  "ORACLE_upper_bound_not_a_forecast": {
+   "description": "adds who ACTUALLY played tonight: not knowable pre-game",
+   "params": {},
+   "complexity": 7
+  },
+  "elo_mov": {
+   "description": "Elo with margin-of-victory multiplier, tuned on validation",
+   "params": {},
+   "complexity": 3
+  },
+  "elo_wl": {
+   "description": "Elo on win/loss only, tuned on validation",
+   "params": {},
+   "complexity": 2
+  },
+  "home_rate": {
+   "description": "historical home win rate (no team information)",
+   "params": {},
+   "complexity": 1
+  }
+ },
+ "baseline": "elo_mov",
+ "primary": "logit_full",
+ "status": "Preliminary",
+ "interpretation": "Walk-forward comparison; see apex.scoring for numbers. ORACLE column is an information-value bound.",
+ "weaknesses": "No pre-game injury information in this experiment (see BB-E08); availability proxy is one game stale; 2027 is a partial season. The ORACLE column is a coarse played/not-played value sum, not a strict upper bound (wording added after test).",
+ "next_action": "Add injury reports and lineup-level ratings.",
+ "run_command": "uv run python -m labs.basketball.exp_nba",
+ "ablations": [
+  {
+   "removed": "rest",
+   "model": "logit_full_minus_rest",
+   "note": "compare with logit_full"
+  },
+  {
+   "removed": "travel",
+   "model": "logit_full_minus_travel",
+   "note": "compare with logit_full"
+  },
+  {
+   "removed": "form",
+   "model": "logit_full_minus_form",
+   "note": "compare with logit_full"
+  },
+  {
+   "removed": "availability_lagged",
+   "model": "logit_full_minus_availability_lagged",
+   "note": "compare with logit_full"
+  },
+  {
+   "added": "who actually played (oracle)",
+   "model": "ORACLE_upper_bound_not_a_forecast",
+   "note": "upper bound only"
+  }
+ ],
+ "saved_at": "2026-12-14T04:26:25.837182+00:00"
+}

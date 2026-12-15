@@ -1,0 +1,28 @@
+{
+ "id": "NFL-E36",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (season-week/day/game clusters); filter future-perturbation test (nfl_team_audit.py, re-runs the Kalman filter, about 2 s per pass); E36 key-number reweight re-estimated out of sample with own fits. Type-II ML fits and the Elo search were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=1345: ssm_disc minus ssm_gauss +0.00488 [-0.01444,+0.02410] (day-clustered); CIs by cluster: day -0.01444..+0.02410, week -0.01394..+0.02323, game -0.01331..+0.02275; widest [-0.01444,+0.02410].",
+  "By season: 2022 +0.01794, 2023 -0.02706, 2024 +0.04602, 2025 -0.01793, 2026 +0.00567.",
+  "Holm within NFL_team_P1-P4 (widest-cluster p 0.617): adjusted 0.617.",
+  "Filter future-perturbation test: scores of all 1345 games in 2022+ permuted and shifted, filter re-run with the frozen 2017 parameters; max abs change of mean/variance margin and total for the 6137 earlier games = 0.0 (power: later games change by up to 18.1 points).",
+  "Prediction is made before the state update in ssm.run (code read).",
+  "Pre-registered primary (compound-score discrete vs Gaussian, exact margin log score): rejected, +0.0049 [-0.0139,+0.0230].",
+  "Key-number reweighting (NOT a pre-registered primary; secondary): test log score key minus Gaussian -0.1266 [-0.1555,-0.0968] reproduced from saved pmfs; validation -0.1066; per test season 2022 -0.123, 2023 -0.138, 2024 -0.090, 2025 -0.139, 2026 -0.148.",
+  "Data used for the reweight (code read, final.py/evalcore.keynumber_reweight): empirical/predicted ratio per integer margin, fitted on the filter's walk-forward Gaussian pmfs and outcomes of seasons 2008-2017 only, then applied to 2022-26 Gaussian pmfs: a legitimate out-of-sample recalibration, no test data in the fit, 57 free ratios.",
+  "Own refits: ratio fitted on validation 2018-21 only (a different fit set) -0.0989 [-0.1258,-0.0714]; symmetric (+m and -m pooled) -0.1254; fitting on the test itself (in-sample bound) -0.1770, so overfit inflation of the lab number is small.",
+  "Mechanism: observed P(|m|=3)=0.155 vs Gaussian 0.054, P(|m|=7) 0.080 vs 0.049; raw 2006-17 margin frequencies 0.145 (3), 0.092 (7). Key margins (39% of games) gain -0.610 nats, non-key margins lose +0.184. CRPS improves by -0.0197; win probabilities move by 0.0047 on average, so win log loss is unaffected."
+ ],
+ "issues": [
+  "NFL-E32..E39 have no FROZEN.md hash listing; the 2003-05 out-of-era look was labelled 'frozen spec' in the prereg but PROTOCOL_HOLDOUT section 1 (hash via apex.freeze) was not followed.",
+  "Oracle starting QB (the actual starter) in all headline tables; E34 shows this flatters backtests by about 0.004.",
+  "n_variants_tried 32 counts only validation scores viewed (12 + env grids); the 654-evaluation Elo search and the type-II ML fits were on 2006-2017 training data, not validation.",
+  "Test seasons were already seen in Phase I/II; no fresh holdout, so nothing here can be Validated.",
+  "The gain is large only because the comparator is a smooth Gaussian that ignores the well-known NFL score lattice; it is a marginal-frequency recalibration (one global ratio vector, not game-specific), not a model insight. It was not pre-registered and was viewed on validation, so it is exploratory despite the clean fit window.",
+  "Lattice position assumes the margin mean is well centred; the reweight is not conditional on game total or mean."
+ ],
+ "note": "Primary rejected as the author says. Secondary: the key-number recalibration is real and out-of-sample (Replicated as a descriptive/exploratory finding), worth about 0.10-0.13 nats of exact-margin log score; it does not change win probabilities.",
+ "audited_at": "2026-12-15"
+}

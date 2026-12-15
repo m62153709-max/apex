@@ -1,0 +1,15 @@
+{
+ "id": "BB-E45",
+ "status": "Inconclusive",
+ "replicated": false,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Not rerun; not a saved experiment. The pre-defined roster-change flag is true for 2334 of 3013 test games (author's own admission), so the subset test is uninformative."
+ ],
+ "issues": [
+  "Test seasons were already examined (Phase I/II); nothing here is clean evidence. Not Validated.",
+  "Subset definition is flawed; the pre-registered subset analysis is effectively untested."
+ ],
+ "note": "Inconclusive; not replicated.",
+ "audited_at": "2026-12-15"
+}

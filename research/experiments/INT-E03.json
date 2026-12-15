@@ -1,0 +1,121 @@
+{
+ "id": "INT-E03",
+ "agent": "intelligence",
+ "sport": "NBA",
+ "title": "Timestamped injury reports over Elo (home win)",
+ "hypothesis_ids": [
+  "INT-H06",
+  "INT-H07"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse nba_stats_injury_report",
+   "nba_stats_schedules",
+   "nba_stats_player_game_logs",
+   "espn_nba_schedules (tip times)"
+  ],
+  "n_train": 4313,
+  "n_val": 2539,
+  "n_test": 2559,
+  "train_period": "2018-19 to 2021-22",
+  "val_period": "2022-23 to 2023-24",
+  "test_period": "2024-25 to 2025-26",
+  "injury_row_audit": {
+   "report_rows": 1293958,
+   "rows_after_cutoff_excluded": 199219,
+   "listed_player_rows": 92594,
+   "listed_rows_without_player_id": 1231,
+   "games": 10231,
+   "no_tip_time": 4,
+   "games_with_both_reports": 9411
+  }
+ },
+ "models": {
+  "elo": {
+   "description": "linear model on elo, b2b",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 2
+  },
+  "inj_minutes_all": {
+   "description": "linear model on elo, b2b, d_min_all",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 3
+  },
+  "inj_minutes_fresh": {
+   "description": "linear model on elo, b2b, d_min_fresh",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 3
+  },
+  "inj_fresh_plus_points": {
+   "description": "linear model on elo, b2b, d_min_fresh, d_pts_fresh, d_min_all",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 5
+  },
+  "inj_counts_unweighted": {
+   "description": "linear model on elo, b2b, d_count_out",
+   "params": {
+    "elo": {
+     "k": 8,
+     "hfa": 40,
+     "carry": 0.5
+    }
+   },
+   "complexity": 3
+  }
+ },
+ "baseline": "elo",
+ "primary": "inj_fresh_plus_points",
+ "ablations": [
+  {
+   "added": "all listed expected minutes",
+   "model": "inj_minutes_all",
+   "note": "vs elo"
+  },
+  {
+   "added": "recently-active expected minutes",
+   "model": "inj_minutes_fresh",
+   "note": "vs elo"
+  },
+  {
+   "added": "points and both minute measures",
+   "model": "inj_fresh_plus_points",
+   "note": "vs elo"
+  },
+  {
+   "added": "unweighted Out+Doubtful count",
+   "model": "inj_counts_unweighted",
+   "note": "no role weights"
+  }
+ ],
+ "status": "Preliminary",
+ "interpretation": "see research/reports/intelligence.md",
+ "weaknesses": "report archive was compiled retrospectively (file dated 2026-10-30 for past seasons); report_datetime is the official slot stamp, read as US Eastern; fixed status weights; Elo baseline has no roster information; no market benchmark; cutoff 30 min before tip is later than many real decision times.",
+ "next_action": "independent audit; test earlier cutoffs prospectively",
+ "run_command": "uv run python -m labs.intelligence.nba test",
+ "saved_at": "2026-12-14T03:58:43.534855+00:00"
+}

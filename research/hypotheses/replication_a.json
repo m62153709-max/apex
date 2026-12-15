@@ -1,0 +1,203 @@
+[
+ {
+  "id": "REP-H01",
+  "title": "Back-to-back/rest terms improve NBA margin forecasts",
+  "sport": "nba",
+  "mechanism": "fatigue",
+  "literature": [
+   "LIT-027"
+  ],
+  "data": [
+   "sportsdataverse-data espn_nba_schedules (CC-BY-4.0)"
+  ],
+  "method": "decay ridge + Entine rest dummies",
+  "null": "no MSE gain",
+  "confounders": [
+   "Test seasons 2023-2026 were already seen by Phase I labs.",
+   "Baseline has team ratings only: no injuries, line-ups or market information."
+  ],
+  "metrics": [
+   "see apex.scoring"
+  ],
+  "min_effect": "0.3 MSE",
+  "replication": "research/replications/LIT-027.md",
+  "status": "Preliminary",
+  "experiments": [
+   "REP-E01"
+  ],
+  "finding": "Test MSE change -1.543 pts^2 (date-block 95% CI -2.279 to -0.778); pre-registered minimum -0.3."
+ },
+ {
+  "id": "REP-H02",
+  "title": "East/west jet lag adds beyond rest",
+  "sport": "nba",
+  "mechanism": "circadian misalignment",
+  "literature": [
+   "LIT-A01"
+  ],
+  "data": [
+   "sportsdataverse-data espn_nba_schedules (CC-BY-4.0)"
+  ],
+  "method": "body-clock indicators on top of rest",
+  "null": "no MSE gain",
+  "confounders": [
+   "Test seasons 2023-2026 were already seen by Phase I labs.",
+   "Baseline has team ratings only: no injuries, line-ups or market information.",
+   "Jet lag assumes teams adapt 1 h per rest day and stay in the last game city."
+  ],
+  "metrics": [
+   "see apex.scoring"
+  ],
+  "min_effect": "0.3 MSE",
+  "replication": "research/replications/LIT-A01.md",
+  "status": "Inconclusive",
+  "experiments": [
+   "REP-E02"
+  ],
+  "finding": "Test MSE change -0.105 pts^2 (date-block 95% CI -0.324 to +0.116); pre-registered minimum -0.3."
+ },
+ {
+  "id": "REP-H03",
+  "title": "Team variances or AR(1) strengths do not materially beat static OLS",
+  "sport": "nba",
+  "mechanism": "time-varying strength",
+  "literature": [
+   "LIT-055"
+  ],
+  "data": [
+   "sportsdataverse-data espn_nba_schedules (CC-BY-4.0)"
+  ],
+  "method": "OLS vs het vs state space",
+  "null": "|difference| < 0.5 MSE",
+  "confounders": [
+   "Test seasons 2023-2026 were already seen by Phase I labs.",
+   "No betting spreads for the NBA, so the paper's market comparison and combination are not replicated.",
+   "Dynamic model is exact ML (the paper used an approximate scalar Kalman filter) and ties team innovation variances."
+  ],
+  "metrics": [
+   "see apex.scoring"
+  ],
+  "min_effect": "0.5 MSE",
+  "replication": "research/replications/LIT-055.md",
+  "status": "Preliminary",
+  "experiments": [
+   "REP-E03"
+  ],
+  "finding": "Dynamic minus OLS test MSE -0.159 (95% CI -0.305 to -0.003); het minus OLS +0.477; pre-registered meaningful difference 0.5."
+ },
+ {
+  "id": "REP-H04",
+  "title": "NFL rest categories improve margin forecasts",
+  "sport": "nfl",
+  "mechanism": "preparation/rest",
+  "literature": [
+   "LIT-A02"
+  ],
+  "data": [
+   "nflverse games.csv (CC-BY-4.0)"
+  ],
+  "method": "decay ridge + MNF/mini/bye",
+  "null": "no MSE gain",
+  "confounders": [
+   "Recent NFL seasons were seen by Phase I labs.",
+   "Baseline has no quarterback or injury information.",
+   "Coefficients pool pre- and post-2011 seasons although the paper reports a break in 2011."
+  ],
+  "metrics": [
+   "see apex.scoring"
+  ],
+  "min_effect": "0.3 MSE",
+  "replication": "research/replications/LIT-A02.md",
+  "status": "Inconclusive",
+  "experiments": [
+   "REP-E04"
+  ],
+  "finding": "Test MSE change +0.056 pts^2 (95% CI -0.490 to +0.575); pre-registered minimum -0.3."
+ },
+ {
+  "id": "REP-H05",
+  "title": "De-vigged NFL moneylines are calibrated probabilities",
+  "sport": "nfl",
+  "mechanism": "market aggregation",
+  "literature": [
+   "LIT-052"
+  ],
+  "data": [
+   "nflverse games.csv (CC-BY-4.0); closing moneylines used only as the object under test"
+  ],
+  "method": "recalibration test",
+  "null": "recalibration gains >0.003",
+  "confounders": [
+   "Closing market prices are a benchmark only and must never enter an APEX feature set.",
+   "nflverse moneylines differ in source from the paper's Sports Insights data.",
+   "Ties excluded from log loss."
+  ],
+  "metrics": [
+   "see apex.scoring"
+  ],
+  "min_effect": "0.003 log loss",
+  "replication": "research/replications/LIT-052.md",
+  "status": "Preliminary",
+  "experiments": [
+   "REP-E05"
+  ],
+  "finding": "Recalibration minus market test log loss -0.0001 (95% CI -0.0007 to +0.0006)."
+ },
+ {
+  "id": "REP-H06",
+  "title": "Free-throw streak state adds to shrunk ability",
+  "sport": "nba",
+  "mechanism": "hot hand",
+  "literature": [
+   "LIT-033"
+  ],
+  "data": [
+   "sportsdataverse-data espn_nba_pbp (CC-BY-4.0)"
+  ],
+  "method": "logistic increment",
+  "null": "no log-loss gain",
+  "confounders": [
+   "Events are individual attempts: streak features use earlier attempts of the same game, so this is in-play, not pre-game.",
+   "Test seasons were already seen by Phase I labs.",
+   "Game free throws, not the controlled shooting the paper studies."
+  ],
+  "metrics": [
+   "see apex.scoring"
+  ],
+  "min_effect": "0.001 log loss",
+  "replication": "research/replications/LIT-033.md",
+  "status": "Inconclusive",
+  "experiments": [
+   "REP-E06"
+  ],
+  "finding": "Test log loss change -0.00025 (player-block 95% CI -0.00035 to -0.00016); pre-registered minimum -0.001. A detectable but tiny dependence also reflects within-day form that a date-lagged ability estimate cannot see."
+ },
+ {
+  "id": "REP-H07",
+  "title": "Beta-transformed linear pool beats the best single source",
+  "sport": "nba",
+  "mechanism": "forecast combination",
+  "literature": [
+   "LIT-008"
+  ],
+  "data": [
+   "sportsdataverse-data espn_nba_schedules (CC-BY-4.0)"
+  ],
+  "method": "BLP vs best single",
+  "null": "no log-loss gain",
+  "confounders": [
+   "The two sources are built from the same results, so they carry little independent information.",
+   "Test seasons were already seen by Phase I labs."
+  ],
+  "metrics": [
+   "see apex.scoring"
+  ],
+  "min_effect": "0.002 log loss",
+  "replication": "research/replications/LIT-008.md",
+  "status": "Inconclusive",
+  "experiments": [
+   "REP-E07"
+  ],
+  "finding": "BLP minus best single (elo) test log loss -0.00102 (95% CI -0.00332 to +0.00128); BLP minus OLP -0.00011. Pre-registered minimum -0.002."
+ }
+]

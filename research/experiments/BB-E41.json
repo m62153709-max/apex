@@ -1,0 +1,185 @@
+{
+ "id": "BB-E41",
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 3,
+ "title": "NBA team margin: stint-based RAPM roster strength vs WOWY roster-aware",
+ "hypothesis_ids": [
+  "BB-H-LU1"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data NBA player box/team box/schedules (CC-BY-4.0, ESPN-derived)",
+   "sportsdataverse nba_stats_injury_report (official NBA reports)",
+   "ESPN public scoreboard and game summaries",
+   "sportsdataverse-data espn_nba_pbp (ESPN-derived play by play, CC-BY-4.0) reconstructed into 5v5 stints"
+  ],
+  "n_train": null,
+  "n_val": 3962,
+  "n_test": 3013,
+  "train_period": "2019 onward, walk-forward",
+  "val_period": "2022-2024",
+  "test_period": "2025-2027 (previously examined seasons)",
+  "population": "all NBA games with Phase II information at the 1h cutoff"
+ },
+ "models": {
+  "full": {
+   "description": "Phase I team baseline (MoV Elo, efficiency, rest, travel, form)",
+   "params": {},
+   "complexity": 6
+  },
+  "full_plus_injury": {
+   "description": "full + injury-report value adjustment (BB-E08 form)",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_injury_E17": {
+   "description": "Phase II BB-E17/E18 primary: full + WOWY roster strength (minutes-share ridge, box prior) + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_default_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_20_365_18_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_200_365_18_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_60_180_18_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_60_730_18_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_60_365_9_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_60_365_27_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "wowy_200_730_18_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_net_inj": {
+   "description": "full + expected-minutes-weighted ridge RAPM (hl 24m, lam 3000) net + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "bpm_net_inj": {
+   "description": "full + box-prior hierarchical RAPM (empirical-Bayes prior mean from box rates/position/experience) + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "kalman_net_inj": {
+   "description": "full + mean-field Kalman random-walk RAPM + inj_diff (aging drift and injury-return inflation selected = 0)",
+   "params": {},
+   "complexity": 6
+  },
+  "kalman_plain_net_inj": {
+   "description": "WOWY ridge variant (lam_halflife_priorscale in name), + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "kalman_bpmnew_net_inj": {
+   "description": "Kalman RAPM with box-prior initial mean for new players + inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_static_net_inj": {
+   "description": "same with no time decay (lam 3000)",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_od_inj": {
+   "description": "ridge RAPM offence and defence entered separately",
+   "params": {},
+   "complexity": 6
+  },
+  "bpm_od_inj": {
+   "description": "box-prior RAPM offence/defence separately",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_net_noinj": {
+   "description": "ridge RAPM without inj_diff",
+   "params": {},
+   "complexity": 6
+  },
+  "bpm_net_wowy_inj": {
+   "description": "box-prior RAPM + WOWY together",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "baseline": "wowy_20_365_18_inj",
+ "primary": "bpm_net_inj",
+ "status": "Inconclusive",
+ "interpretation": "Primary bpm_net_inj minus best-validation WOWY baseline wowy_20_365_18_inj: +0.02873 [-0.00446, +0.06098] (min effect 0.03); vs Phase II E17/E18 primary +0.02197 [-0.00948, +0.05239]; vs injury adjustment -0.08248; vs no roster -0.13549. ",
+ "weaknesses": "Test seasons 2025-2027 already examined in Phase I/II. n_variants_tried=21 (game-level validation looks: 9 WOWY, 8 RAPM variants, ablations) plus stint-level grid (13 ridge, 4 box-prior, ~20 Kalman configs) on 2021-10..2024-07; selection_data = validation 2022-2024 (game level), stint holdout (hyper-parameters). Stints from 2018-2020 only about 72% of games usable (2016-2017 unusable). RAPM not causal; minutes from Phase II model. Holm over 3 primaries applied in report. ",
+ "next_action": "Independent audit; prospective proposal only if the gain survives (see report).",
+ "run_command": "uv run python -m labs.basketball.phase3.lineup.stints 2018..2027 && ...obs && ...boxfeat && ...tune && ...tune2 && ...freeze && ...base_cache && uv run python -m labs.basketball.phase3.lineup.exp_team3  (env OMP_NUM_THREADS=1)",
+ "n_variants_tried": 21,
+ "selection_data": "validation 2022-2024 game level; stint-level rolling origin 2021-10..2024-07",
+ "ablations": [
+  {
+   "added": "ridge_net_inj vs wowy_20_365_18_inj",
+   "model": "ridge_net_inj",
+   "note": "delta +0.04289 [+0.00987,+0.07556]"
+  },
+  {
+   "added": "bpm_net_inj vs wowy_20_365_18_inj",
+   "model": "bpm_net_inj",
+   "note": "delta +0.02873 [-0.00446,+0.06098]"
+  },
+  {
+   "added": "kalman_net_inj vs wowy_20_365_18_inj",
+   "model": "kalman_net_inj",
+   "note": "delta +0.04267 [+0.00732,+0.07692]"
+  },
+  {
+   "added": "kalman_bpmnew_net_inj vs wowy_20_365_18_inj",
+   "model": "kalman_bpmnew_net_inj",
+   "note": "delta +0.04238 [+0.00683,+0.07633]"
+  },
+  {
+   "added": "ridge_static_net_inj vs wowy_20_365_18_inj",
+   "model": "ridge_static_net_inj",
+   "note": "delta +0.05009 [+0.01540,+0.08484]"
+  },
+  {
+   "added": "ridge_od_inj vs wowy_20_365_18_inj",
+   "model": "ridge_od_inj",
+   "note": "delta +0.04348 [+0.01036,+0.07561]"
+  },
+  {
+   "added": "bpm_od_inj vs wowy_20_365_18_inj",
+   "model": "bpm_od_inj",
+   "note": "delta +0.02885 [-0.00396,+0.06077]"
+  },
+  {
+   "added": "bpm_net_wowy_inj vs wowy_20_365_18_inj",
+   "model": "bpm_net_wowy_inj",
+   "note": "delta +0.00317 [-0.01906,+0.02526]"
+  }
+ ],
+ "saved_at": "2026-12-15T13:40:42.224882+00:00"
+}

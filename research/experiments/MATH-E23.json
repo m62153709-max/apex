@@ -1,0 +1,78 @@
+{
+ "id": "MATH-E23",
+ "agent": "apex-mathematics",
+ "sport": "tennis",
+ "title": "WTA Markov simulator with serve-skill uncertainty",
+ "hypothesis_ids": [
+  "MATH-H05"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "stats.tennismylife.org ATP and WTA match CSVs 2000-2026 (TennisMyLife; personal/educational/non-commercial research only, no commercial use)",
+   "Integrity cross-check: Aneeshers/tennis-sackmann-archive mirror (CC BY-NC-SA 4.0, Jeff Sackmann)"
+  ],
+  "n_train": 42860,
+  "n_val": 7925,
+  "n_test": 7814,
+  "train_period": "2005-2020 (ratings warm-up from 2000)",
+  "val_period": "2021-2023",
+  "test_period": "2024-01 to 2026-11-22",
+  "tuned": {
+   "elo": {
+    "k_overall": 200,
+    "k_surface": 200,
+    "w_surface": 0.3
+   },
+   "serve_return": {
+    "prior": 800,
+    "half_life": 180,
+    "surface_prior": 5000
+   },
+   "ml": {
+    "logit_c": 0.1,
+    "gbm": {
+     "max_depth": 3,
+     "n_estimators": 600
+    }
+   }
+  }
+ },
+ "models": {
+  "markov_point": {
+   "description": "lab serve/return point probabilities, no uncertainty",
+   "complexity": "low",
+   "params": {}
+  },
+  "markov_uncertain": {
+   "description": "gap uncertainty delta~N(0,tau^2), tau on val",
+   "complexity": "medium",
+   "params": {
+    "tau": 0.03,
+    "val_log_loss": {
+     "0": 0.61984,
+     "0.01": 0.61795,
+     "0.02": 0.6143,
+     "0.03": 0.61202,
+     "0.04": 0.61218,
+     "0.05": 0.61431,
+     "0.06": 0.61758,
+     "0.08": 0.62522
+    }
+   }
+  },
+  "lab_markov_recal": {
+   "description": "lab's val-recalibrated Markov probability (added after first test look, for context)",
+   "complexity": "low",
+   "params": {}
+  }
+ },
+ "baseline": "markov_point",
+ "primary": "markov_uncertain",
+ "status": "Preliminary",
+ "interpretation": "Test log loss primary minus baseline -0.0113 (95% CI -0.0147 to -0.0082); pre-set minimum improvement 0.002.",
+ "weaknesses": "Single tau for all players and surfaces; independent of sample size behind each serve estimate; test block already scored by the tennis lab. The match-winner gain is against the raw simulator only: the lab's simple recalibration (lab_markov_recal, column added after the first test run) scores at least as well.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.simstudy",
+ "saved_at": "2026-12-14T04:53:05.109032+00:00"
+}

@@ -1,0 +1,17 @@
+{
+ "id": "MATH-E21",
+ "status": "Rejected",
+ "replicated": false,
+ "method": "Code review: all games of a date predicted before any result of that date is absorbed; tuning stops at the last validation date.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline +0.00045 [+0.00008,+0.00082], p=0.019; Holm over 24 MATH p=0.32, over all 62 primary tests p=0.47 (week-clustered 0.41), BH q(62)=0.03.",
+  "Pre-registered decision rule reapplied: Rejected (matches author). Seasons better 2/5; minimum 0.05 NOT met.",
+  "Rerun only."
+ ],
+ "issues": [
+  "No CRPS gain (very slightly worse)."
+ ],
+ "note": "Rejection confirmed.",
+ "audited_at": "2026-12-14"
+}

@@ -1,0 +1,17 @@
+{
+ "id": "TEN-E05",
+ "status": "Rejected",
+ "replicated": false,
+ "method": "Code review; experiments/iid rerun from the lab's feature tables; lab leakage tests pass.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline +0.09388 [+0.05017,+0.13546], p=1.7e-05, Holm-adjusted p=0.00026 (week-clustered 0.00079), BH q=2.7e-05, over 38 primary tests.",
+  "Seasons better than baseline: 0/3; pre-registered minimum 0.05 NOT met.",
+  "Rerun and independent rescoring only."
+ ],
+ "issues": [
+  "Markov totals worse than lookup table."
+ ],
+ "note": "Rejection confirmed.",
+ "audited_at": "2026-12-13"
+}

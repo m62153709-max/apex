@@ -1,0 +1,65 @@
+{
+ "id": "REP-E07",
+ "agent": "replication-a",
+ "phase": 2,
+ "sport": "nba",
+ "title": "Beta-transformed linear pool of two NBA win-probability sources",
+ "hypothesis_ids": [
+  "REP-H07"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_schedules (CC-BY-4.0)"
+  ],
+  "n_train": 2018,
+  "n_val": 4936,
+  "n_test": 5258,
+  "train_period": "seasons before 2019-2022",
+  "val_period": "2019-2022",
+  "test_period": "2023-2026"
+ },
+ "models": {
+  "elo": {
+   "description": "margin Elo",
+   "params": "",
+   "complexity": 3
+  },
+  "decay": {
+   "description": "decay ridge margin, normal CDF",
+   "params": "",
+   "complexity": 4
+  },
+  "elp": {
+   "description": "equal-weight linear pool",
+   "params": "",
+   "complexity": 7
+  },
+  "olp": {
+   "description": "optimal linear pool",
+   "params": "",
+   "complexity": 8
+  },
+  "blp": {
+   "description": "beta-transformed pool, alpha=beta>=1",
+   "params": "",
+   "complexity": 9
+  },
+  "blp2": {
+   "description": "beta pool, free alpha/beta",
+   "params": "",
+   "complexity": 10
+  }
+ },
+ "baseline": "elo",
+ "primary": "blp",
+ "status": "Inconclusive",
+ "interpretation": "BLP minus best single (elo) test log loss -0.00102 (95% CI -0.00332 to +0.00128); BLP minus OLP -0.00011. Pre-registered minimum -0.002.",
+ "weaknesses": [
+  "The two sources are built from the same results, so they carry little independent information.",
+  "Test seasons were already seen by Phase I labs."
+ ],
+ "next_action": "Pool only forecasts with distinct information.",
+ "run_command": "uv run python -m labs.replication.a.combine",
+ "saved_at": "2026-12-14T22:35:03.818252+00:00"
+}

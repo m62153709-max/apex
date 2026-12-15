@@ -1,0 +1,53 @@
+{
+ "agent": "apex-mathematics",
+ "phase": 3,
+ "run_command": "uv run python -m labs.mathematics.phase3.exp_paramunc atp",
+ "id": "MATH-E44",
+ "sport": "tennis",
+ "title": "Hyperparameter-uncertainty propagation vs plug-in: atp",
+ "hypothesis_ids": [
+  "MATH-H16"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "see labs.mathematics.phase3.data"
+  ],
+  "n_train": 46613,
+  "n_val": 8588,
+  "n_test": 8786,
+  "train_period": "train+val estimation window",
+  "val_period": "see E26-E30",
+  "test_period": "see E26-E30 (previously examined seasons)"
+ },
+ "models": {
+  "plug": {
+   "description": "filter at the ML hyperparameters",
+   "params": {
+    "q": 0.004735897913566899,
+    "r": 1.0,
+    "hfa": 0.0,
+    "rho": 0.9672172960467468,
+    "tau": 0.04168439388395896,
+    "p0": 0.20020343690591627,
+    "nll": 33485.38874219343
+   },
+   "complexity": "medium"
+  },
+  "mix": {
+   "description": "24-draw Laplace posterior mixture over hyperparameters",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "plug",
+ "primary": "mix",
+ "status": "Rejected",
+ "n_variants_tried": 1,
+ "selection_data": "none (frozen E26-E30 fit)",
+ "min_effect": 0.0005,
+ "interpretation": "Test loss mix minus plug -0.00006 [-0.00010, -0.00002]; means plug 0.6325 mix 0.6325; theta sd {'q': np.float64(0.09940865163958108), 'rho': np.float64(0.19262374565347737), 'tau': np.float64(0.2441568831741197)}. Stored mu/sigma of the mixture are moment-matched Gaussians; the headline uses the exact mixture CRPS.",
+ "weaknesses": "Laplace approximation on transformed scale, flat prior, p0 fixed; stored sigma is moment matched (score from file differs slightly from exact mixture CRPS); test seasons previously examined.",
+ "next_action": "None; state uncertainty already captured by the filter.",
+ "saved_at": "2026-12-15T22:54:36.510034+00:00"
+}

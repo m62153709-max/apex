@@ -1,0 +1,19 @@
+{
+ "id": "MLB-E16",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions (own scorer, day/week/game/player clusters); suspended-game exclusion analysis (mlb_susp_compare.py). A full scratch rerun with suspended games removed was started but abandoned because machine load made it infeasible.",
+ "checks": [
+  "Own rescoring, test: with_starter minus no_announcement -0.00212 [-0.00347,-0.00082] (date-clustered); widest-cluster CI [-0.00355,-0.00079], Holm over 24 primaries p=0.024.",
+  "By season: 2024 -0.00281, 2025 -0.00079, 2026 -0.00276.",
+  "Suspended-game exclusion (108 test rows in open windows removed): delta -0.00212 -> -0.00201.",
+  "New starter feature vs Phase I starter features: -0.00009 [-0.00120,+0.00097]."
+ ],
+ "issues": [
+  "Same seen seasons on which the Phase I audit found the starter gain Inconclusive.",
+  "2025 alone (-0.00079) is below the -0.001 minimum.",
+  "Actual starter used as the announced starter."
+ ],
+ "note": "Pre-registered comparison reproduces (CI excludes zero) but the evidence is not independent of Phase I and is fragile by season.",
+ "audited_at": "2026-12-15"
+}

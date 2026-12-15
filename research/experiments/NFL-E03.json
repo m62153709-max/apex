@@ -1,0 +1,54 @@
+{
+ "id": "NFL-E03",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Home win probability: gradient boosting vs logistic",
+ "hypothesis_ids": [
+  "NFL-H10"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3198,
+  "n_val": 1083,
+  "n_test": 1341,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "logit_full": {
+   "description": "logistic on Elo, record, EPA, QB, rest, travel, weather/roof",
+   "params": {
+    "C": 0.01
+   },
+   "complexity": "medium"
+  },
+  "gbm": {
+   "description": "xgboost on the same features",
+   "params": {
+    "max_depth": 1,
+    "n_estimators": 200,
+    "learning_rate": 0.03
+   },
+   "complexity": "high"
+  },
+  "market": {
+   "description": "BENCHMARK ONLY: de-vigged closing moneyline (never a feature)",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "logit_full",
+ "primary": "gbm",
+ "status": "Rejected",
+ "interpretation": "Test loss difference gbm minus logit_full: +0.0048 [95% CI -0.0006, +0.0101], n=1341; pre-registered minimum effect -0.005. Status assigned by rule: Rejected. ",
+ "weaknesses": "Starting QB and temperature/wind come from the final schedule file (observed, not forecast). No injury information beyond the starting QB. About five test seasons; games on one day are clustered. Hyperparameters tuned on one 4-season validation window.",
+ "next_action": "No further tree tuning without new features.",
+ "run_command": "uv run python -m labs.football.games",
+ "saved_at": "2026-12-14T03:56:42.105673+00:00"
+}

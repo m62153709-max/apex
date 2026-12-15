@@ -1,0 +1,120 @@
+{
+ "id": "BB-E02",
+ "agent": "basketball",
+ "sport": "nba",
+ "title": "NBA margin distribution (Gaussian)",
+ "hypothesis_ids": [
+  "BB-H03",
+  "BB-H04",
+  "BB-H05"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_team_boxscores / player_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 4949,
+  "n_test": 5651,
+  "train_period": "2006-2018 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2019-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "all NBA regular-season, play-in and playoff games"
+ },
+ "models": {
+  "const_home": {
+   "description": "constant home margin",
+   "params": {},
+   "complexity": 1
+  },
+  "elo_linear": {
+   "description": "linear map of MOV-Elo difference",
+   "params": {},
+   "complexity": 3
+  },
+  "eff_ratings": {
+   "description": "online opponent-adjusted efficiency and pace ratings",
+   "params": {},
+   "complexity": 4
+  },
+  "ridge_ratings": {
+   "description": "ridge on Elo + efficiency",
+   "params": {},
+   "complexity": 5
+  },
+  "ridge_full": {
+   "description": "ridge on all pre-game features",
+   "params": {},
+   "complexity": 6
+  },
+  "gbm_full": {
+   "description": "xgboost on the same features as logit_full",
+   "params": {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.02,
+    "min_child_weight": 20,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0
+   },
+   "complexity": 8
+  },
+  "ORACLE_upper_bound_not_a_forecast": {
+   "description": "adds who ACTUALLY played tonight: not knowable pre-game",
+   "params": {},
+   "complexity": 7
+  },
+  "ridge_full_minus_rest": {
+   "description": "ablation: ridge_full_minus_rest",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_full_minus_travel": {
+   "description": "ablation: ridge_full_minus_travel",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_full_minus_form": {
+   "description": "ablation: ridge_full_minus_form",
+   "params": {},
+   "complexity": 6
+  },
+  "ridge_full_minus_availability_lagged": {
+   "description": "ablation: ridge_full_minus_availability_lagged",
+   "params": {},
+   "complexity": 6
+  }
+ },
+ "baseline": "elo_linear",
+ "primary": "ridge_full",
+ "status": "Preliminary",
+ "interpretation": "Gaussian predictive distribution for home margin; sigma from training residuals.",
+ "weaknesses": "Homoscedastic Gaussian; key-margin discreteness ignored; no injury input.",
+ "next_action": "Heteroscedastic sigma and injury input.",
+ "run_command": "uv run python -m labs.basketball.exp_nba",
+ "ablations": [
+  {
+   "removed": "rest",
+   "model": "ridge_full_minus_rest",
+   "note": "compare with ridge_full"
+  },
+  {
+   "removed": "travel",
+   "model": "ridge_full_minus_travel",
+   "note": "compare with ridge_full"
+  },
+  {
+   "removed": "form",
+   "model": "ridge_full_minus_form",
+   "note": "compare with ridge_full"
+  },
+  {
+   "removed": "availability_lagged",
+   "model": "ridge_full_minus_availability_lagged",
+   "note": "compare with ridge_full"
+  }
+ ],
+ "saved_at": "2026-12-14T04:26:25.853500+00:00"
+}

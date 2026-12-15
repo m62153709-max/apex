@@ -1,0 +1,47 @@
+{
+ "id": "MATH-E20",
+ "agent": "apex-mathematics",
+ "sport": "nfl",
+ "title": "Does rating uncertainty improve NFL margin intervals?",
+ "hypothesis_ids": [
+  "MATH-H04"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3204,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "const_sd": {
+   "description": "Kalman mean, constant sd from val residuals",
+   "complexity": "low",
+   "params": {
+    "sd": 13.533
+   }
+  },
+  "rating_uncertainty": {
+   "description": "Kalman mean, sd^2 = s^2 + x'Px",
+   "complexity": "medium",
+   "params": {
+    "s": 11.128
+   }
+  }
+ },
+ "baseline": "const_sd",
+ "primary": "rating_uncertainty",
+ "status": "Rejected",
+ "interpretation": "Test CRPS primary minus baseline +0.0018 (95% CI -0.0027 to +0.0064); pre-set minimum improvement 0.05.",
+ "weaknesses": "Tests only the Kalman posterior variance, not uncertainty in hyperparameters or the lab ridge models.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.statespace",
+ "saved_at": "2026-12-14T04:44:44.821362+00:00"
+}

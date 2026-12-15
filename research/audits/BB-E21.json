@@ -1,0 +1,19 @@
+{
+ "id": "BB-E21",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; own rescoring from saved predictions with own CRPS/log loss (labs/audit/phase3_bb/rescore.py); date- and game-clustered bootstrap; future-perturbation tests; independent baselines where stated. Lab module NOT rerun end to end (rescored from saved predictions).",
+ "checks": [
+  "Own rescoring on test (n=63641): primary 'mix_full' minus baseline 'B2' -0.04114 [-0.05191,-0.02984] (date-clustered; game-clustered [-0.05023,-0.03204]), p=8.9e-13.",
+  "Coverage below the 0.1/0.9 levels (mix_full): 0.098/0.914.",
+  "Future perturbation (minutes of all games from 2025-12-15 randomised): Kalman role state, workload and EB participation rates for 454583 earlier rows unchanged (max abs diff 0.0e+00 / 0.0e+00); cached features reproduced exactly. Phase II frame features were audited in Phase II."
+ ],
+ "issues": [
+  "Test seasons were already examined (Phase I/II); nothing here is clean evidence. Not Validated.",
+  "Frozen spec hash covers final_run/play/minutes/mrun/data/features/frozen_cfg only; play_oof.py (which generated the participation predictions, with hyper-parameters passed on the command line), play_val.py (EB cache) and min_val.py (loader) are not hashed.",
+  "Out-of-fold participation predictions for the test seasons (play_oof.parquet) were generated before the freeze time, although no metric was computed.",
+  "No Phase II conditional-minutes comparator was stored, so the claim 'better than Phase II conditionally' cannot be checked."
+ ],
+ "note": "Below the pre-registered minimum; author status confirmed.",
+ "audited_at": "2026-12-15"
+}

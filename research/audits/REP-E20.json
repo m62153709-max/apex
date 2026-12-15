@@ -1,0 +1,16 @@
+{
+ "id": "REP-E20",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report. Independent check in rep_replicate.py.",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline -0.00780 [-0.00845,-0.00719], date-clustered p=3.2e-118; Holm over the 34 batch-one primaries p=1e-116 (week-clustered 1.1e-116).",
+  "Independent James-Stein: MSE -0.00126 [-0.00144,-0.00110], relative -28.6%."
+ ],
+ "issues": [
+  "Baseline (raw first-half average) is deliberately weak, as in the paper."
+ ],
+ "note": "Reproduced; the claim is relative to the naive predictor only.",
+ "audited_at": "2026-12-15"
+}

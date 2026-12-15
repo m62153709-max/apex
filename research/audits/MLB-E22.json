@@ -1,0 +1,19 @@
+{
+ "id": "MLB-E22",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions; pytest of tests/test_mlb_suspended.py (3 pass); suspended-gid check of saved predictions; Phase II vs corrected prediction comparison; MLB-E25 filter future-perturbation test (mlb_dyn_leak.py, filter re-run); log5 recalibration baseline. The Phase II pipelines on corrected tables (E20-E24) and the MLB-E25 fixed-effect fits were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=7280: with_starter minus no_announcement -0.00210 [-0.00344,-0.00080] (day-clustered); CIs by cluster: day -0.00344..-0.00080, week -0.00337..-0.00083, game -0.00353..-0.00078; widest [-0.00353,-0.00078].",
+  "By season: 2024 -0.00280, 2025 -0.00077, 2026 -0.00274.",
+  "Holm within MLB (widest-cluster p 0.008): adjusted 0.008.",
+  "Phase II vs corrected predictions on common test events (mlb_compare.json): all rows' probabilities differ slightly (models are refitted on the shortened tables; mean abs change 1e-4..1e-3, 0.017 for the Monte-Carlo simulation pmf), no test event of any suspended gid remains in any E20-E25 file (36 suspended gids, 0 rows).",
+  "tests/test_mlb_suspended.py: 3 passed in 12 s (corrected tables contain no suspended gid; scrambling every outcome with true date after the cut leaves earlier workload/participation features byte-identical; the uncorrected pipeline does change, so the test has power).",
+  "Phase II audit status Inconclusive; 2025 alone -0.00077 is below the -0.001 minimum; elo features (Phase I) already exclude suspended games and are identical in both runs."
+ ],
+ "issues": [
+  "Test seasons 2024-26 seen in Phase I/II."
+ ],
+ "note": "Same finding as Phase II: statistically nonzero, fragile by season, not independent of Phase I.",
+ "audited_at": "2026-12-15"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "MATH-E17",
+ "agent": "apex-mathematics",
+ "sport": "nfl",
+ "title": "Kalman margin rating vs Elo margin (NFL margin distribution)",
+ "hypothesis_ids": [
+  "MATH-H03"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3204,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "elo_linear": {
+   "description": "walk-forward linear map of tuned Elo difference",
+   "complexity": "low",
+   "params": {}
+  },
+  "kalman": {
+   "description": "Kalman mean, sd includes rating uncertainty",
+   "complexity": "medium",
+   "params": {
+    "obs_sd": 15.3985,
+    "drift_var_per_day": 0.28526,
+    "season_carry": 1.0,
+    "season_sd": 3.26344,
+    "prior_sd": 0.00376,
+    "cap": 21.0,
+    "val_log_loss": 0.63488
+   }
+  },
+  "kalman_linear": {
+   "description": "val-fitted linear map of the Kalman mean (added after the NFL test result)",
+   "complexity": "low",
+   "params": {
+    "slope": 0.7713,
+    "intercept": -0.5158
+   }
+  }
+ },
+ "baseline": "elo_linear",
+ "primary": "kalman",
+ "status": "Rejected",
+ "interpretation": "Test CRPS primary minus baseline +0.1114 (95% CI +0.0300 to +0.1915); pre-set minimum improvement 0.05.",
+ "weaknesses": "Test blocks already scored for the Elo comparators by the source labs. Gaussian margin assumption; no roster, QB or rest information (same inputs as margin Elo). Kalman tuning budget (continuous optimiser) exceeds the Elo grid search. The Kalman was tuned on win log loss, so its raw margin mean is overdispersed; kalman_linear was added after seeing the NFL test result and does not set status.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.statespace",
+ "saved_at": "2026-12-14T04:44:44.780902+00:00"
+}

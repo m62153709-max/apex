@@ -1,0 +1,89 @@
+{
+ "id": "NFL-E06",
+ "agent": "football",
+ "sport": "nfl",
+ "title": "Total points distribution (Gaussian)",
+ "hypothesis_ids": [
+  "NFL-H09",
+  "NFL-H12"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "nflverse-data schedules/games.csv",
+   "nflverse-data pbp 2006-2026",
+   "nflverse-data stats_player 2006-2026"
+  ],
+  "n_train": 3204,
+  "n_val": 1088,
+  "n_test": 1345,
+  "train_period": "2006-2017 seasons",
+  "val_period": "2018-2021 seasons",
+  "test_period": "2022-2026 seasons (2026 partial, through 2026-12-13 afternoon)"
+ },
+ "models": {
+  "constant": {
+   "description": "trailing league mean total, Gaussian",
+   "params": {},
+   "complexity": "low"
+  },
+  "ridge_total": {
+   "description": "walk-forward ridge on total minus trailing league mean",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "ridge_no_weather": {
+   "description": "walk-forward ridge on total minus trailing league mean",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "ridge_no_epa": {
+   "description": "walk-forward ridge on total minus trailing league mean",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "ridge_no_qb": {
+   "description": "walk-forward ridge on total minus trailing league mean",
+   "params": {
+    "alpha": 300
+   },
+   "complexity": "low"
+  },
+  "market": {
+   "description": "BENCHMARK ONLY: closing total with prior-season residual sd",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "constant",
+ "primary": "ridge_total",
+ "status": "Preliminary",
+ "interpretation": "Test loss difference ridge_total minus constant: -0.2802 [95% CI -0.3719, -0.1880], n=1345; pre-registered minimum effect -0.1. Status assigned by rule: Preliminary. CRPS change vs ridge_total when removed: ridge_no_weather +0.0551 [+0.0100,+0.0968]; ridge_no_epa +0.0309 [+0.0101,+0.0526]; ridge_no_qb +0.0070 [-0.0278,+0.0399]. Closing total: market -0.1388 [-0.2108,-0.0665].",
+ "weaknesses": "Starting QB and temperature/wind come from the final schedule file (observed, not forecast). No injury information beyond the starting QB. About five test seasons; games on one day are clustered. Hyperparameters tuned on one 4-season validation window.",
+ "next_action": "Use forecast weather and pace/neutral-script features.",
+ "run_command": "uv run python -m labs.football.games",
+ "ablations": [
+  {
+   "removed": "weather",
+   "model": "ridge_no_weather",
+   "note": "CRPS change when group removed"
+  },
+  {
+   "removed": "epa",
+   "model": "ridge_no_epa",
+   "note": "CRPS change when group removed"
+  },
+  {
+   "removed": "qb",
+   "model": "ridge_no_qb",
+   "note": "CRPS change when group removed"
+  }
+ ],
+ "saved_at": "2026-12-14T03:56:42.917312+00:00"
+}

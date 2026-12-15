@@ -1,0 +1,85 @@
+{
+ "agent": "apex-mathematics",
+ "phase": 3,
+ "run_command": "uv run python -m labs.mathematics.phase3.exp_dynamic mlb",
+ "id": "MATH-E28",
+ "sport": "mlb",
+ "title": "Dynamic vs static strength, one framework: MLB run margin",
+ "hypothesis_ids": [
+  "MATH-H11"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "see labs.mathematics.phase3.data"
+  ],
+  "n_train": 39748,
+  "n_val": 4853,
+  "n_test": 7280,
+  "train_period": "2005-2021 (warm-up before)",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026 (previously examined seasons)"
+ },
+ "models": {
+  "kf_dyn": {
+   "description": "random-walk rating Kalman filter, all 6 hyperparameters by type-II ML",
+   "params": {
+    "q": 0.0010601359692653826,
+    "r": 18.356085190347528,
+    "hfa": 0.13704446488581007,
+    "rho": 0.7038525309231183,
+    "tau": 0.0805733601270815,
+    "p0": 0.0804596633137204,
+    "nll": 128526.85480879166
+   },
+   "complexity": "medium"
+  },
+  "kf_seasonal": {
+   "description": "same filter with q=0 (static within season, pooled across seasons)",
+   "params": {
+    "q": 0.0,
+    "r": 18.41059144307881,
+    "hfa": 0.13694680572810816,
+    "rho": 0.7452578457165082,
+    "tau": 0.17261350360066835,
+    "p0": 0.001,
+    "nll": 128538.94062103772
+   },
+   "complexity": "low"
+  },
+  "elo": {
+   "description": "Elo with K, season carry, hfa, new-entrant boost c; log-likelihood tuned on the same window",
+   "params": {
+    "K": 0.007697365132717348,
+    "rho": 0.7024170250950996,
+    "hfa": 0.1369797862218561,
+    "c": 0.982179961395941,
+    "s": 4.31790835128845,
+    "nll": 128527.13166551343
+   },
+   "complexity": "low"
+  },
+  "elo_crps": {
+   "description": "Elo tuned directly on CRPS",
+   "params": {
+    "K": 0.007545522703778473,
+    "rho": 0.6909123578195877,
+    "hfa": 0.15856845601325287,
+    "c": 0.9801620091515397,
+    "s": 4.317976473810634,
+    "nll": 107198.28020812944
+   },
+   "complexity": "low"
+  }
+ },
+ "baseline": "elo",
+ "primary": "kf_dyn",
+ "status": "Rejected",
+ "n_variants_tried": 8,
+ "selection_data": "train seasons only for fit A; train+val for frozen fit B",
+ "min_effect": 0.007,
+ "interpretation": "Test CRPS kf_dyn minus elo +0.0000 [-0.0001, +0.0001], minimum 0.007. Test means: kf_dyn 2.4763, kf_seasonal 2.4766, elo 2.4763, elo_crps 2.4765",
+ "weaknesses": "Diagonal assumed-density filter ignores cross-covariance of ratings (full-covariance ablation in NBA summary); one global drift variance for all teams/players; no lineup/roster/injury information; tennis ratings are surface-blind; ties in NFL scored as margin 0; all test seasons previously examined.",
+ "next_action": "Frozen-spec proposal only if the auditor replicates; see report for cross-sport drift table.",
+ "saved_at": "2026-12-15T19:24:55.113007+00:00"
+}

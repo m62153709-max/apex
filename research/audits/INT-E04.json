@@ -1,0 +1,19 @@
+{
+ "id": "INT-E04",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; rerun; future-perturbation test on injury features and Elo.",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.17153 [-0.22477,-0.12001], p=2.4e-10, Holm-adjusted p=4.8e-09 (week-clustered 0.00011), BH q=4.8e-10, over 38 primary tests.",
+  "Seasons better than baseline: 2/2; pre-registered minimum 0.05 met.",
+  "Own margin CRPS over Elo+back-to-back -0.098 [-0.128,-0.069]; over richer context -0.081; 24 h cutoff -0.038 (below threshold)."
+ ],
+ "issues": [
+  "Magnitude depends on baseline and cutoff (lab -0.17).",
+  "Retrospective archive.",
+  "Two test seasons."
+ ],
+ "note": "Reproduced at smaller size.",
+ "audited_at": "2026-12-13"
+}

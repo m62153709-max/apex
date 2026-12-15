@@ -1,0 +1,61 @@
+{
+ "agent": "apex-mathematics",
+ "phase": 3,
+ "run_command": "uv run python -m labs.mathematics.phase3.exp_conformal",
+ "id": "MATH-E39",
+ "sport": "all",
+ "title": "Conformal recalibration of existing APEX quantile forecasts",
+ "hypothesis_ids": [
+  "MATH-H15"
+ ],
+ "task": "quantile",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "dataset": {
+  "sources": [
+   "artifacts/predictions of BB-E15, BB-E20, BB-E21, NFL-E12, NFL-E13, NFL-E14, NFL-E15, NFL-E16, NFL-E17, NFL-E18, NFL-E19"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 385739,
+  "train_period": "n/a (post-hoc on saved forecasts)",
+  "val_period": "each source's validation rows (calibration only)",
+  "test_period": "each source's test rows (previously examined seasons)"
+ },
+ "models": {
+  "orig": {
+   "description": "source primary forecast",
+   "params": {},
+   "complexity": "n/a"
+  },
+  "conf_static": {
+   "description": "level-wise split-conformal shift calibrated on source validation",
+   "params": {},
+   "complexity": "low"
+  },
+  "conf_rolling": {
+   "description": "level-wise shift from trailing 5000 earlier events",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "orig",
+ "primary": "conf_static",
+ "status": "Rejected",
+ "n_variants_tried": 2,
+ "selection_data": "none (no tuning; calibration on validation rows)",
+ "min_effect": 0.005,
+ "interpretation": "Pooled relative CRPS (each experiment normalised by its own baseline mean; 11 experiments): static -0.0004 [-0.0004, -0.0003], rolling -0.0004 [-0.0006, -0.0003]; min effect -0.005. Per-experiment in results/MATH-E39_summary.json.",
+ "weaknesses": "Stored predictions cover only the nine-level experiments; heterogeneous targets pooled by relative score; exchangeability of val and test is assumed (seasons drift); sources already used validation for model choice.",
+ "next_action": "None unless a source shows systematic miscalibration.",
+ "saved_at": "2026-12-15T17:43:14.651768+00:00"
+}

@@ -1,0 +1,12 @@
+{
+ "rows_up_to_first": 454583,
+ "rows_perturbed": 45435,
+ "filter_max_abs_S1_S2_early_rows": [
+  0.0,
+  0.0
+ ],
+ "filter_max_abs_S1_late_rows": 612.9681026211161,
+ "bb_filter_max_abs_early_rows": 0.0,
+ "usage_ratio_max_abs_diff_all_rows": 0.0,
+ "design_columns_reference_outcomes": []
+}

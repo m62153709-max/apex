@@ -1,0 +1,13 @@
+{
+ "as_of": "2026-12-15T11:00:00+00:00",
+ "assumptions": [
+  "SYNTHETIC DEMONSTRATION DATA - not real forecasts"
+ ],
+ "datasets": [],
+ "limitations": [
+  "No simulator exported in the demonstration."
+ ],
+ "sport": "nba",
+ "tables": [],
+ "title": "Synthetic basketball lab (demonstration)"
+}

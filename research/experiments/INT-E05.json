@@ -1,0 +1,141 @@
+{
+ "id": "INT-E05",
+ "sport": "NFL",
+ "title": "Day-ahead weather forecasts vs observed weather for NFL totals",
+ "hypothesis_ids": [
+  "INT-H09"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "nflverse games.csv",
+   "Open-Meteo ERA5 archive",
+   "Open-Meteo previous-runs API"
+  ],
+  "n_train": 2483,
+  "n_val": 366,
+  "n_test": 499,
+  "train_period": "2009-2021",
+  "val_period": "2022-2023",
+  "test_period": "2024-2026 (to date)",
+  "secondary": {
+   "observed_minus_ratings": {
+    "delta": -0.10424,
+    "ci95": [
+     -0.19761,
+     -0.01498
+    ],
+    "n": 499
+   },
+   "day3_minus_ratings": {
+    "delta": -0.08974,
+    "ci95": [
+     -0.17294,
+     -0.00771
+    ],
+    "n": 499
+   },
+   "day1_minus_observed": {
+    "delta": 0.01321,
+    "ci95": [
+     -0.03396,
+     0.06396
+    ],
+    "n": 499
+   },
+   "close_minus_ratings": {
+    "delta": -0.26055,
+    "ci95": [
+     -0.38851,
+     -0.13075
+    ],
+    "n": 499
+   },
+   "wind_mae_day1_vs_era5": 1.96,
+   "wind_mae_day3_vs_era5": 2.35,
+   "test_games_outdoor": 499,
+   "test_games_with_forecast": 499,
+   "season_2024": {
+    "delta": 0.04165,
+    "ci95": [
+     -0.06261,
+     0.15296
+    ],
+    "n": 182
+   },
+   "season_2025": {
+    "delta": -0.12932,
+    "ci95": [
+     -0.24768,
+     -0.00059
+    ],
+    "n": 187
+   },
+   "season_2026": {
+    "delta": -0.22173,
+    "ci95": [
+     -0.39209,
+     -0.08556
+    ],
+    "n": 130
+   },
+   "points_per_unit_all_data": {
+    "wind": -0.361,
+    "precip": -9.819,
+    "cold": -0.048
+   }
+  }
+ },
+ "models": {
+  "ratings": {
+   "description": "ridge on EW points for/against, league level, week, playoff",
+   "params": {
+    "half_life": 8,
+    "carry": 0.7
+   },
+   "complexity": 7
+  },
+  "observed_weather": {
+   "description": "ratings + ['wind', 'precip', 'cold'] from ERA5 (hindsight)",
+   "params": {},
+   "complexity": 10
+  },
+  "forecast_day1": {
+   "description": "same coefficients applied to forecasts issued about 24h+ before",
+   "params": {},
+   "complexity": 10
+  },
+  "forecast_day3": {
+   "description": "same, about 72h+ before",
+   "params": {},
+   "complexity": 10
+  },
+  "close_benchmark": {
+   "description": "closing total, benchmark only",
+   "params": {},
+   "complexity": 0
+  }
+ },
+ "baseline": "ratings",
+ "primary": "forecast_day1",
+ "ablations": [
+  {
+   "added": "observed (reanalysis) weather",
+   "model": "observed_weather",
+   "note": "upper bound"
+  },
+  {
+   "added": "3-day-ahead forecast",
+   "model": "forecast_day3",
+   "note": ""
+  }
+ ],
+ "weaknesses": "coefficients are learned on reanalysis weather and applied to forecasts (different error and bias); validation forecasts are reanalysis stand-ins; previous-runs values are stitched by lead time, not one archived forecast run; stadium coordinates approximate; baseline has no QB or injury information; football lab has used observed weather for these seasons.",
+ "next_action": "score archived live forecasts from data/processed/pregame/weather.jsonl",
+ "run_command": "uv run python -m labs.intelligence.phase2.weather_totals",
+ "status": "Preliminary",
+ "phase": 2,
+ "agent": "intelligence",
+ "interpretation": "Test forecast_day1 minus ratings: -0.0910, 95% CI [-0.1655, -0.0209], n=499. ",
+ "saved_at": "2026-12-14T22:43:24.012308+00:00"
+}

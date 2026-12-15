@@ -1,0 +1,59 @@
+{
+ "id": "MATH-E19",
+ "agent": "apex-mathematics",
+ "sport": "nba",
+ "title": "Kalman margin rating vs Elo margin (NBA margin distribution)",
+ "hypothesis_ids": [
+  "MATH-H03"
+ ],
+ "task": "continuous",
+ "dataset": {
+  "sources": [
+   "sportsdataverse-data espn_nba_team_boxscores / player_boxscores / schedules (CC-BY-4.0)",
+   "ESPN public scoreboard JSON (latest results, start times)"
+  ],
+  "n_train": null,
+  "n_val": 4949,
+  "n_test": 5651,
+  "train_period": "2006-2018 (season = end year); walk-forward adds all earlier seasons",
+  "val_period": "2019-2022",
+  "test_period": "2023-2027 (latest season partial)",
+  "population": "all NBA regular-season, play-in and playoff games"
+ },
+ "models": {
+  "elo_linear": {
+   "description": "walk-forward linear map of tuned Elo difference",
+   "complexity": "low",
+   "params": {}
+  },
+  "kalman": {
+   "description": "Kalman mean, sd includes rating uncertainty",
+   "complexity": "medium",
+   "params": {
+    "obs_sd": 12.00059,
+    "drift_var_per_day": 0.09806,
+    "season_carry": 0.54172,
+    "season_sd": 2.45103,
+    "prior_sd": 6.47946,
+    "cap": 20.0,
+    "val_log_loss": 0.62947
+   }
+  },
+  "kalman_linear": {
+   "description": "val-fitted linear map of the Kalman mean (added after the NFL test result)",
+   "complexity": "low",
+   "params": {
+    "slope": 0.9994,
+    "intercept": -0.1363
+   }
+  }
+ },
+ "baseline": "elo_linear",
+ "primary": "kalman",
+ "status": "Inconclusive",
+ "interpretation": "Test CRPS primary minus baseline -0.0394 (95% CI -0.0597 to -0.0183); pre-set minimum improvement 0.05.",
+ "weaknesses": "Test blocks already scored for the Elo comparators by the source labs. Gaussian margin assumption; no roster, QB or rest information (same inputs as margin Elo). Kalman tuning budget (continuous optimiser) exceeds the Elo grid search. The Kalman was tuned on win log loss, so its raw margin mean is overdispersed; kalman_linear was added after seeing the NFL test result and does not set status.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.mathematics.statespace",
+ "saved_at": "2026-12-14T04:52:25.493752+00:00"
+}

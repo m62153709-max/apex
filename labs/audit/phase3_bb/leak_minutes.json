@@ -1,0 +1,38 @@
+{
+ "first_tip_after_T": "2025-12-15 00:00:00+00:00",
+ "rows_checked": 454583,
+ "reproduce_cached_max_abs": {
+  "kf_m": 0.0,
+  "kf_P": 0.0,
+  "w3": 0.0,
+  "w7": 0.0,
+  "g7": 0.0,
+  "dsince": 0.0,
+  "b2b": 0.0
+ },
+ "perturbed_kalman_workload_max_abs": {
+  "kf_m": 0.0,
+  "kf_P": 0.0,
+  "w3": 0.0,
+  "w7": 0.0,
+  "g7": 0.0,
+  "dsince": 0.0,
+  "b2b": 0.0
+ },
+ "n_perturbed_log_rows": 34641,
+ "eb_max_abs_diff_rows_up_to_first_tip": {
+  "eb_c": 0.0,
+  "eb_list": 0.0,
+  "eb_b2b": 0.0,
+  "eb_team_q": 0.0,
+  "prev_played": 0.0,
+  "prev_listed": 0.0,
+  "eb_c0": 0.0,
+  "eb_c1": 0.0,
+  "eb_c2": 0.0,
+  "eb_c3": 0.0,
+  "eb_c4": 0.0,
+  "eb_c5": 0.0
+ },
+ "eb_max_abs_diff_rows_after": 0.6601991129857644
+}

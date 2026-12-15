@@ -1,0 +1,19 @@
+{
+ "n_late_obs_perturbed": 77397,
+ "months_checked": [
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12"
+ ],
+ "ridge_max_abs": 0.0,
+ "bpm_max_abs": 0.0,
+ "kalman_max_abs_months_le_M0": 0.1892940564045409,
+ "kalman_months": 99,
+ "kalman_max_abs_with_sigma2_held_equal": 0.0,
+ "sigma2_original_vs_perturbed": [
+  14308.190364908995,
+  14308.190364908995
+ ],
+ "perturbation_effective_month_after": 3.91987031364029
+}

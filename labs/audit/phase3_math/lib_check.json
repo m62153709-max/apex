@@ -1,0 +1,51 @@
+{
+ "local_level_loglik_filter_vs_dense": [
+  -748.8290482757204,
+  -748.8290482757217
+ ],
+ "mle": {
+  "q": 0.25575354502026654,
+  "r": 1.6587716610393821,
+  "loglik": -748.154608931855
+ },
+ "em": {
+  "q": 0.25575388711593977,
+  "r": 1.6587710368597797,
+  "loglik": -748.1546089318542
+ },
+ "em_monotone": true,
+ "full_cov_vs_dense_reference_maxabs": [
+  1.7763568394002505e-15,
+  1.4210854715202004e-14
+ ],
+ "diag_vs_exact_maxabs_mean_var": [
+  1.1778527100982377,
+  4.809109042107025
+ ],
+ "laplace_sd_numeric_vs_analytic": [
+  [
+   0.09207425725382679,
+   0.09207425725389586
+  ],
+  [
+   0.03160960416099123,
+   0.03162277660168379
+  ]
+ ],
+ "logistic_q_true_0.02_hat": 0.020133679840590373,
+ "gaussian_q_true_0.10_hat": 0.12178517614697383,
+ "gaussian_r_true_100_hat": 103.25086336030974,
+ "qr_coverage_10_50_90": [
+  0.0913,
+  0.4926,
+  0.89995
+ ],
+ "mixture_crps_K1_vs_closed_form_maxabs": 4.440892098500626e-16,
+ "crps_samples_vs_closed_form": 0.0074464714078742444,
+ "conformal_cov_after": [
+  0.1072,
+  0.514,
+  0.892
+ ],
+ "rolling_conformal_maxdiff_days_le_40": 0.0
+}

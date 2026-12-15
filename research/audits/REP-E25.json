@@ -1,0 +1,15 @@
+{
+ "id": "REP-E25",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report.",
+ "checks": [
+  "Lab module not rerun by the auditor (code review and rescoring only).",
+  "Own rescoring on test: primary-baseline -0.00302 [-0.00651,+0.00065], date-clustered p=0.11; Holm over the 34 batch-one primaries p=0.86 (week-clustered 0.71)."
+ ],
+ "issues": [
+  "The saved binary record's CI includes zero, yet its status was hardcoded Preliminary. The three-outcome result exists only in gelo.json."
+ ],
+ "note": "Downgraded.",
+ "audited_at": "2026-12-15"
+}

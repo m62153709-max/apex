@@ -1,0 +1,72 @@
+{
+ "agent": "apex-mathematics",
+ "phase": 3,
+ "run_command": "uv run python -m labs.mathematics.phase3.exp_dynamic atp",
+ "id": "MATH-E29",
+ "sport": "tennis",
+ "title": "Dynamic vs static strength, one framework: ATP match winner",
+ "hypothesis_ids": [
+  "MATH-H11"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "see labs.mathematics.phase3.data"
+  ],
+  "n_train": 46613,
+  "n_val": 8588,
+  "n_test": 8786,
+  "train_period": "2005-2020 (warm-up before)",
+  "val_period": "2021-2023",
+  "test_period": "2024-2026 (previously examined seasons)"
+ },
+ "models": {
+  "kf_dyn": {
+   "description": "random-walk rating Kalman filter, all 6 hyperparameters by type-II ML",
+   "params": {
+    "q": 0.004735897913566899,
+    "r": 1.0,
+    "hfa": 0.0,
+    "rho": 0.9672172960467468,
+    "tau": 0.04168439388395896,
+    "p0": 0.20020343690591627,
+    "nll": 33485.38874219343
+   },
+   "complexity": "medium"
+  },
+  "kf_seasonal": {
+   "description": "same filter with q=0 (static within season, pooled across seasons)",
+   "params": {
+    "q": 0.0,
+    "r": 1.0,
+    "hfa": 0.0,
+    "rho": 0.9881934201809922,
+    "tau": 0.15363577699488543,
+    "p0": 0.2393679831197081,
+    "nll": 33583.305335598765
+   },
+   "complexity": "low"
+  },
+  "elo": {
+   "description": "Elo with K, season carry, hfa, new-entrant boost c; log-likelihood tuned on the same window",
+   "params": {
+    "K": 0.13420902931276837,
+    "rho": 0.9611499224274876,
+    "hfa": -1.1665678348159915e-05,
+    "c": 0.9962995506378923,
+    "nll": 33486.54968678464
+   },
+   "complexity": "low"
+  }
+ },
+ "baseline": "elo",
+ "primary": "kf_dyn",
+ "status": "Rejected",
+ "n_variants_tried": 6,
+ "selection_data": "train seasons only for fit A; train+val for frozen fit B",
+ "min_effect": 0.001,
+ "interpretation": "Test log loss kf_dyn minus elo -0.0002 [-0.0007, +0.0003], minimum 0.001. Test means: kf_dyn 0.6325, kf_seasonal 0.6334, elo 0.6327",
+ "weaknesses": "Diagonal assumed-density filter ignores cross-covariance of ratings (full-covariance ablation in NBA summary); one global drift variance for all teams/players; no lineup/roster/injury information; tennis ratings are surface-blind; ties in NFL scored as margin 0; all test seasons previously examined.",
+ "next_action": "Frozen-spec proposal only if the auditor replicates; see report for cross-sport drift table.",
+ "saved_at": "2026-12-15T19:47:57.552600+00:00"
+}

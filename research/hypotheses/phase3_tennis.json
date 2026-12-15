@@ -1,0 +1,103 @@
+[
+ {
+  "id": "TEN-H20",
+  "title": "A Bayesian dynamic-ability filter (pooled surface offsets, per-player volatility, age drift, rust, retirement, rank entry prior, uncertainty-aware prediction) beats an equally tuned Elo stand-alone",
+  "sport": "tennis",
+  "mechanism": "Posterior variance carries information Elo discards; partial pooling handles sparse surface histories",
+  "literature": "Glicko/Glicko-2 (Glickman 1999, 2001); Kalman/TrueSkill-through-time (Dangauthier et al. 2007); Elo K tuning (REP-E24 audit)",
+  "data": "TennisMyLife ATP/WTA 2000-2026 (non-commercial); pre-2000 Sackmann archive mirror 1991-1999 (CC BY-NC-SA) as untouched holdout",
+  "method": "ADF-Kalman logistic filter vs tuned margin Elo, same search/window/budget, tau-calibrated",
+  "null": "No gain over equally tuned Elo / tuned logistic",
+  "confounders": "Test block previously seen (2024-2026); tournament-start dates; injuries unobserved; data-cutoff 2026-12-15",
+  "metrics": "winner log loss",
+  "min_effect": 0.002,
+  "replication": "ATP and WTA separately; older-era holdout 1996-1999; independent audit pending",
+  "status": "Preliminary",
+  "experiments": [
+   "TEN-E19",
+   "TEN-E20",
+   "TEN-E25",
+   "TEN-E26"
+  ],
+  "finding": "Stand-alone dynamic filter beats equally tuned Elo: test ATP -0.0038 [-0.0071,-0.0006] (p=0.021), WTA -0.0035 [-0.0062,-0.0008] (p=0.009); fail Holm over 10 primaries (adjusted 0.13 and 0.063). Older-era 1996-99 holdout (one look): ATP -0.0046 [-0.0070,-0.0022] (Holm-pass), WTA -0.0001 [-0.0024,+0.0022]. Seen test seasons; not validated."
+ },
+ {
+  "id": "TEN-H21",
+  "title": "Dynamic-ability features add to the tuned logistic (Phase I features + retuned Elo)",
+  "sport": "tennis",
+  "mechanism": "Uncertainty-adjusted ability and age/rust structure not in the logistic",
+  "literature": "Glicko/Glicko-2 (Glickman 1999, 2001); Kalman/TrueSkill-through-time (Dangauthier et al. 2007); Elo K tuning (REP-E24 audit)",
+  "data": "TennisMyLife ATP/WTA 2000-2026 (non-commercial); pre-2000 Sackmann archive mirror 1991-1999 (CC BY-NC-SA) as untouched holdout",
+  "method": "Chronological test, stack fit 2005-2023",
+  "null": "No gain over equally tuned Elo / tuned logistic",
+  "confounders": "Test block previously seen (2024-2026); tournament-start dates; injuries unobserved; data-cutoff 2026-12-15",
+  "metrics": "winner log loss",
+  "min_effect": 0.002,
+  "replication": "ATP and WTA separately; older-era holdout 1996-1999; independent audit pending",
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E17",
+   "TEN-E18"
+  ],
+  "finding": "Adding dynamic features to the tuned logistic: ATP -0.0007 [-0.0019,+0.0005], WTA -0.0007 [-0.0015,+0.0001]; below 0.002 minimum. vs Phase II strong logistic: ATP -0.0003, WTA -0.0015 [-0.0026,-0.0005]. Older era no-serve stack: ATP -0.0032, WTA -0.0019 (secondary)."
+ },
+ {
+  "id": "TEN-H22",
+  "title": "Anchoring the point-to-match chain to the dynamic-ability win probability improves total-games and set-score distributions over the best simple conditional baseline",
+  "sport": "tennis",
+  "mechanism": "Structure (Markov chain with integrated serve uncertainty) matters more for totals/sets than for winners",
+  "literature": "Glicko/Glicko-2 (Glickman 1999, 2001); Kalman/TrueSkill-through-time (Dangauthier et al. 2007); Elo K tuning (REP-E24 audit)",
+  "data": "TennisMyLife ATP/WTA 2000-2026 (non-commercial); pre-2000 Sackmann archive mirror 1991-1999 (CC BY-NC-SA) as untouched holdout",
+  "method": "Anchored chain vs best-of {Elo-closeness lookup, closeness x serve-level lookup, Phase II chain} chosen on validation",
+  "null": "No gain over equally tuned Elo / tuned logistic",
+  "confounders": "Test block previously seen (2024-2026); tournament-start dates; injuries unobserved; data-cutoff 2026-12-15",
+  "metrics": "games CRPS 0.03; set-score log score 0.005",
+  "min_effect": 0.03,
+  "replication": "ATP and WTA separately; older-era holdout 1996-1999; independent audit pending",
+  "status": "Rejected",
+  "experiments": [
+   "TEN-E21",
+   "TEN-E22",
+   "TEN-E23",
+   "TEN-E24"
+  ],
+  "finding": "Anchoring the chain to the dynamic probability vs best baseline (Phase II chain): games CRPS ATP -0.0034 [-0.0090,+0.0023], WTA -0.0040 [-0.0063,-0.0018] (minimum 0.03); set-score log score ATP +0.0007 [-0.0009,+0.0023], WTA -0.0017 [-0.0030,-0.0005] (minimum 0.005). The chain itself beats lookup baselines (cond2: ATP -0.0295 CRPS, WTA -0.0192), which is the Phase II result, not new."
+ },
+ {
+  "id": "TEN-H23",
+  "title": "Hierarchical pooling (rank entry prior, surface pooling) improves calibration for sparse-history players",
+  "sport": "tennis",
+  "mechanism": "Shrinkage toward population information where own history is short",
+  "literature": "Glicko/Glicko-2 (Glickman 1999, 2001); Kalman/TrueSkill-through-time (Dangauthier et al. 2007); Elo K tuning (REP-E24 audit)",
+  "data": "TennisMyLife ATP/WTA 2000-2026 (non-commercial); pre-2000 Sackmann archive mirror 1991-1999 (CC BY-NC-SA) as untouched holdout",
+  "method": "Calibration slope/ECE/log loss by min history length; beta and temperature calibration",
+  "null": "No gain over equally tuned Elo / tuned logistic",
+  "confounders": "Test block previously seen (2024-2026); tournament-start dates; injuries unobserved; data-cutoff 2026-12-15",
+  "metrics": "log loss by history bucket; calibration slope",
+  "min_effect": 0.005,
+  "replication": "ATP and WTA separately; older-era holdout 1996-1999; independent audit pending",
+  "status": "Inconclusive",
+  "experiments": [
+   "TEN-E17",
+   "TEN-E18"
+  ],
+  "finding": "Pooling did not measurably improve calibration for sparse histories: matches<10, ATP logit_dyn 0.5683 vs logit_e3 0.5653, WTA 0.5571 vs 0.5561; 10-30 matches WTA 0.6354 vs 0.6384, ATP equal. Stand-alone dyn_cal slope 0.77 (ATP) at <10 matches is over-confident. Beta/temperature recalibration changed log loss by <0.0005."
+ },
+ {
+  "id": "TEN-H24",
+  "title": "Each structural component (uncertainty-aware prediction, surface pooling, volatility, age drift, rust, retirement jump, rank prior, margin target, bo5 scale) contributes",
+  "sport": "tennis",
+  "mechanism": "Ablation",
+  "literature": "Glicko/Glicko-2 (Glickman 1999, 2001); Kalman/TrueSkill-through-time (Dangauthier et al. 2007); Elo K tuning (REP-E24 audit)",
+  "data": "TennisMyLife ATP/WTA 2000-2026 (non-commercial); pre-2000 Sackmann archive mirror 1991-1999 (CC BY-NC-SA) as untouched holdout",
+  "method": "Switch off one component, re-search 50 evaluations",
+  "null": "No gain over equally tuned Elo / tuned logistic",
+  "confounders": "Test block previously seen (2024-2026); tournament-start dates; injuries unobserved; data-cutoff 2026-12-15",
+  "metrics": "stand-alone log loss",
+  "min_effect": 0.001,
+  "replication": "ATP and WTA separately; older-era holdout 1996-1999; independent audit pending",
+  "status": "Proposed",
+  "experiments": [],
+  "finding": "Ablations not run (scope reduced). ATP volatility eta hit its search bound (-1.5) and qs=0, so those components may be inactive."
+ }
+]

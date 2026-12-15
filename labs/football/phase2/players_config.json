@@ -1,0 +1,141 @@
+{
+ "stats": {
+  "pass_yds": {
+   "baseline": {
+    "hl": 8,
+    "form": "share",
+    "k": 20,
+    "bypos": false,
+    "val_crps": 30.112107595372382
+   },
+   "depth": 3,
+   "val_crps": {
+    "baseline": 30.112107595372382,
+    "qgb": 29.887143662513477,
+    "mc": 29.774752923304742,
+    "blend": 29.57705077210673
+   },
+   "primary": "blend"
+  },
+  "rush_yds": {
+   "baseline": {
+    "hl": 2,
+    "form": "share",
+    "k": 20,
+    "bypos": true,
+    "val_crps": 8.836014517623692
+   },
+   "depth": 5,
+   "val_crps": {
+    "baseline": 8.836014517623692,
+    "qgb": 8.829412863576053,
+    "mc": 8.728813818750366,
+    "blend": 8.704791155979182
+   },
+   "primary": "blend"
+  },
+  "rec_yds": {
+   "baseline": {
+    "hl": 2,
+    "form": "share",
+    "k": 60,
+    "bypos": true,
+    "val_crps": 9.119012620390999
+   },
+   "depth": 5,
+   "val_crps": {
+    "baseline": 9.119012620390999,
+    "qgb": 9.11191427610135,
+    "mc": 8.97450030599959,
+    "blend": 8.98910671074413
+   },
+   "primary": "mc"
+  },
+  "rec": {
+   "baseline": {
+    "hl": 2,
+    "form": "share",
+    "k": 60,
+    "bypos": false,
+    "val_crps": 0.6905456623670064
+   },
+   "depth": 5,
+   "val_crps": {
+    "baseline": 0.6905456623670064,
+    "qgb": 0.6913479001433852,
+    "mc": 0.6787598036280909,
+    "blend": 0.682500440751057
+   },
+   "primary": "mc"
+  },
+  "targets": {
+   "baseline": {
+    "hl": 2,
+    "form": "share",
+    "k": 0,
+    "bypos": false,
+    "val_crps": 0.9116596090560698
+   },
+   "depth": 5,
+   "val_crps": {
+    "baseline": 0.9116596090560698,
+    "qgb": 0.9057972219112359,
+    "mc": 0.8961128074131727,
+    "blend": 0.8967443725387355
+   },
+   "primary": "mc"
+  },
+  "carries": {
+   "baseline": {
+    "hl": 2,
+    "form": "share",
+    "k": 0,
+    "bypos": true,
+    "val_crps": 1.5201422334428512
+   },
+   "depth": 5,
+   "val_crps": {
+    "baseline": 1.5201422334428512,
+    "qgb": 1.5063748577254863,
+    "mc": 1.5327196212519727,
+    "blend": 1.4982061159398783
+   },
+   "primary": "blend"
+  },
+  "pass_att": {
+   "baseline": {
+    "hl": 8,
+    "form": "raw",
+    "k": 0,
+    "bypos": false,
+    "val_crps": 3.446780222060998
+   },
+   "depth": 3,
+   "val_crps": {
+    "baseline": 3.446780222060998,
+    "qgb": 3.404654563533666,
+    "mc": 3.410133272058824,
+    "blend": 3.3980116152825457
+   },
+   "primary": "blend"
+  },
+  "snaps": {
+   "baseline": {
+    "hl": 2,
+    "form": "share",
+    "k": 0,
+    "bypos": true,
+    "val_crps": 4.713031199612359
+   },
+   "depth": 5,
+   "val_crps": {
+    "baseline": 4.713031199612359,
+    "qgb": 4.589519688961703,
+    "mc": 5.061717961020861,
+    "blend": 4.673437039684351
+   },
+   "primary": "qgb"
+  }
+ },
+ "rho": 0.41072799623488
+}

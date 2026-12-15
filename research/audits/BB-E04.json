@@ -1,0 +1,17 @@
+{
+ "id": "BB-E04",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; full basketball pipeline rerun from raw; future-perturbation tests on ratings, schedule and availability features (no earlier row changed).",
+ "checks": [
+  "Lab run_command rerun in an isolated copy of the repo: test/val predictions identical (max absolute difference 0).",
+  "Own rescoring: primary-baseline -0.11271 [-0.12210,-0.10352], p=4e-123, Holm-adjusted p=1.5e-121 (week-clustered 1.2e-40), BH q=7.6e-122, over 38 primary tests.",
+  "Seasons better than baseline: 5/5; pre-registered minimum 0.05 met.",
+  "Own reimplementation: points CRPS -0.082 [-0.089,-0.075] vs season average, all 5 seasons."
+ ],
+ "issues": [
+  "Population conditioned on the player appearing (minutes>0), which is not knowable pre-game."
+ ],
+ "note": "Robust conditional-on-appearance result; not a deployable pre-game forecast, so not Validated.",
+ "audited_at": "2026-12-13"
+}

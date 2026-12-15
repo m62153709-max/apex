@@ -1,0 +1,20 @@
+{
+ "id": "MATH-E14",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review: members chosen by the stated rule, joined on event_id, y/split checked, weights fitted on val only.",
+ "checks": [
+  "Lab modules rerun in an isolated copy: predictions max absolute difference 0.0e+00, status unchanged.",
+  "Own rescoring: primary-baseline -0.00143 [-0.00245,-0.00039], p=0.0066; Holm over 24 MATH p=0.14, over all 62 primary tests p=0.21 (week-clustered 0.29), BH q(62)=0.013.",
+  "Pre-registered decision rule reapplied: Inconclusive (matches author). Seasons better 3/3; minimum 0.002 NOT met.",
+  "labs/audit/phase2/math_ensemble.py (own optimiser): pool vs primary -0.00143 [-0.00245,-0.00039], max probability difference from the lab 6.7e-05; walk-forward weights -0.00128 [-0.00241,-0.00015]; equal weights +0.00635 [+0.00305,+0.00969]."
+ ],
+ "issues": [
+  "Below the pre-registered 0.002 threshold.",
+  "Fails Holm over the 24 MATH and over all 62 primary tests.",
+  "Weights learned on train-only member fits are applied to members refitted on train+validation.",
+  "Against the Platt-recalibrated primary the ATP gain is -0.00067 [-0.00144,+0.00013] (CI includes 0): about half of it is calibration."
+ ],
+ "note": "Point estimate reproduced; too small for the pre-registered claim.",
+ "audited_at": "2026-12-14"
+}

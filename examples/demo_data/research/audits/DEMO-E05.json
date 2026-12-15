@@ -1,0 +1,15 @@
+{
+ "audited_at": "2026-12-01",
+ "checks": [
+  "Synthetic placeholder check 1",
+  "Synthetic placeholder check 2"
+ ],
+ "id": "DEMO-E05",
+ "issues": [
+  "Synthetic data."
+ ],
+ "method": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: no real audit was performed.",
+ "note": "Demonstration audit record.",
+ "replicated": false,
+ "status": "Inconclusive"
+}

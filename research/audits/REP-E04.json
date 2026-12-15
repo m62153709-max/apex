@@ -1,0 +1,15 @@
+{
+ "id": "REP-E04",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Code review; rerun of the lab module; source re-read where stated in the audit report.",
+ "checks": [
+  "Lab module rerun in an isolated copy: predictions max absolute difference 0.0e+00.",
+  "Own rescoring on test: primary-baseline +0.00194 [-0.00996,+0.01338], date-clustered p=0.74; Holm over the 34 batch-one primaries p=1 (week-clustered 1)."
+ ],
+ "issues": [
+  "CI includes zero."
+ ],
+ "note": "Confirmed.",
+ "audited_at": "2026-12-15"
+}

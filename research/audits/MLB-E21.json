@@ -1,0 +1,20 @@
+{
+ "id": "MLB-E21",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Code review; independent rescoring from saved predictions; pytest of tests/test_mlb_suspended.py (3 pass); suspended-gid check of saved predictions; Phase II vs corrected prediction comparison; MLB-E25 filter future-perturbation test (mlb_dyn_leak.py, filter re-run); log5 recalibration baseline. The Phase II pipelines on corrected tables (E20-E24) and the MLB-E25 fixed-effect fits were not rerun.",
+ "checks": [
+  "Own rescoring (own scorer, corrected quantile-level weights where quantile), n=548640: multinom minus log5 -0.00225 [-0.00248,-0.00203] (day-clustered); CIs by cluster: day -0.00248..-0.00203, week -0.00256..-0.00196, game -0.00247..-0.00202; widest [-0.00256,-0.00196].",
+  "By season: 2024 -0.00248, 2025 -0.00204, 2026 -0.00225.",
+  "Holm within MLB (widest-cluster p 0.0005): adjusted 0.0025.",
+  "Phase II vs corrected predictions on common test events (mlb_compare.json): all rows' probabilities differ slightly (models are refitted on the shortened tables; mean abs change 1e-4..1e-3, 0.017 for the Monte-Carlo simulation pmf), no test event of any suspended gid remains in any E20-E25 file (36 suspended gids, 0 rows).",
+  "tests/test_mlb_suspended.py: 3 passed in 12 s (corrected tables contain no suspended gid; scrambling every outcome with true date after the cut leaves earlier workload/participation features byte-identical; the uncorrected pipeline does change, so the test has power).",
+  "Corrected-table delta matches the Phase II value for E15 to within 0.0004 (Phase II audit status Replicated)."
+ ],
+ "issues": [
+  "Test seasons 2024-26 seen in Phase I/II.",
+  "Matchup is known at the start of the PA: not a pre-game forecast; gain over tuned log5 is 0.16% of the log score."
+ ],
+ "note": "Phase II result reproduces on the corrected tables; the suspended-game defect does not matter for these results.",
+ "audited_at": "2026-12-15"
+}
