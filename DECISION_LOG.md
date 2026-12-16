@@ -14,3 +14,6 @@
 - 2026-12-15: apex/prospective.py now scores tennis total games; 31 archive snapshots adopted into data manifests.
 - 2026-12-15: installed LaunchAgent local.apex.daily (ops/schedule.py) as the Phase II brief asked; uninstall with `uv run python ops/schedule.py uninstall`.
 - 2026-12-15: Monid: $0 endpoints only; $1 balance unspent; reporter-post trial (~$3-15) NOT authorised, awaits founder.
+
+## 2026-12-16 Strategic pivot to a single primary sport
+Founder directed single-sport specialisation. Decision: NBA primary with a data gate (deadline 2027-01-15), NFL fallback; tennis and NCAAM paused via ops/focus.json; nothing deleted; no spending. See research/STRATEGY_PIVOT.md.

@@ -199,6 +199,26 @@ Each record carries the ledger's required keys: `event_id`, `sport`, `event_star
 The intelligence lab's plugin is an archive only: its `forecasts()` snapshots public pre-game information and returns an
 empty list.
 
+### Strategic focus (`ops/focus.json`)
+
+`ops/focus.json` holds the strategic focus decided on 2026-12-16: primary sport (NBA), fallback (NFL), a data gate with a deadline (2027-01-15), `paused_labs` and `passive_labs`. `apex.daily.plugins()` returns the lab plugins that are not paused; paused labs keep their code, data, research and ledger history. The rationale is in [STRATEGY.md](STRATEGY.md); the NBA component design is in [NBA_ARCHITECTURE.md](NBA_ARCHITECTURE.md).
+
+### NBA live layer
+
+With ESPN paused, the basketball plugin's `forecasts()` and `outcomes()` delegate to `labs/basketball/prospective_live.py` (the earlier ESPN bodies are kept for rollback). `labs/basketball/phase4/live.py` builds the same frames as the audited Phase II data code without ESPN calls: the cached release schedule, the archived expected-lineups files, the official injury-report PDFs, and at most three requests per run to a free partial score source (not fed into the models). It annotates every record with a data-staleness statement, logs coverage, and refuses to forecast once results are more than 10 days old. `outcomes()` returns nothing unless a licensed box-score source is configured, so player outcomes stay pending. The model code is imported unchanged, so model versions (`nba-v2.1`, `nba-v3.0-pplay-shadow`) and ledger keys are unchanged. The independent auditor approved the wiring (not any model) with conditions (`research/audits/AUDIT_PHASE4_NBA_LIVE.md`).
+
+### Daily NBA research report
+
+`ops/daily_report.py` reads the ledger, the exported prospective and health files and the audit records, applies conservative selection gates, and writes `artifacts/export/daily_report.json` and `research/daily/YYYY-MM-DD.md`; the dashboard page `/daily` renders it. It never writes the ledger and never runs the cycle. See [PROSPECTIVE.md](PROSPECTIVE.md) section 10.
+
+### Weather archive
+
+`ops/weather_archive.py` (LaunchAgent `local.apex.weather`, every three hours) archives Open-Meteo weather *forecasts* for upcoming NFL games at fixed lead times, so the forecast available before kick-off can later be tested rather than the observed weather. It makes no requests when no game is inside a lead-time window.
+
+### Source policy and paused sources
+
+`apex.data.fetch` checks every URL against `ops/source_policy.json` before any request. Hosts under `paused_hosts` (currently `espn.com` and `espncdn.com`) raise `SourcePaused`; cached files stay readable, and `apex.daily` marks the affected plugin `paused` instead of failing. This is why ESPN-dependent plugins (NBA, NCAAM and tennis scoreboards and reconciliation) do nothing until replaced by cleared sources; ESPN-free collectors live under `labs/*/phase4/sources/`. See [DATA_SOURCES.md](../DATA_SOURCES.md).
+
 ## 6. Resource management (`apex.resources`)
 
 Research jobs share one machine (the project was developed on 8 cores and 16 GB, with about nine agents at once).
@@ -215,6 +235,7 @@ uv run python -m apex.resources run [--slots N] [--name NAME] -- <command ...>
   `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` and `VECLIB_MAXIMUM_THREADS` to 2 if unset.
 - `status` reports cores, one-minute load, free disk space, slot occupancy and thread caps.
 - Lightweight work (documentation, audits that only rescore saved predictions) needs no slot.
+- The Phase IV audits ran their heavy refits this way, with a job name (for example `audit-nfl4`, `audit-nba4`) and one worker thread.
 
 ## 7. The web terminal (`web/`)
 

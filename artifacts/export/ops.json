@@ -1,14 +1,15 @@
 {
- "started": "2026-12-15T20:01:14.130962+00:00",
- "finished": "2026-12-15T23:05:47.478956+00:00",
- "ledger_records": 1178,
+ "started": "2026-12-16T16:00:06.509535+00:00",
+ "finished": "2026-12-16T16:01:09.672910+00:00",
+ "ledger_records": 1885,
  "labs": {
   "basketball": {
-   "new": 60,
-   "refused": 2,
-   "offered": 296,
+   "new": 0,
+   "refused": 0,
+   "offered": 0,
    "outcomes": 0,
-   "errors": []
+   "errors": [],
+   "paused": "apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md)."
   },
   "football": {
    "new": 0,
@@ -29,7 +30,12 @@
    "refused": 0,
    "offered": 0,
    "outcomes": 0,
-   "errors": []
+   "errors": [],
+   "paused": "apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md)."
+  },
+  "reconcile": {
+   "errors": [],
+   "paused": "SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md)."
   }
  }
 }

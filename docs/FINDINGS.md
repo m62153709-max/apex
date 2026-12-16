@@ -1,6 +1,6 @@
 # Findings: what held up, what did not, and why
 
-This is the honest summary of what three phases of experiments established. Everything is retrospective (previously examined seasons)
+This is the honest summary of what four phases of experiments established (Phase IV, the NFL and NBA player work, is in section 3b; its MLB and tennis part is not yet audited). Everything is retrospective (previously examined seasons)
 unless stated; nothing is prospectively validated; nothing here is betting advice and nothing claims profitability. Numbers are
 loss differences, "challenger minus baseline", so negative favours the challenger, and all are taken from the independent audit
 reports in `research/audits/` (the auditor's own rescoring, widest-cluster interval). Counts of experiments by phase and status
@@ -60,6 +60,44 @@ scored no better than a coin flip, so "NegBin beats Poisson" was calibration, no
 | TEN-E17, E18 | dynamic-ability features added to the tuned logistic | $-0.0007$ [$-0.0020$, $+0.0006$] / [$-0.0016$, $+0.0001$] | Rejected |
 | TEN-E19, E20 | stand-alone dynamic filter vs converged Elo | $-0.0039$ / $-0.0035$, Holm over 10 gives 0.20 / 0.13 | Inconclusive |
 | TEN-E21..E24 | dynamic-anchored point chain: totals, set scores | gains of 0.003 to 0.004 CRPS (min 0.03) and 0.0017 log score (min 0.005) | Rejected |
+
+## 3b. Phase IV (2026-12-16): NFL and NBA player work
+
+Audited by the independent auditor (`research/audits/AUDIT_PHASE4_NFL.md`, `AUDIT_PHASE4_NBA_PLAYER.md`). Verdicts counted from `research/audits/*.json`: 20 experiments,
+**0 Validated, 5 Replicated, 8 Inconclusive, 7 Rejected** (NFL-E40 and E42 to E53: 2 Replicated, 5 Inconclusive, 6 Rejected; BB-E59 to E65: 3 Replicated, 3 Inconclusive, 1 Rejected).
+All test seasons are seen, so Replicated is the ceiling. Several author statuses were changed by the audit (BB-E62 to Rejected, NFL-E47 from Preliminary to Inconclusive, BB-E63 from Preliminary to Inconclusive).
+
+| ID | Claim | Audit result | Status |
+|---|---|---|---|
+| NFL-E42 to E48 | structural workload simulator vs an equal-information context baseline (targets, receptions, receiving and rushing yards, carries, pass attempts, passing yards) | structural minus baseline +0.003 to +0.113 CRPS (worse or equal) on six of seven; widest intervals exclude 0 only for receiving and rushing yards (adverse) | E42 to E46, E48 Rejected; E47 (pass attempts, $-0.0835$) Inconclusive: Holm 0.054 over the 21 registered primaries, and the Phase II model is still better |
+| NFL-E49, E50 | context baseline vs Phase III tuned; opponent adjustment | $-0.39\%$ (minimum 1%); $-0.07\%$ (minimum 0.5%) | Inconclusive |
+| NFL-E51 | simulator joint vs copula | $-0.0012$ nats (minimum 0.003) | Inconclusive |
+| NFL-E52 | Gaussian copula vs independence for within-game pairs | $-0.306$ nats pooled; 2008-11 out-of-era look replicates 4 of 5 pair types, **targets x receptions does not** | Replicated, scoped to those four pair types |
+| NFL-E53 | key-number reweight of the margin pmf, 2000-02 | $-0.1667$ [$-0.2044$, $-0.1286$] vs the Gaussian, 3 of 3 seasons; win probability unchanged ($+0.0002$) | Replicated as a **recalibration**, not a better game model |
+| NFL-E40 | season win totals | not a pre-season forecast (later-game probabilities condition on realised results) | Inconclusive |
+| BB-E59 | NBA participation ablation (drop-one log loss, 104,086 test rows) | own report status $+0.1434$ [0.135, 0.151]; role history $+0.0049$; teammate vacated minutes $+0.0028$; empirical Bayes $+0.0018$; rest $+0.0016$ | Replicated |
+| BB-E60 | NBA minutes ablation (conditional CRPS 3.098) | role history $+0.125$; teammate vacated minutes $+0.100$; own status $+0.001$ (interval includes 0) | Replicated |
+| BB-E65 | report-horizon curve | difference vs one hour before tip: $+0.021$ (3 h), $+0.043$ (6 h), $+0.078$ (12 h), $+0.087$ (24 h), $+0.151$ (no report); no prospective evidence ($n = 0$) | Replicated (retrospective) |
+| BB-E61 | 3PA grid repair | identical predictions | Inconclusive |
+| BB-E62 | opponent defence adjustment for player stats | best $-0.061\%$ against a 0.5% minimum; position x role worse | Rejected |
+| BB-E63 | additive quantile regression / GAM | points $-1.36\%$ CRPS (survives a fair baseline, $-1.37\%$ with integer quantiles); the claimed 3PM gain ($-1.11\%$) is an artefact of a handicapped baseline and is $+1.5\%$ to $+3.0\%$ worse against a fair one; rebounds and assists nothing | Inconclusive |
+| BB-E64 | copula and structural pts = pts3 + 3 x 3PM, energy score | pooled $-0.69\%$; the gain is the structure (a copula adds nothing on top); PRA CRPS $-0.012$ against a 0.03 minimum | Inconclusive |
+
+What Phase IV adds to the picture:
+
+1. **The information-quality ladder is steep at the top and flat below it.** Own report status accounts for 94 to 95% of the recoverable participation information; every other source is a few thousandths. The auditor's shuffle ablation shows that
+   removal numbers measure *unique incremental value*, and that the fitted model relies on role history about eight times more than the removal figure suggests (redundancy with other features).
+2. **Report timing matters.** The value of the report decays by about half before six hours out (BB-E65), so forecasts must be issued and calibrated by horizon. Limits the auditor noted: the row population is fixed to the one-hour report, and the 2019-21 training seasons had far fewer early reports.
+3. **The NFL structural simulator did not beat a strong baseline given the same information**, repeating the Phase III result. Caveat stated by the auditor: the baseline had about 1,180 tuning evaluations and the simulator 2, so this is a conservative test of the simulator, not a proof that the class is worse.
+4. **Dependence is real but small in score terms.** NFL within-game copulas help a lot against independence for mechanically linked pairs (a strawman comparator for same-player pairs); in the NBA the pts-3PM correlation (about 0.65) is captured by the scoring identity, with an energy-score gain of about 0.7%.
+5. **A fair baseline decides the answer again**: the BB-E63 three-pointer claim disappeared when the quantile baseline used pinball-optimal integer quantiles.
+
+### MLB event-level simulator and tennis filter ablations (not yet audited)
+
+`research/reports/mlb_tennis_phase4.md`; **statuses below are the authors' and have not been independently audited**; test seasons are seen.
+- MLB-E26 to E29 (event-level simulator of plate appearances, base-out transitions, starter exit and bullpen): win log loss 0.68044 for the full simulator versus 0.67895 for the Phase II logistic with the announced starter (simulator minus baseline $+0.0020$, interval includes 0); statuses Rejected (win, extra innings) and Inconclusive (totals, margin). A 1990s team-level check found the inning simulator worse than a negative binomial of the same mean on total runs.
+  Knowing starter and lineup is worth about 0.002 log loss per game.
+- TEN-E27 (ATP), TEN-E28 (WTA): dynamic filter ablations. Removing time evolution costs about 0.014 to 0.017 log loss and removing the hierarchy about 0.005 to 0.006 (both Holm 0.005); surface offsets add 0.002 to 0.003; uncertainty inflation adds nothing. The full filter beats the strongest Elo by 0.0035 to 0.0039, with Holm-adjusted $p$ of 0.13 and 0.08: Inconclusive for both tours.
 
 ## 4. What worked
 
@@ -133,6 +171,6 @@ mathematical structure were mostly too small to detect or confirm.
 
 ## 7. What this implies for next work
 
-See the README roadmap. In short: let the ledger accumulate before rating any model; build future models against absence-aware,
+See the README roadmap and [STRATEGY.md](STRATEGY.md): the project now concentrates on NBA participation and minutes, where the effects are largest and can be resolved prospectively. In short: let the ledger accumulate before rating any model; build future models against absence-aware,
 equal-effort baselines; prefer targets with larger effect-to-noise ratios (participation, minutes, workload, quantile targets),
 where prospective confirmation is feasible; and treat small win-probability gains as unconfirmable without many seasons.

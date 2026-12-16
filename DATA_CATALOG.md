@@ -16,31 +16,34 @@ Per-file URL, SHA-256 and fetch time: `data/manifests/*.jsonl`. Raw files are no
 | mlb | sportsdataverse-data mlb_statcast (Baseball Savant) | 12 | 1071.4 | Public GitHub release asset of sportsdataverse-data; underlying data MLB Advanced Media (terms apply) |
 | nba | APEX archive collector | 12 | 2.7 | see research/reports/intelligence_phase2.md data-terms notes |
 | nba | ESPN public game summary | 18 | 8.1 | ESPN public scoreboard JSON; terms of use apply; facts only (schedule, scores); not redistributed |
-| nba | ESPN public scoreboard | 286 | 33.6 | ESPN public scoreboard JSON; terms of use apply; facts only (schedule, scores); not redistributed |
+| nba | ESPN public scoreboard | 324 | 38.3 | ESPN public scoreboard JSON; terms of use apply; facts only (schedule, scores); not redistributed |
 | nba | NBA official injury report | 1 | 0.1 | NBA.com terms of use; research only |
-| nba | NBA official injury report (public PDF) | 16 | 1.5 | NBA.com terms apply; facts only; not redistributed |
+| nba | NBA official injury report (public PDF) | 20 | 1.9 | NBA.com terms apply; facts only; not redistributed |
+| nba | TheSportsDB eventsday | 11 | 0.0 | TheSportsDB free API (docs_terms_of_use.php): official endpoints, local storage allowed, non-commercial research; attribution welcome |
 | nba | bluesky public AppView | 4 | 0.9 | Bluesky/AT Protocol open public API |
-| nba | espn | 115 | 27.6 | ESPN public JSON; Disney terms of use |
-| nba | nba.com | 19 | 1.2 | NBA.com terms (non-commercial, no gambling use) |
+| nba | espn | 137 | 33.0 | ESPN public JSON; Disney terms of use |
+| nba | nba.com | 27 | 1.7 | NBA.com terms (non-commercial, no gambling use) |
 | nba | sportsdataverse | 40 | 15.0 | sportsdataverse-data release (repository terms; upstream NBA official injury report PDFs) |
-| nba | sportsdataverse-data (official NBA injury reports) | 23 | 8.3 | CC-BY-4.0 (sportsdataverse-data); upstream NBA official injury report |
+| nba | sportsdataverse-data (official NBA injury reports) | 27 | 9.3 | CC-BY-4.0 (sportsdataverse-data); upstream NBA official injury report |
 | nba | sportsdataverse-data espn_nba_pbp (ESPN-derived play by play) | 17 | 427.3 | CC-BY-4.0 (sportsdataverse-data repository licence); underlying facts from ESPN |
 | nba | sportsdataverse-data releases (ESPN-derived box scores/schedules) | 76 | 23.1 | CC-BY-4.0 (sportsdataverse-data repository licence); underlying facts from ESPN |
-| ncaam | ESPN public scoreboard | 277 | 216.7 | ESPN public scoreboard JSON; terms of use apply; facts only (schedule, scores); not redistributed |
+| ncaam | ESPN public scoreboard | 316 | 248.1 | ESPN terms of use; facts only; not redistributed |
 | ncaam | sportsdataverse-data releases (ESPN-derived box scores/schedules) | 67 | 92.2 | CC-BY-4.0 (sportsdataverse-data repository licence); underlying facts from ESPN |
 | nfl | APEX archive collector | 15 | 11.7 | see research/reports/intelligence_phase2.md data-terms notes |
-| nfl | espn | 98 | 117.3 | ESPN public JSON; Disney terms of use |
-| nfl | nflverse | 69 | 67.9 | nflverse (CC-BY 4.0) |
-| nfl | nflverse-data injuries (refresh) | 7 | 0.6 | CC-BY-4.0 (nflverse-data) |
+| nfl | Open-Meteo forecast API | 22 | 0.5 | CC-BY-4.0 (Open-Meteo.com); non-commercial free API |
+| nfl | espn | 136 | 143.1 | ESPN public JSON; Disney terms of use |
+| nfl | nflverse | 77 | 77.0 | nflverse (CC-BY 4.0) |
+| nfl | nflverse-data | 6 | 11.2 | CC-BY-4.0 (nflverse-data); upstream NFL terms unverified; attribute nflverse |
+| nfl | nflverse-data injuries (refresh) | 11 | 0.9 | CC-BY-4.0 (nflverse-data) |
 | nfl | nflverse-data pbp | 21 | 441.6 | CC-BY-4.0 (nflverse-data) |
-| nfl | nflverse-data pbp (refresh) | 7 | 115.5 | CC-BY-4.0 (nflverse-data) |
+| nfl | nflverse-data pbp (refresh) | 11 | 181.7 | CC-BY-4.0 (nflverse-data) |
 | nfl | nflverse-data schedules | 2 | 4.4 | CC-BY-4.0 (nflverse-data) |
-| nfl | nflverse-data schedules (refresh) | 7 | 15.4 | CC-BY-4.0 (nflverse-data) |
-| nfl | nflverse-data snap_counts (refresh) | 6 | 2.7 | CC-BY-4.0 (nflverse-data) |
+| nfl | nflverse-data schedules (refresh) | 11 | 24.1 | CC-BY-4.0 (nflverse-data) |
+| nfl | nflverse-data snap_counts (refresh) | 10 | 4.6 | CC-BY-4.0 (nflverse-data) |
 | nfl | nflverse-data stats_player | 21 | 16.5 | CC-BY-4.0 (nflverse-data) |
-| nfl | nflverse-data stats_player (refresh) | 7 | 4.7 | CC-BY-4.0 (nflverse-data) |
+| nfl | nflverse-data stats_player (refresh) | 11 | 7.4 | CC-BY-4.0 (nflverse-data) |
 | nfl | nflverse/nfldata | 1 | 2.2 | nflverse (CC-BY 4.0) |
-| nfl | open-meteo | 1081 | 9.6 | CC-BY 4.0; free tier non-commercial |
+| nfl | open-meteo | 1124 | 10.1 | CC-BY 4.0; free tier non-commercial |
 | soccer | football-data.co.uk English leagues | 88 | 16.0 | football-data.co.uk free download; no explicit licence, research use only |
 | soccer | football-data.co.uk Premier League | 17 | 2.3 | football-data.co.uk free download; no explicit licence, research use only |
 | tennis | APEX archive collector | 4 | 1.2 | see research/reports/intelligence_phase2.md data-terms notes |
@@ -48,14 +51,14 @@ Per-file URL, SHA-256 and fetch time: `data/manifests/*.jsonl`. Raw files are no
 | tennis | Aneeshers/tennis-sackmann-archive mirror (pre-2000, Phase III holdout) | 18 | 11.3 | CC BY-NC-SA 4.0 (attribution Jeff Sackmann / Tennis Abstract; non-commercial) |
 | tennis | Aneeshers/tennis-sackmann-archive mirror of Sackmann tennis_atp | 36 | 23.0 | CC BY-NC-SA 4.0 (attribution Jeff Sackmann / Tennis Abstract; non-commercial) |
 | tennis | Aneeshers/tennis-sackmann-archive mirror of Sackmann tennis_wta | 36 | 19.1 | CC BY-NC-SA 4.0 (attribution Jeff Sackmann / Tennis Abstract; non-commercial) |
-| tennis | ESPN public scoreboard | 13 | 0.5 | ESPN terms of use; facts only; not redistributed |
+| tennis | ESPN public scoreboard | 19 | 0.7 | ESPN terms of use; facts only; not redistributed |
 | tennis | JeffSackmann/tennis_MatchChartingProject | 8 | 202.7 | CC BY-NC-SA 4.0 (attribution Jeff Sackmann / Tennis Abstract; non-commercial) |
 | tennis | Tennismylife/TML-Database | 13 | 6.5 | TennisMyLife public terms: personal, educational, non-commercial research use only; no commercial use or raw redistribution |
 | tennis | ppaulojr/tennis_wta (2015 fork of Sackmann tennis_wta) | 3 | 1.6 | CC BY-NC-SA 4.0 (attribution Jeff Sackmann / Tennis Abstract; non-commercial) |
 | tennis | stats.tennismylife.org | 2 | 0.0 | TennisMyLife public terms: personal, educational, non-commercial research use only; no commercial use or raw redistribution |
 | tennis | stats.tennismylife.org (ATP) | 27 | 16.8 | TennisMyLife public terms: personal, educational, non-commercial research use only; no commercial use or raw redistribution |
 | tennis | stats.tennismylife.org (WTA) | 27 | 14.4 | TennisMyLife public terms: personal, educational, non-commercial research use only; no commercial use or raw redistribution |
-| tennis | stats.tennismylife.org (refresh) | 8 | 4.4 | TennisMyLife public terms: personal, educational, non-commercial research use only; no commercial use or raw redistribution |
+| tennis | stats.tennismylife.org (refresh) | 10 | 5.5 | TennisMyLife public terms: personal, educational, non-commercial research use only; no commercial use or raw redistribution |
 
 ## Datasets, rows and limitations (as exported by each lab)
 

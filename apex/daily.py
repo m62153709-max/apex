@@ -17,8 +17,19 @@ def horizon(start: str, now: datetime) -> str:
     h = (datetime.fromisoformat(start.replace("Z", "+00:00")) - now).total_seconds() / 3600
     return "T-6h" if h <= 6 else "T-24h" if h <= 24 else "T-7d" if h <= 168 else "early"
 
+def focus() -> dict:
+    f = ROOT / "ops" / "focus.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def paused_labs() -> dict:
+    return focus().get("paused_labs", {})
+
+
 def plugins():
-    return sorted(p.parent.name for p in (ROOT / "labs").glob("*/prospective.py"))
+    """Active lab plugins: those not paused by the strategic focus (ops/focus.json); paused labs keep code and records."""
+    paused = paused_labs()
+    return sorted(p.parent.name for p in (ROOT / "labs").glob("*/prospective.py") if p.parent.name not in paused)
 
 def _child(lab, what, out, pending):
     mod = importlib.import_module(f"labs.{lab}.prospective")
@@ -56,12 +67,16 @@ def main():
             items = [{"kind": "game", **f, "horizon": horizon(f["event_start"], now)} for f in items]
             _, st["new"], st["refused"] = ledger.record_many(items)
             st["offered"] = len(items)
-        except Exception:
-            st["errors"].append(traceback.format_exc()[-1500:])
+        except Exception as ex:
+            if "SourcePaused" in str(ex) or "LiveLayerTooStale" in str(ex):   # a paused source is a policy state, not a failure
+                st["paused"] = str(ex).strip().splitlines()[-1][:300]
+            else:
+                st["errors"].append(traceback.format_exc()[-1500:])
     try:
         reconcile.main()
-    except Exception:
-        status["reconcile"] = {"errors": [traceback.format_exc()[-1500:]]}
+    except Exception as ex:
+        status["reconcile"] = ({"errors": [], "paused": str(ex)[:300]} if "SourcePaused" in str(ex)
+                               else {"errors": [traceback.format_exc()[-1500:]]})
     done = {o["event_id"] for o in ledger.outcomes()}
     cutoff = datetime.now(timezone.utc) - timedelta(hours=4)
     due = [f for f in ledger.forecasts() if f["event_id"] not in done  # anything apex.reconcile does not cover
@@ -72,8 +87,11 @@ def main():
         if mine:
             try:
                 status[lab]["outcomes"] = ledger.record_outcomes([tuple(x) for x in run_plugin(lab, "outcomes", mine)])
-            except Exception:
-                status[lab]["errors"].append(traceback.format_exc()[-1500:])
+            except Exception as ex:
+                if "SourcePaused" in str(ex):
+                    status[lab]["paused"] = str(ex).strip().splitlines()[-1][:300]
+                else:
+                    status[lab]["errors"].append(traceback.format_exc()[-1500:])
     ledger.anchor()
     prospective.main()
     EXPORT.mkdir(parents=True, exist_ok=True)

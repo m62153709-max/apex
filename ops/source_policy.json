@@ -1,0 +1,7 @@
+{
+ "_comment": "Hosts APEX must not contact automatically. Enforced centrally in apex.data.fetch (cached files stay readable). Remove a host only on explicit founder approval.",
+ "paused_hosts": {
+  "espn.com": "Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).",
+  "espncdn.com": "Same as espn.com."
+ }
+}

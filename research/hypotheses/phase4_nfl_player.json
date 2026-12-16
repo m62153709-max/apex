@@ -1,0 +1,110 @@
+[
+ {
+  "id": "NFL-H40",
+  "title": "With the same game-context inputs and equal tuning, the structural workload simulator still beats a simple tuned baseline (the Phase III shortfall was an information artefact)",
+  "sport": "nfl",
+  "mechanism": "Phase III baselines lacked Elo margin, totals, weather, QB change, status/role; the simulator had them",
+  "literature": "No citation verified by this agent.",
+  "data": "nflverse stats_player/snap_counts/injuries/pbp/schedules 2012-2026",
+  "method": "context Poisson team volume + ridge-Poisson multiplicative corrector, tuned on 2018-21; frozen; structural sim_final compared on 2022-26 (L0)",
+  "null": "structural minus ctx CRPS >= 0",
+  "confounders": "seen seasons; observed weather; QB identity from pre-game table",
+  "metrics": "quantile CRPS conditional on playing; Holm over 7 stats",
+  "min_effect": "-1% of ctx CRPS",
+  "replication": "Independent audit; prospective ledger (not proposed).",
+  "status": "Rejected",
+  "experiments": [
+   "NFL-E42",
+   "NFL-E43",
+   "NFL-E44",
+   "NFL-E45",
+   "NFL-E46",
+   "NFL-E47",
+   "NFL-E48",
+   "NFL-E49"
+  ],
+  "finding": "Information parity removes the simulator advantage on 6 of 7 stats (structural worse by 0.3-1.4% for receiving/rushing yards and carries, equal for targets/receptions/pass yards). Pass attempts remains better than both tuned and ctx baselines (-1.7% vs ctx, Holm 0.002) but Phase II blend is still better.",
+  "phase": 4
+ },
+ {
+  "id": "NFL-H41",
+  "title": "Opponent defence-vs-position factors with shrinkage improve player forecasts over the unadjusted context-aware baseline",
+  "sport": "nfl",
+  "mechanism": "Defences differ in allowed target share, yards per target, completion, yards per carry; shrinkage controls noise",
+  "literature": "No citation verified by this agent.",
+  "data": "player logs 2012-2026",
+  "method": "EW (8/16 game) defence allowances by position, shrunk with k games-equivalent, log ratio to league as corrector features",
+  "null": "no improvement",
+  "confounders": "seen seasons",
+  "metrics": "CRPS Holm over 7",
+  "min_effect": "-0.5% of ctx CRPS",
+  "replication": "Independent audit.",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E50"
+  ],
+  "finding": "Pooled -0.07% (shrunk), at most -0.3% on pass yards; below the minimum on every stat.",
+  "phase": 4
+ },
+ {
+  "id": "NFL-H42",
+  "title": "Within-game dependence is largely mechanical and is captured by a one-parameter copula on the marginals; the simulator joint adds little",
+  "sport": "nfl",
+  "mechanism": "counts and yards of the same player, QB and receiver share outcomes through completions/volume",
+  "literature": "No citation verified by this agent.",
+  "data": "simulator marginals (39 quantiles) 2018-26; box scores 2006-2017",
+  "method": "randomised-PIT 16-cell log score and energy score; Gaussian copula and 2-component mixture vs independence; simulator joint vs copula on E31 pairs; L1 2008-2011",
+  "null": "copula = independence",
+  "confounders": "seen seasons; PIT randomisation",
+  "metrics": "log score, energy score",
+  "min_effect": "0.005 (cells), 0.003 (binary)",
+  "replication": "Independent audit.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E51",
+   "NFL-E52"
+  ],
+  "finding": "Gaussian copula beats independence by 0.2-0.4 nats on same-player pairs (L0 and L1), 0.09 for QB x top receiver, nothing for WR1 x WR2; mixture adds <=0.007; simulator joint minus copula -0.0012 binary (E31's -0.068 vs independence is mechanical).",
+  "phase": 4
+ },
+ {
+  "id": "NFL-H43",
+  "title": "The NFL key-number margin reweight replicates out of era (2000-2002) against Gaussian, Skellam and a five-key parametric baseline",
+  "sport": "nfl",
+  "mechanism": "scores are lattice-valued (3, 6, 7, 10, 14); lattice-blind Gaussians misplace mass on key margins",
+  "literature": "No citation verified by this agent.",
+  "data": "nflverse games 1999-2005 scores (market columns dropped)",
+  "method": "ratio of empirical to model pmf per margin fitted 2008-17 only on QB-less state-space filter, frozen, one look 2000-02",
+  "null": "reweight log score >= Gaussian",
+  "confounders": "era drift; backward in time",
+  "metrics": "margin log score, CRPS",
+  "min_effect": "-0.02",
+  "replication": "Independent audit.",
+  "status": "Preliminary",
+  "experiments": [
+   "NFL-E53"
+  ],
+  "finding": "-0.1667 [-0.204,-0.129] vs Gaussian, same vs Skellam, -0.061 vs five-key; win probability unchanged.",
+  "phase": 4
+ },
+ {
+  "id": "NFL-H44",
+  "title": "Season win totals built from calibrated game probabilities are calibrated",
+  "sport": "nfl",
+  "mechanism": "Poisson-binomial over a team's games",
+  "literature": "-",
+  "data": "E36/E02/E04 saved probabilities 2022-26",
+  "method": "calibration of independent-games season totals",
+  "null": "coverage nominal",
+  "confounders": "rating uncertainty ignored",
+  "metrics": "log score, coverage",
+  "min_effect": "none",
+  "replication": "-",
+  "status": "Inconclusive",
+  "experiments": [
+   "NFL-E40"
+  ],
+  "finding": "Poisson-binomial season totals, 152 team-seasons 2022-26: log score elo_qb 2.100, logit_full 2.113, ssm_gauss 2.276 (all far better than constant 0.5, 2.890; differences vs constant -0.61 to -0.79). Coverage 50/80/90%: elo_qb 0.59/0.82/0.93, ssm 0.50/0.77/0.87 (z sd 1.19: too narrow, rating uncertainty ignored). Not a full season Monte Carlo.",
+  "phase": 4
+ }
+]

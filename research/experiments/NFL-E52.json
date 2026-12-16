@@ -1,0 +1,52 @@
+{
+ "id": "NFL-E52",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 4,
+ "title": "Within-game dependence: Gaussian copula and mixture vs independence (L0 2022-26 and L1 2008-11)",
+ "hypothesis_ids": [
+  "NFL-H42"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "pbp",
+   "schedules"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 79702,
+  "train_period": "2018-(s-1) PIT tables",
+  "val_period": "2018-2021 (rho fit)",
+  "test_period": "2022-2026 (previously examined seasons, L0); L1 2008-2011 reported in text"
+ },
+ "models": {
+  "independent": {
+   "description": "uniform 4x4 PIT grid",
+   "params": {},
+   "complexity": "low"
+  },
+  "gaussian_copula": {
+   "description": "Gaussian copula, rho per pair type, walk-forward ML",
+   "params": {},
+   "complexity": "low"
+  },
+  "mixture": {
+   "description": "two-component Gaussian copula mixture",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "independent",
+ "primary": "gaussian_copula",
+ "status": "Preliminary",
+ "interpretation": "PIT-quartile 16-cell categorical log score (marginals = simulator's 39 quantiles, randomised PIT), conditional on playing, test 2022-2026 n=79702; baseline independence (ln16=2.7726). Gaussian copula minus independence per pair type (walk-forward rho): carries|rush_yds GC-ind -0.3149 [-0.3291,-0.3009] (Holm 0.002), mix-GC -0.0065, energy GC-ind -0.0151; pass_att|pass_yds GC-ind -0.2157 [-0.2392,-0.1931] (Holm 0.002), mix-GC -0.0001, energy GC-ind -0.0145; qb_att_rb_car GC-ind -0.0085 [-0.0153,-0.0015] (Holm 0.041), mix-GC +0.0003, energy GC-ind -0.0007; qb_recyds GC-ind -0.0873 [-0.1013,-0.0736] (Holm 0.002), mix-GC -0.0001, energy GC-ind -0.0062; rec|rec_yds GC-ind -0.3843 [-0.3944,-0.3743] (Holm 0.002), mix-GC -0.0011, energy GC-ind -0.0214; targets|rec GC-ind -0.3949 [-0.4057,-0.3838] (Holm 0.002), mix-GC -0.0003, energy GC-ind -0.0252; targets|rec_yds GC-ind -0.2551 [-0.2637,-0.2463] (Holm 0.002), mix-GC -0.0001, energy GC-ind -0.0138; wr1_wr2_recyds GC-ind +0.0004 [-0.0002,+0.0010] (Holm 0.217), mix-GC +0.0001, energy GC-ind +0.0000. OUT-OF-ERA L1 (2008-2011 box scores, parameters frozen from 2012-2017, one look; receiving pairs effectively 2010-2011 because targets are not recorded before 2009): att|pass_yds GC-ind -0.2593 [-0.2844,-0.2328] (Holm 0.001), mix-GC -0.0005, rho frozen 0.70 vs in-window 0.70, n=2199; car|rush_yds GC-ind -0.3840 [-0.4038,-0.3638] (Holm 0.001), mix-GC -0.0022, rho frozen 0.82 vs in-window 0.82, n=4260; qb_recyds GC-ind -0.0699 [-0.0896,-0.0497] (Holm 0.001), mix-GC +0.0001, rho frozen 0.42 vs in-window 0.40, n=1432; rec|rec_yds GC-ind -0.3316 [-0.3708,-0.2853] (Holm 0.001), mix-GC -0.0129, rho frozen 0.82 vs in-window 0.76, n=7704; tgt|rec GC-ind +0.0357 [-0.1263,+0.2277] (Holm 0.727), mix-GC -0.0386, rho frozen 0.84 vs in-window 0.54, n=7704. Mixture (two Gaussian copulas) adds at most 0.006 (carries x rush yards) over one Gaussian copula and nothing for most pairs. wr1 x wr2 and QB attempts x RB1 carries are near independent.",
+ "weaknesses": "L0 seen seasons; PITs of discrete counts are randomised; pairs from the same game are correlated (clusters by game and date used). L1 box-score marginals are a simple EW-mean bin model, not the simulator. Pooled over pair types for the record; per-type Holm in text.",
+ "next_action": "Independent audit; use copula on marginals as the reference for any dependence claim.",
+ "run_command": "uv run python -m labs.football.phase4.player.save_dep_key",
+ "n_variants_tried": 66,
+ "selection_data": "2018-2021 PIT tables",
+ "minimum_effect": "0.005 log score",
+ "saved_at": "2026-12-16T05:10:27.286877+00:00"
+}

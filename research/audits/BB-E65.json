@@ -1,0 +1,22 @@
+{
+ "id": "BB-E65",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions/intermediates with own metric code (labs/audit/phase4_nba_player/), bootstrap by date, game and player (widest kept), 2000 draws. Own log loss from saved predictions; h1 equals E59 full exactly; hourly-report archive inspected; population diagnostics. Freeze order from file mtimes: FROZEN_HASHES.json 02:01:16 (local; = 07:01Z) re-hashed, all 7 code files + common.py match; first test outputs 02:01:37 (part), 08:05 (minutes), 10:11 (horizon), 10:53 (perf). Second freeze FROZEN_HASHES_2.json 11:44:11, first gamqr test file 11:45:35, first copula test file 11:46:35; gamqr.py now hashes 6024..43bb vs frozen cb1cb6..e4 (disclosed post-freeze edit, mtime 11:46:19, after the first gamqr test output and equal to the prereg mtime). The prereg is not hashed; its mtime (11:46:19) is after all test runs, so 'written before test' cannot be verified for the original table, only for the frozen json/code files. Not rerun: validation selection passes (88 + 144 + 140 fits), the minutes refits (BB-E60), the boosted/GAM refits other than pts 2025, the Phase II/III upstream frames (rebuilt only inside the leakage pipeline test), prospective data (none exist for this workstream).",
+ "checks": [
+  "Own rescoring n=104,086: log loss h1 0.2035, h3 0.2244, h6 0.2463, h12 0.2812, h24 0.2907, h36 0.3546; E59 noreport 0.3560. Differences vs h1 (widest cluster): h3 +0.0209 [+0.0194,+0.0225]; h6 +0.0428 [+0.0398,+0.0457]; h12 +0.0778 [+0.0733,+0.0824]; h24 +0.0872 [+0.0823,+0.0922]; h36 +0.1511 [+0.1457,+0.1571]. On rows with a recent appearance only the 24h-1h gap is +0.0918 [+0.0881,+0.0957].",
+  "Point in time: status_at() takes, per team-game, the latest report_utc at or before tip minus H hours (report time from the archive's report_datetime, ET localised, ambiguous DST times dropped). The archive keeps every hourly snapshot (about 20 reports per team-game in 2024; 30% of player-game keys change status across snapshots), so the 24h status is the status as published then, not a later revision. Later revisions are not used. Rebuilt at H=1 the cached features are reproduced exactly.",
+  "Who has a report: team-game 'submitted' share at h1 0.985/0.984/0.973 (2025/26/27), 24h 0.750, 12h 0.828, 6h 0.914, 3h 0.982. In training seasons the early reports were rarer (24h: 0.47 in 2019, 0.62-0.67 in 2020-21 vs 0.74-0.78 later), so the 24h model is partly trained on a different report regime.",
+  "Out-clamp: the code forces p<=0.01 whenever status is Out at the horizon. Out players played at 0.0075 (24h, n=14248), 0.0069 (12h), 0.0027 (6h), 0.0015 (3h): the clamp is nearly costless but not free (each miss costs 4.6 nats).",
+  "Prospective: the 16 live snapshots hold no resolved game (n=0), so no horizon claim has any prospective support; the author states this."
+ ],
+ "issues": [
+  "Population is fixed to the players on the 1h report plus recent appearers. At 24h, 2.6% of those rows (all with no appearance in the last 10 games, play rate 2.8%) are not on the 24h frame and are filled with status 0 and team-mean vacancy; at h36 and 'no report' this keeps the 9.6% easy rows. Horizon losses are therefore somewhat flattered at long horizons; the gap between 1h and 24h on the clean subset is larger (+0.092 vs +0.087), so the conclusion is conservative.",
+  "36h is not a forecast horizon with a report (0.2% submitted); it is the no-report model by construction.",
+  "Mismatch columns (model trained at 1h, applied at horizon h) are saved but not reported.",
+  "Experiment record baseline is h24, primary h1; report differences are vs h1. Cosmetic.",
+  "All test seasons 2025-27 were already scored in Phases II-III and no untouched player-level seasons exist, so nothing here can be Validated; Replicated is the ceiling."
+ ],
+ "note": "Replicated as a retrospective finding: waiting from 24h to 1h is worth about 0.09 log loss on seen seasons; no prospective evidence.",
+ "audited_at": "2026-12-16"
+}

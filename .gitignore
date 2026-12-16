@@ -36,3 +36,6 @@ data/processed/
 labs/**/results/log_*.txt
 node_modules/
 .venv/
+artifacts/weather.log
+artifacts/.slots/
+research/daily/

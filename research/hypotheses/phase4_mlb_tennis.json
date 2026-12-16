@@ -1,0 +1,28 @@
+[
+ {
+  "id": "MLB-H26",
+  "title": "Event-level PA/half-inning/game simulator improves win probability or run-distribution calibration over Phase II baselines",
+  "sport": "mlb",
+  "status": "Rejected",
+  "experiments": [
+   "MLB-E26",
+   "MLB-E27",
+   "MLB-E28",
+   "MLB-E29"
+  ],
+  "min_effect": "-0.002 win ll; -0.02 CRPS",
+  "finding": "P1 +0.0020 [-0.0005,+0.0046]; totals/margins equal NegBin; extras overpredicted. Information value of starter+lineup -0.0018 nats/game."
+ },
+ {
+  "id": "TEN-H27",
+  "title": "Dynamic filter components (surface, time evolution, hierarchy, uncertainty inflation) each matter versus tuned Elo with surface blend",
+  "sport": "tennis",
+  "status": "Inconclusive",
+  "experiments": [
+   "TEN-E27",
+   "TEN-E28"
+  ],
+  "min_effect": "-0.002",
+  "finding": "time evolution and hierarchy matter (Holm 0.005); surface small; uncertainty inflation none; full vs Elo blend -0.0039 ATP / -0.0035 WTA, Holm 0.13 / 0.08."
+ }
+]

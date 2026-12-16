@@ -1,0 +1,81 @@
+{
+ "id": "BB-E60",
+ "title": "NBA minutes: information-source ablation, boosted vs ridge with identical information",
+ "hypothesis_ids": [
+  "BB-P4-H1"
+ ],
+ "task": "quantile",
+ "dataset": {
+  "sources": [
+   "Phase II/III research frames (sportsdataverse box scores, official NBA injury reports)"
+  ],
+  "n_train": null,
+  "n_val": null,
+  "n_test": 104072,
+  "train_period": "walk-forward",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027 seen seasons, one frozen evaluation",
+  "population": "played rows, one per player-game"
+ },
+ "models": {
+  "full_gbm": {
+   "description": "minutes quantiles (unconditional with BB-E19 participation), information set full_gbm",
+   "params": {},
+   "complexity": 3
+  },
+  "full_ridge": {
+   "description": "minutes quantiles (unconditional with BB-E19 participation), information set full_ridge",
+   "params": {},
+   "complexity": 3
+  },
+  "drop_VAC_gbm": {
+   "description": "minutes quantiles (unconditional with BB-E19 participation), information set drop_VAC_gbm",
+   "params": {},
+   "complexity": 3
+  },
+  "drop_ROLE_gbm": {
+   "description": "minutes quantiles (unconditional with BB-E19 participation), information set drop_ROLE_gbm",
+   "params": {},
+   "complexity": 3
+  },
+  "drop_STATUS_gbm": {
+   "description": "minutes quantiles (unconditional with BB-E19 participation), information set drop_STATUS_gbm",
+   "params": {},
+   "complexity": 3
+  },
+  "noreport_gbm": {
+   "description": "minutes quantiles (unconditional with BB-E19 participation), information set noreport_gbm",
+   "params": {},
+   "complexity": 3
+  },
+  "base_gbm": {
+   "description": "minutes quantiles (unconditional with BB-E19 participation), information set base_gbm",
+   "params": {},
+   "complexity": 3
+  }
+ },
+ "baseline": "full_ridge",
+ "primary": "full_gbm",
+ "status": "Preliminary",
+ "interpretation": "Test conditional CRPS full 3.098; dropping teammate vacated minutes +0.100, role history +0.125, starter share +0.014, rest +0.006, own status +0.001 (ns). GBM vs ridge with same information ~0.11.",
+ "weaknesses": "Seen seasons; unconditional score uses the frozen BB-E19 participation OOF for every set; groups overlap.",
+ "next_action": "Independent audit.",
+ "n_variants_tried": 140,
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 4,
+ "selection_data": "validation seasons 2023-2024 walk-forward; test 2025-27 seen (burned) seasons, evaluated once with the frozen spec",
+ "run_command": "uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "saved_at": "2026-12-16T16:54:33.266141+00:00"
+}

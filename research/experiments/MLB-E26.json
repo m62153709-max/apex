@@ -1,0 +1,88 @@
+{
+ "phase": 4,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "dataset": {
+  "sources": [
+   "Retrosheet",
+   "Statcast",
+   "Chadwick register",
+   "MLB park dimensions"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 7280,
+  "train_period": "2016-2021 (PA model, transitions, exit hazards)",
+  "val_period": "2022-2023 (choice of u, sigma_g; recalibration)",
+  "test_period": "2024-2026 (SEEN)"
+ },
+ "ablations": [],
+ "selection_data": "validation 2022-2023 only; sim settings grid + recalibration",
+ "n_variants_tried": 34,
+ "weaknesses": "Test seasons seen. Actual starter (not announced probable) and actual lineup used for known cells. Simulator ignores substitutions, individual bullpen usage, weather change during game. MC noise 1/(2N) in win log loss. Team baselines have no lineup information.",
+ "next_action": "Independent audit; prospective evaluation 2027 only if audited.",
+ "run_command": "uv run python -m labs.baseball.phase4.run_sims test; uv run python -m labs.baseball.phase4.evaluate test",
+ "id": "MLB-E26",
+ "title": "Home win: event-level simulator vs tuned log5/Pythagorean/Elo and Phase II models; information value of lineup and starter",
+ "hypothesis_ids": [
+  "MLB-H26"
+ ],
+ "task": "binary",
+ "models": {
+  "sim_full": {
+   "description": "event-level PA/half-inning/game simulator, full",
+   "params": {},
+   "complexity": "high"
+  },
+  "sim_S_only": {
+   "description": "event-level PA/half-inning/game simulator, S_only",
+   "params": {},
+   "complexity": "high"
+  },
+  "sim_L_only": {
+   "description": "event-level PA/half-inning/game simulator, L_only",
+   "params": {},
+   "complexity": "high"
+  },
+  "sim_none": {
+   "description": "event-level PA/half-inning/game simulator, none",
+   "params": {},
+   "complexity": "high"
+  },
+  "log5": {
+   "description": "tuned log5",
+   "params": {},
+   "complexity": "low"
+  },
+  "pythag": {
+   "description": "tuned Pythagorean log5",
+   "params": {},
+   "complexity": "low"
+  },
+  "elo": {
+   "description": "tuned Elo (E22)",
+   "params": {},
+   "complexity": "low"
+  },
+  "no_announcement": {
+   "description": "Phase II logistic (E22)",
+   "params": {},
+   "complexity": "low"
+  },
+  "with_starter": {
+   "description": "Phase II logistic with starter (E22)",
+   "params": {},
+   "complexity": "low"
+  },
+  "stack_S_only_with_starter": {
+   "description": "2-parameter stack",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "with_starter",
+ "primary": "sim_S_only",
+ "status": "Rejected",
+ "interpretation": "P1 {\"mean\": 0.0020365158040066703, \"ci95\": [-0.0005238988093637796, 0.004560379233372511], \"p\": 0.108, \"date_ci\": [-0.0004529972904410246, 0.004454988570689443], \"game_ci\": [-0.0005238988093637796, 0.004560379233372511], \"n\": 7280, \"minimum\": -0.002, \"holm_p_m9_partial\": 0.864}",
+ "saved_at": "2026-12-16T12:47:48.258670+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "BB-E60",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions/intermediates with own metric code (labs/audit/phase4_nba_player/), bootstrap by date, game and player (widest kept), 2000 draws. Own conditional and unconditional quantile CRPS from the saved quantile arrays (reproduces lab to 1e-8). Freeze order from file mtimes: FROZEN_HASHES.json 02:01:16 (local; = 07:01Z) re-hashed, all 7 code files + common.py match; first test outputs 02:01:37 (part), 08:05 (minutes), 10:11 (horizon), 10:53 (perf). Second freeze FROZEN_HASHES_2.json 11:44:11, first gamqr test file 11:45:35, first copula test file 11:46:35; gamqr.py now hashes 6024..43bb vs frozen cb1cb6..e4 (disclosed post-freeze edit, mtime 11:46:19, after the first gamqr test output and equal to the prereg mtime). The prereg is not hashed; its mtime (11:46:19) is after all test runs, so 'written before test' cannot be verified for the original table, only for the frozen json/code files. Not rerun: validation selection passes (88 + 144 + 140 fits), the minutes refits (BB-E60), the boosted/GAM refits other than pts 2025, the Phase II/III upstream frames (rebuilt only inside the leakage pipeline test), prospective data (none exist for this workstream).",
+ "checks": [
+  "Own conditional CRPS (played rows n=63641): full gbm 3.0980, full ridge 3.2118, drop VAC 3.1979, drop ROLE 3.2234, drop STATUS 3.0992; equal to the lab to 1e-8.",
+  "Differences vs full gbm (widest of date/game/player): ridge +0.1137 [+0.1001,+0.1279]; ROLE +0.1253 [+0.1154,+0.1352]; VAC +0.0999 [+0.0894,+0.1113]; STATUS +0.0011 [-0.0011,+0.0034] (includes 0); REST +0.0064 [+0.0039,+0.0090]; START +0.0140 [+0.0109,+0.0172]; OPP -0.0019 [-0.0036,-0.0001] (dropping opponent helps).",
+  "Calibration of the conditional quantiles (full gbm): coverage at 2.5/5/10/25/50/75/90/95/97.5% = 0.025, 0.048, 0.097, 0.248, 0.502, 0.759, 0.907, 0.954, 0.977.",
+  "Residual layer uses a time-ordered holdout season s-1 with the mean model trained to s-2 (no test data); the feature groups share the leak checks of BB-E59 (STATUS/EBC removal verified; min_ablate drops EB groups)."
+ ],
+ "issues": [
+  "The ridge-vs-boosted contrast (+0.114) compares a 2-penalty linear ridge with no interactions to a boosted tree; 'model class is worth 3%' is true of this ridge, not of a tuned strong linear/GAM model (equal tuning count, not equal capacity).",
+  "Own status +0.0011 is conditional on playing; the unconditional minutes score still uses the frozen BB-E19 participation OOF with status, so the 'status does not matter for minutes' reading holds only conditional on a player appearing.",
+  "Shuffle ablations for minutes not run (BB-E59 shows removal understates reliance by up to 8x; the same may apply to ROLE/VAC here). Test conditional ablations are not Holm-reported in the record; validation Holm was 0.004.",
+  "Record n_variants_tried is 140; prereg/report count 144 final (266 first pass, ~550 total).",
+  "All test seasons 2025-27 were already scored in Phases II-III and no untouched player-level seasons exist, so nothing here can be Validated; Replicated is the ceiling."
+ ],
+ "note": "Replicated as rescoring; role history and teammate vacated minutes are the real sources for minutes, own status is not once playing.",
+ "audited_at": "2026-12-16"
+}

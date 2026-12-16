@@ -73,11 +73,12 @@ def ops_info(path=EXPORT / "ops.json"):
     labs = {}
     for lab, st in o.get("labs", {}).items():
         errs = st.get("errors", [])
-        labs[lab] = {"last_run_finished": o.get("finished"), "outcome": "error" if errs else "ok",
+        paused = st.get("paused") if isinstance(st.get("paused"), str) and st.get("paused") else None
+        labs[lab] = {"last_run_finished": o.get("finished"), "outcome": "error" if errs else ("paused" if paused else "ok"), "paused": paused,
                      "new_records": st.get("new"), "offered": st.get("offered"), "outcomes_recorded": st.get("outcomes"),
                      "errors": [e[-300:] for e in errs]}
     return {"started": o.get("started"), "finished": o.get("finished"), "ledger_records": o.get("ledger_records"),
-            "plugins": labs, "ok": all(v["outcome"] == "ok" for v in labs.values())}
+            "plugins": labs, "ok": all(v["outcome"] in ("ok", "paused") for v in labs.values())}
 
 def manifest_refreshes(manifests):
     """Latest fetched_at per (sport, source) from the data manifests (provenance of apex.data.fetch)."""
@@ -114,6 +115,9 @@ def build(now=None, prev=None):
         warnings.append(f"last cycle finished {(now - fin).total_seconds() / 3600:.1f} h ago (> {STALE_HOURS} h)")
     if ops and not ops["ok"]:
         warnings.append("last cycle had plugin errors: " + ", ".join(k for k, v in ops["plugins"].items() if v["outcome"] == "error"))
+    for k, v in (ops["plugins"] if ops else {}).items():
+        if v.get("paused"):
+            warnings.append(f"Source paused by policy: {k}")  # a policy state, not an error
     if not lg["exists"]:
         warnings.append("artifacts/daily.log does not exist yet (the LaunchAgent has not written output)")
     manifests = manifest_refreshes(ROOT / "data" / "manifests")

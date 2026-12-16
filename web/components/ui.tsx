@@ -25,6 +25,7 @@ export function Freshness() {
       {part("newest forecast", f.newestForecast)}
       {part("last daily cycle", f.lastCycle)}
       {part("newest export", f.newestExport)}
+      {f.paused.length > 0 && <span className="paused" title={f.paused.map((x) => `${x.lab}: ${x.reason}`).join("\n")}>paused (policy): {f.paused.map((x) => `${x.lab}, ${x.reason}`).join("; ")}</span>}
     </p>
   );
 }

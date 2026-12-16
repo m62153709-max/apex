@@ -1,6 +1,6 @@
 import { health, ledger, ops, type Problem, nowMs } from "@/lib/data";
 import { int, when } from "@/lib/format";
-import { ageLabel, healthView } from "@/lib/compare";
+import { ageLabel, healthView, pausedLabs } from "@/lib/compare";
 import { STALE_HOURS, ageHours, isStale } from "@/lib/upcoming";
 import { Empty, Facts, Header, Problems, Section, Table, Tag } from "@/components/ui";
 
@@ -14,6 +14,7 @@ export default function Operations() {
   const age = ageHours(o?.finished, now);
   const labs = Object.entries(o?.labs ?? {});
   const errors = labs.flatMap(([lab, v]) => (Array.isArray(v?.errors) ? v.errors : []).map((e: string) => ({ lab, e })));
+  const paused = pausedLabs(o?.labs);
   const hv = healthView(health(problems), now);
   const newest = l.forecasts.map((f) => String(f.generated_at)).sort().at(-1);
   return (
@@ -29,6 +30,7 @@ export default function Operations() {
             <div className="notice bad" role="alert"><b>Stale data.</b> The last cycle finished {age === null ? "at an unreadable time" : `${age.toFixed(1)} hours ago`}; anything older than {STALE_HOURS} hours is treated as stale. Upcoming forecasts may miss recent results and news.</div>
           )}
           {errors.length > 0 && <div className="notice bad" role="alert"><b>{errors.length} error(s)</b> in the last cycle; see below.</div>}
+          {paused.map((x) => <div key={x.lab} className="notice warn"><b>Paused (policy): {x.lab}.</b> {x.reason} Not an error.</div>)}
           {!labs.length && <div className="notice warn">The last cycle ran no lab plugin, so it recorded no new forecasts.</div>}
           <Facts items={[
             ["started", when(o.started)], ["finished", when(o.finished)], ["age (hours)", age === null ? null : age.toFixed(1)],
@@ -38,7 +40,7 @@ export default function Operations() {
             {labs.length ? (
               <Table cols={["Lab", { h: "Offered", num: true }, { h: "New", num: true }, { h: "Refused", num: true }, { h: "Outcomes", num: true }, "State"]}
                 rows={labs.map(([lab, v]) => [lab, int(v?.offered), int(v?.new), int(v?.refused), int(v?.outcomes),
-                  v?.errors?.length ? <Tag key="s" tone="bad">{v.errors.length} error(s)</Tag> : <Tag key="s" tone="good">no error</Tag>])}
+                  v?.errors?.length ? <Tag key="s" tone="bad">{v.errors.length} error(s)</Tag> : v?.paused ? <Tag key="s" tone="info">paused (policy): {String(v.paused)}</Tag> : <Tag key="s" tone="good">no error</Tag>])}
                 caption="Refused: the event had already started or the record was incomplete. Offered minus new and refused were already in the ledger." />
             ) : <p className="muted">No plugin reported.</p>}
           </Section>
@@ -72,7 +74,7 @@ function Health({ hv }: { hv: ReturnType<typeof healthView> }) {
       ]} />
       {hv.slots.length > 0 && <p className="muted">Daily slots (local time): {hv.slots.join(", ")}. Scheduler runs {int(hv.runs)}, last exit code {hv.lastExit ?? "—"}.</p>}
       <Table cols={["Plugin", "State", "Last run", "Age", { h: "New", num: true }, { h: "Offered", num: true }, { h: "Errors", num: true }]}
-        rows={hv.plugins.map((p) => [p.name, <Tag key="s" tone={p.outcome === "ok" && !p.errors ? "good" : "bad"}>{p.outcome}</Tag>, when(p.finished), <span key="a">{ageLabel(p.ageHours)} {p.stale && stale}</span>, int(p.newRecords), int(p.offered), int(p.errors)])}
+        rows={hv.plugins.map((p) => [p.name, p.paused && !p.errors ? <Tag key="s" tone="info">paused (policy): {p.paused}</Tag> : <Tag key="s" tone={p.outcome === "ok" && !p.errors ? "good" : "bad"}>{p.outcome}</Tag>, when(p.finished), <span key="a">{ageLabel(p.ageHours)} {p.stale && stale}</span>, int(p.newRecords), int(p.offered), int(p.errors)])}
         caption="Per-plugin status from the last cycle." />
       <details><summary>Data refresh time per source ({hv.sources.length})</summary><div>
         <Table cols={["Sport", "Source", "Refreshed", "Age"]} rows={hv.sources.map((x) => [x.sport, x.name, when(x.at), <span key="a">{ageLabel(x.ageHours)} {x.stale && stale}</span>])}

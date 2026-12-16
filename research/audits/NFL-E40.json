@@ -1,0 +1,17 @@
+{
+ "id": "NFL-E40",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions (artifacts/predictions) with width-weighted quantile CRPS (reproduces the lab's means to 4 decimals), bootstrap clustered by day, ISO week, game and player (widest kept), 2000 draws; code labs/audit/phase4/. Pre-registration/freeze order checked from file times and re-hashed against FROZEN_*.md (all hashes match the files on disk). Not rerun: ctx tuning (696 + 486 evaluations), the 203 variant CRPS caches (preds/*.npz), the Phase III structural simulation, the validation ablations, and the pass-yds/rush-yds/receptions shuffle ablations.",
+ "checks": [
+  "Own rescoring of the saved Poisson-binomial win-total pmfs (152 team-seasons): log scores ssm_gauss 2.2762, elo_qb 2.0998, logit_full 2.1126, const 2.8899 (reproduced).",
+  "Team-seasons per year: 28, 32, 32, 30, 30 (2022-2026), not 32 each; 2026 is partial (games played so far), so the 'win total' target differs by season."
+ ],
+ "issues": [
+  "Not a forecast of a season: game probabilities of later games are filtered probabilities that already condition on earlier realised results, then summed as independent Bernoullis. This tests one-step calibration aggregated, not total uncertainty propagation; models with fresher in-season ratings get an advantage in a way a pre-season total forecast would not.",
+  "ssm uses the oracle starting QB (Phase III audit, E34) while Elo-QB variants use their own QB information: not information-matched.",
+  "Fills the Phase III gap only in a 'cheap' version, as the author states; no hypothesis is supported or rejected."
+ ],
+ "note": "Author status confirmed; low information.",
+ "audited_at": "2026-12-16"
+}

@@ -214,3 +214,11 @@ No leakage or contract failure blocks a run. Fix these first, in order:
 
 ## Reproduce
 `uv run python -m labs.audit.phase2.<b1_rescore|bb_leak|bb_baseline|bb_replicate|ten_baseline|int_replicate|rep_replicate|verdicts_b1>`
+
+## Phase IV NFL player workstream (2026-12-16)
+Full audit in `research/audits/AUDIT_PHASE4_NFL.md`, records `research/audits/NFL-E{40,42..53}.json`. 0 Validated; Replicated: NFL-E52 (L1 2008-11, four of five pair types) and NFL-E53 (L1 2000-02, key-number reweight, clean);
+Inconclusive: E40, E47 (downgraded from Preliminary), E49, E50, E51; Rejected: E42-E46, E48. Defects: baseline tuned with ~1,180 evaluations vs 2 for the simulator; FROZEN_info written 24 s after the test job started (hashes match);
+n_variants_tried omits the 486-evaluation superseded tuning run; removal-based ablations understate role/absence value.
+
+## Addendum 2026-12-16: Phase IV NBA player workstream (BB-E59..E65)
+See `research/audits/AUDIT_PHASE4_NBA_PLAYER.md`. Replicated (scoped, seen seasons): BB-E59, BB-E60, BB-E65. Inconclusive: BB-E61, BB-E63 (points survive, 3PM refuted by a handicapped baseline), BB-E64. Rejected: BB-E62. Nothing Validated.

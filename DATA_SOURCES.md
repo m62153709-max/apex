@@ -16,6 +16,58 @@ If a status below is "unclear", the data is **not** included in this repository 
 Reason for the conservative cut: NBA.com bars use of its statistics "in connection with any gambling activity", and per-event or per-player forecasts can
 be misread as betting tips. Aggregate metrics cannot.
 
+## Paused sources
+Automated access to the hosts listed in `ops/source_policy.json` is paused. `apex.data.fetch` raises `SourcePaused` for them, already cached
+files stay readable, and `apex.daily` reports the affected plugin as `paused` rather than failed. A host is removed only on explicit maintainer approval.
+
+| Host | Status | Reason |
+|---|---|---|
+| espn.com, espncdn.com (including `site.api.espn.com`) | **Paused** (policy file; initially dated 2026-12-16) | ESPN terms read as prohibiting automated extraction (see the ESPN row below and "Open questions"). |
+
+Effect: NBA, NCAAM and tennis forecasting and reconciliation that relied on ESPN scoreboards are effectively stopped until cleared replacements exist.
+Data derived from ESPN that is mirrored elsewhere (sportsdataverse, hoopR, wehoop) is treated as **not cleared by default**; copies already on disk stay as history.
+The rows below that mention ESPN describe past collection.
+
+## ESPN-free replacements (Phase IV review)
+Source: `research/reports/phase4_data_sources.md`, a good-faith reading of public terms, **not legal advice**. Nothing was fetched from ESPN hosts.
+OK = fine for private non-commercial research; AMBIG = unclear, private use only, never publish raw; NO = not cleared or blocked. "Publish" rules stay conservative: aggregates with attribution at most; raw and player-level tables never.
+
+| Need | Candidate | Status | Publish | Collector |
+|---|---|---|---|---|
+| NFL schedule/results | nflverse-data `games.csv` (labelled CC-BY-4.0; upstream NFL terms not stated) | OK | aggregates + "nflverse (CC BY 4.0)" | `labs/football/phase4/sources/nflverse.py` |
+| NFL injuries, depth charts, rosters | nflverse releases (same caveat) | OK | aggregates only | same module |
+| Weather forecasts with issue time | Open-Meteo forecast API (non-commercial, under 10,000 calls/day, CC BY 4.0; storage not addressed; API-host robots.txt is `Disallow: /`) | OK | aggregates + "Weather data by Open-Meteo.com (CC BY 4.0)" | `labs/intelligence/phase4/sources/open_meteo_forecast.py`, `ops/weather_archive.py` |
+| NBA injury reports (timestamped) | ak-static.cms.nba.com PDFs (NBA.com terms s.9; see NBA.com row) | AMBIG, leaning OK | **No** raw or player-level | `labs/basketball/phase4/sources/nba_injury_pdf.py` |
+| NBA schedule and final scores | TheSportsDB free key (free tier "for developing and testing"; 3 events/day cap, 429 after about 15 requests) | AMBIG; coverage about 40% of games | AMBIG | `labs/basketball/phase4/sources/thesportsdb.py` |
+| Tennis results | TennisMyLife season CSVs (non-commercial; no CSV redistribution) | OK | aggregates only | `labs/tennis/phase4/sources/tml_results.py` |
+| NBA schedule, box scores, play-by-play | cdn.nba.com | **NO**: HTTP 403 with our honest User-Agent; not retried, no workaround | NO | none |
+| NBA lineups | stats.nba.com | **NO** (earlier 404, left alone) | NO | none |
+| NBA/NCAAM box scores, play-by-play, shots | sportsdataverse-data / hoopR / wehoop (ESPN-derived) | **NOT cleared** by default | NO | none |
+| NCAAM schedule and scores | ncaa.com / third-party ncaa-api (unofficial scraper); Sports-Reference and KenPom terms bar bots | **NO / unresolved** | NO | none |
+| Tennis fixtures and draws | ATP/WTA/ITF sites (prohibit scraping) | **NO** | NO | none |
+| Team announcements, confirmed starters | official team sites/RSS (terms unread) | unresolved | NO | none |
+
+Tennis parity against the replacement could not be tested (no overlap window); the parser is tested on synthetic data only. Unresolved permissions are listed in section 4 of the report.
+
+## NBA data-access findings (research report of 2026-12-16)
+Source: `research/reports/nba_data_access.md`, a good-faith reading of public terms and pricing pages, **not legal advice**. No account was created, no key requested, nothing bought, and no data endpoint was called for this review. Prices and plan contents are public list prices **as of 2026-12-16 and may have changed: verify before relying on any of them.** Nothing here is a recommendation to buy a product or to use data for any wagering purpose; this project does neither. Classes: **cleared** (fine for private non-commercial research), **ambiguous** (private use only, never publish raw), **not cleared** (blocked or inherits terms that bar use).
+
+| Need | Source | Class | Note |
+|---|---|---|---|
+| Timestamped injury reports | official NBA injury-report PDFs (ak-static.cms.nba.com) | ambiguous, leaning cleared for private research | NBA.com terms s.9; no bot clause; never publish raw or player-level tables; aggregates with attribution |
+| Expected and confirmed lineups | daily lineups JSON already archived by the intelligence lab (stats.nba.com host) | ambiguous, flagged | same terms as above; maintainer should confirm; same publish rule |
+| Partial schedule and final scores | TheSportsDB free key | ambiguous; about 40% of games (3 events a day); "development and testing" tier | scores matched on every overlapping game; not used as model input |
+| Schedule and final scores (complete) | balldontlie free tier (games, players; 5 requests a minute) | cleared by its terms, but needs an account and key, **not created** | would close the schedule and scores gap |
+| Player box scores, injuries | balldontlie paid tiers (about $9.99 a month: game player stats and injuries; about $39.99 a month: box scores, lineups from 2025-26, play-by-play) | terms permit personal or commercial use, redistribution except as a competing data API | **not purchased**; contents and injury timestamps unverified until a key exists |
+| Box-score and play-by-play history | BigDataBall (roughly $20 to $80 depending on product and season) | terms not read | **not purchased**; verify terms first |
+| Other providers (SportsDataIO personal tier, Sportradar trial, api-sports.io) | quote or unclear | not cleared for this use or terms unread | not used |
+| NBA schedule, scoreboard and play-by-play JSON (cdn.nba.com) | | **not cleared**: HTTP 403, no workaround attempted | |
+| stats.nba.com API endpoints and `nba_api`, and play-by-play mirrors scraped from them | | **not cleared** (ambiguous leaning no; the client library grants no data rights) | |
+| ESPN-derived box scores and play-by-play (sportsdataverse, hoopR) | | **not cleared** by default (inherits ESPN terms); copies already on disk stay as history | |
+| Basketball-Reference / Sports-Reference, Kaggle NBA datasets | | **not cleared** (terms bar scraping; dataset licences vary and upstream terms apply) | |
+
+What this means: at zero cost the project has injury reports, lineups and partial scores, but **no cleared, authorised source of new-game player box scores**, so player minutes and statistics cannot be reconciled for new games. A free account on a provider whose terms permit research would close the schedule and score gap; player box scores need a paid tier. Which, if any, to adopt is the maintainer's decision (see the data gate in [docs/STRATEGY.md](docs/STRATEGY.md)). NBA.com's terms also restrict gambling-related use of its statistics, so only aggregate metrics are published, and a reseller does not remove upstream NBA content restrictions (not legal advice).
+
 ## Per-source review
 "Acquire" lists the command that fetches the source with provenance recording (`apex.data.fetch`, honest User-Agent `apex-research/0.1`, caching, SHA-256 in `data/manifests/`).
 
@@ -53,7 +105,7 @@ be misread as betting tips. Aggregate metrics cannot.
 - MLB data: MLB Advanced Media, individual non-commercial use.
 
 ## Open questions for the maintainer (conservative defaults applied)
-1. ESPN: terms read as prohibiting automated extraction; the code still calls `site.api.espn.com`. Decision needed on pausing those collectors before public release.
+1. ESPN: terms read as prohibiting automated extraction; collection is now paused via `ops/source_policy.json` (see "Paused sources"). Open: whether already-published ESPN-derived mirrors (sportsdataverse) may be read at all.
 2. Whether to ask NBA.com and TennisMyLife for written permission; until then derived player-level tables stay private.
 3. football-data.co.uk: stop use (terms forbid bots and data-training products) or request permission.
 4. nflverse / sportsdataverse licence texts and the upstream NFL/ESPN/NBA terms behind them were not fully readable; revisit if you add raw data later.

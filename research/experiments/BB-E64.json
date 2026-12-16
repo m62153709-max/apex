@@ -1,0 +1,76 @@
+{
+ "id": "BB-E64",
+ "title": "NBA PRA given minutes: independence vs Gaussian/t/empirical copulas and structural pts=pts3+3x3PM",
+ "hypothesis_ids": [
+  "BB-P4-H1"
+ ],
+ "task": "quantile",
+ "dataset": {
+  "sources": [
+   "Phase II/III research frames (sportsdataverse box scores, official NBA injury reports)"
+  ],
+  "n_train": null,
+  "n_val": null,
+  "n_test": 63641,
+  "train_period": "walk-forward",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027 seen seasons, one frozen evaluation",
+  "population": "played rows, one per player-game"
+ },
+ "models": {
+  "indep": {
+   "description": "indep",
+   "params": {},
+   "complexity": 3
+  },
+  "gauss": {
+   "description": "gauss",
+   "params": {},
+   "complexity": 3
+  },
+  "t8": {
+   "description": "t8",
+   "params": {},
+   "complexity": 3
+  },
+  "emp": {
+   "description": "emp",
+   "params": {},
+   "complexity": 3
+  },
+  "s_indep": {
+   "description": "s_indep",
+   "params": {},
+   "complexity": 3
+  },
+  "s_gauss": {
+   "description": "s_gauss",
+   "params": {},
+   "complexity": 3
+  }
+ },
+ "baseline": "indep",
+ "primary": "s_gauss",
+ "status": "Inconclusive",
+ "interpretation": "PRA CRPS: indep 3.063, Gaussian 3.058, structural 3.051 (gain 0.012 < 0.03 minimum). Scaled energy score 0.8135 indep, 0.8093 Gaussian, 0.8077 structural (-0.71%, meets 0.5%). pts-3PM correlation: observed 0.663, independent 0.368, Gaussian 0.572, empirical 0.595, structural 0.658.",
+ "weaknesses": "Seen seasons; sample quantiles from 200 draws.",
+ "next_action": "Independent audit.",
+ "n_variants_tried": 140,
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 4,
+ "selection_data": "validation seasons 2023-2024 walk-forward; test 2025-27 seen (burned) seasons, evaluated once with the frozen spec",
+ "run_command": "uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "saved_at": "2026-12-16T16:59:18.376477+00:00"
+}

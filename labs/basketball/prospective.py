@@ -39,7 +39,14 @@ def _shadow_player_records(g, p, inj, info, now, phase2_records):
     return out
 
 
-def forecasts():
+def _paused():
+    import json
+    from pathlib import Path
+    f = Path(__file__).resolve().parents[2] / "ops" / "focus.json"
+    return json.loads(f.read_text()).get("paused_labs", {}) if f.exists() else {}
+
+
+def forecasts_espn():
     now = datetime.now(timezone.utc)
     D.refresh_scoreboards(days=(-10, 8))
     out = []
@@ -49,11 +56,13 @@ def forecasts():
     out += FG.nba(g, p, inj, info, now, MODEL["nba"])
     pl = FP.nba(g, p, inj, info, now, MODEL["nba"])
     out += pl
-    ng = D.games("ncaam")
-    out += FG.ncaam(ng, now, MODEL["ncaam"])
+    ncaam_paused = "ncaam" in _paused()
+    ng = None if ncaam_paused else D.games("ncaam")
+    if not ncaam_paused:
+        out += FG.ncaam(ng, now, MODEL["ncaam"])
     # Shadow candidates (audited for shadow recording only). A failure here must never block production forecasts.
     for name, fn in (("player", lambda: _shadow_player_records(g, p, inj, info, now, pl) if pl else []),
-                     ("ncaam", lambda: __import__("labs.basketball.phase3.ncaam.shadow", fromlist=["records"]).records(ng, now))):
+                     ("ncaam", lambda: [] if ncaam_paused else __import__("labs.basketball.phase3.ncaam.shadow", fromlist=["records"]).records(ng, now))):
         try:
             out += fn()
         except Exception as ex:   # logged to stderr/daily.log, not fatal
@@ -62,7 +71,7 @@ def forecasts():
     return out
 
 
-def outcomes(pending):
+def outcomes_espn(pending):
     """pending: player ledger records whose games have elapsed. Uses ESPN game summaries (final games only)."""
     out, cache = [], {}
     for rec in pending:
@@ -86,3 +95,15 @@ def outcomes(pending):
                       "pra": r["points"] + r["rebounds"] + r["assists"]})
         out.append((eid, o, D.SUMMARY.format(gid)))
     return out
+
+
+# --- Active entry points (apex.daily): ESPN is paused (ops/source_policy.json), so the audited zero-cost live layer is used.
+# Audit: research/audits/AUDIT_PHASE4_NBA_LIVE.md. Rollback: point these two at forecasts_espn / outcomes_espn.
+def forecasts():
+    from labs.basketball import prospective_live
+    return prospective_live.forecasts()
+
+
+def outcomes(pending):
+    from labs.basketball import prospective_live
+    return prospective_live.outcomes(pending)

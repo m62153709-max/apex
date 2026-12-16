@@ -179,6 +179,7 @@ summary.ev-row:hover, details[open] > summary.ev-row { background: var(--raise);
 .demo-tag { font: 600 10.5px var(--mono); letter-spacing: 0.08em; color: #e8dcfb; background: #2a1d3d; border: 1px solid var(--hypo); padding: 0 6px; margin-right: 4px; }
 .fresh { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 0; font: 11px var(--mono); color: var(--ink-3); }
 .fresh .stale { color: var(--warn); }
+.fresh .paused { color: var(--s1); border: 1px dashed var(--s1); padding: 0 6px; border-radius: 3px; }
 .legend-box { margin: 14px 0 4px; border: 1px solid var(--rule); background: var(--surface); }
 .legend-box > summary { padding: 6px 12px; color: var(--ink-2); }
 .legend-box > div { padding: 4px 12px 12px; }

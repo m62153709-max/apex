@@ -1,0 +1,71 @@
+{
+ "id": "NFL-E42",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 4,
+ "title": "Information-matched baseline vs structural simulator: targets",
+ "hypothesis_ids": [
+  "NFL-H40"
+ ],
+ "task": "quantile",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "snap_counts",
+   "injuries",
+   "pbp",
+   "schedules"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 19983,
+  "train_period": "2013-(s-1) walk-forward",
+  "val_period": "2018-2021 (selection only)",
+  "test_period": "2022-2026 (previously examined seasons, L0)",
+  "selection_data": "validation 2018-2021"
+ },
+ "models": {
+  "tuned": {
+   "description": "Phase III tuned baseline (EW team volume, absence renormalisation)",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ctx": {
+   "description": "context-aware tuned baseline: same game-context inputs as the structural model",
+   "params": {},
+   "complexity": "medium"
+  },
+  "structural": {
+   "description": "Phase III frozen structural simulator (sf=0)",
+   "params": {},
+   "complexity": "high"
+  },
+  "p2prim": {
+   "description": "Phase II primary",
+   "params": {},
+   "complexity": "high"
+  }
+ },
+ "baseline": "ctx",
+ "primary": "structural",
+ "status": "Rejected",
+ "interpretation": "Test CRPS (conditional on playing, n=19983): Phase II primary 1.2226, Phase III tuned 1.2348, context-aware tuned 1.2265, structural 1.2292. P1 structural minus ctx +0.0027 [-0.0106,+0.0187] (minimum -0.0123, Holm p 1.000). P2 ctx minus tuned -0.0083 [-0.0121,-0.0044] (Holm 0.002). structural minus tuned -0.0056; ctx minus Phase II primary +0.0039 [-0.0003,+0.0080]; structural minus Phase II primary +0.0066. Marginal value on test (ctx without group minus ctx; positive = information helps): drop_script +0.0005; drop_weather -0.0003; drop_qb +0.0002; drop_status -0.0005; drop_role +0.0057; drop_absence -0.0007; drop_rest -0.0001; drop_ctxvol +0.0001; oracle_absence -0.0013; oracle_script -0.0097; noisy_weather -0.0004.",
+ "weaknesses": "Test seasons 2022-2026 are previously examined (L0): no Validated status possible. Selection on 2018-2021 only; n_variants_tried counts all validation tuning evaluations and all variants scored (ablations and oracle variants on validation and test). Context volume and corrector are fitted walk-forward; bins fit on in-sample corrected means (about 40 coefficients, negligible optimism). Weather is observed (not forecast); forecast-like noise is simulated, not archived forecasts. The realised-inactive and realised-script oracles use information unavailable before kickoff and are upper bounds. Status information is the final pre-game report; snapshots at other times are not stored. 2026 week 14 excluded (as Phase III).",
+ "next_action": "Independent audit of the information-parity comparison; no prospective proposal.",
+ "run_command": "uv run python -m labs.football.phase4.player.report_info",
+ "n_variants_tried": 1011,
+ "selection_data": "validation 2018-2021",
+ "minimum_effect": "1% of ctx CRPS",
+ "saved_at": "2026-12-16T06:19:52.955878+00:00"
+}

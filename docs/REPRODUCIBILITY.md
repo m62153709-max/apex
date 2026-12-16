@@ -52,6 +52,12 @@ Football (nflverse) and the Phase II and III additions are fetched by the first 
 lineups, depth charts, weather forecasts) is only valid as a timestamped snapshot collected at the time, and past ESPN
 scoreboard snapshots were not saved by the source.
 
+**Source policy and paused sources.** ESPN automated extraction is paused (`ops/source_policy.json`, enforced in `apex.data.fetch`), and the
+public repository ships no ESPN data, so a clone cannot collect it. Commands that would contact a paused host stop with `SourcePaused`; this is
+a policy state, not a bug. To configure the policy, edit `paused_hosts` in `ops/source_policy.json` (a JSON object mapping host to reason; subdomains
+match). Only remove a host if you have read that source's terms and are permitted to collect from it. Experiments that need ESPN-derived data
+reproduce only from cached or user-supplied copies; see [DATA_SOURCES.md](../DATA_SOURCES.md) for cleared and ambiguous replacements.
+
 ## 3. Rerunning
 
 ```bash

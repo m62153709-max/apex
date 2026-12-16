@@ -8,7 +8,7 @@
 modelling and machine learning, and where does knowledge end? Accuracy, calibration and honesty about uncertainty come
 first; whether any market is beatable is not the goal.
 
-**What it is.** A research system covering NBA, NCAA men's basketball, NFL, MLB and tennis. A team of role-specialised AI
+**What it is.** A research system that covered NBA, NCAA men's basketball, NFL, MLB and tennis and is now focused on the NBA (see [strategy](#current-strategy-nba-specialisation)). A team of role-specialised AI
 agents (under human direction) pre-registers experiments, builds models, and scores them with proper scoring rules; a
 separate **independent auditor** re-scores, tries to find leakage, and may reject any result; and an automated cycle writes
 forecasts to a **tamper-evident, hash-chained ledger before events happen**, so that models can eventually be judged on data nobody could have tuned on.
@@ -17,7 +17,36 @@ forecasts to a **tamper-evident, hash-chained ledger before events happen**, so 
 exaggerated gains by up to about three times. Most Phase III structural models (dynamic state-space ratings, hierarchical Bayes, structural
 simulators, lineup models) did not beat tuned baselines; what held up was mostly about *information* (who plays, who starts, how many opportunities) and a few
 well-estimated dynamic filters, with effects too small to confirm prospectively within a season. The prospective ledger is far
-too young to rate any model. See [Findings](#selected-empirical-findings) and [docs/FINDINGS.md](docs/FINDINGS.md).
+too young to rate any model. Phase IV (NFL and NBA player work, audited; MLB and tennis, not yet audited) repeated the pattern: information
+about who plays and in what role carries the signal, and structure on top of a strong equal-information baseline mostly does not
+(see below). See [Findings](#selected-empirical-findings) and [docs/FINDINGS.md](docs/FINDINGS.md).
+
+## Current strategy: NBA specialisation
+
+**What.** On 2026-12-16 the project changed from five sports in parallel to **one primary sport, the NBA**, with the NFL as fallback.
+`ops/focus.json` records the decision: the tennis lab and the NCAAM plugin (including the shadow `ncaam-v3.0-kf`) are paused; the NFL lab runs only
+passively (cheap archiving and the `nfl-v2.0` forecasts continue); the intelligence lab keeps archival collectors only. Nothing was deleted: code,
+data, research records and old ledger entries stay as they were. Research agents are assigned to NBA components (participation, minutes, usage,
+stat distributions, joint dependence, report timing, prospective data pipeline). Rationale and sources: [docs/STRATEGY.md](docs/STRATEGY.md) and
+[docs/NBA_ARCHITECTURE.md](docs/NBA_ARCHITECTURE.md).
+
+**Why the NBA.** It is the only sport here with a large effect that can be resolved prospectively: whether a player plays, given the official injury report
+(dropping a player's own report status costs +0.143 log loss in the Phase IV ablation, BB-E59, audited Replicated on seen seasons), at about 49 games a week
+and with daily information flow. The audited NFL headroom is thin and the sport is dormant after early February. A single sport also means that the
+prospective ledger can accumulate enough independent events in one place.
+
+**The data gate.** Specialising is only useful if outcomes arrive. After the ESPN pause (automated extraction of ESPN is paused, see
+[DATA_SOURCES.md](DATA_SOURCES.md)) there is **no cleared, authorised free source of NBA final scores and player box scores** for new games. Free and cleared today:
+the official injury-report PDFs, an expected-lineups archive, and partial scores (about 40% of games). The gate in `ops/focus.json` is a **deadline of 2027-01-15**: if by then
+a cleared, authorised source of NBA final scores and player box scores is feeding outcome reconciliation, the NBA stays primary; otherwise **the NFL becomes
+primary** (it is fully covered by open data). Closing the gap needs a decision by the maintainer (an account on a free tier, or a small paid month of a data provider);
+none has been made. Details are in [DATA_SOURCES.md](DATA_SOURCES.md).
+
+**Honest status.** The NBA live layer (`labs/basketball/prospective_live.py`) runs without ESPN and was approved to wire by the independent auditor, which is a check on the
+plumbing and not a model validation. Forecasting depends on a results source: model features go stale as completed results stop arriving, every record says so,
+and the layer refuses to forecast once results are more than 10 days old (about 2026-12-25 at current staleness). The **daily NBA research report** (`ops/daily_report.py`,
+the dashboard page `/daily`) applies strict gates and may well say **"insufficient evidence"**; on its first run (2026-12-16) it did exactly that. No NBA model is
+validated, and the ledger has too few resolved games to rate any model.
 
 | | |
 |---|---|
@@ -31,7 +60,7 @@ too young to rate any model. See [Findings](#selected-empirical-findings) and [d
 ## Contents
 
 [Capabilities](#key-capabilities) · [Architecture](#system-architecture) · [Methodology](#modelling-methodology) · [Statistics](#verified-statistics) ·
-[Findings](#selected-empirical-findings) · [Negative results](#negative-and-inconclusive-findings) · [Historical vs prospective](#historical-versus-prospective-evaluation) ·
+[Strategy](#current-strategy-nba-specialisation) · [Findings](#selected-empirical-findings) · [Negative results](#negative-and-inconclusive-findings) · [Historical vs prospective](#historical-versus-prospective-evaluation) ·
 [Auditing](#independent-auditing) · [Forecast workflow](#automated-forecasting-workflow) · [Install](#install-and-usage) · [Structure](#repository-structure) ·
 [Data](#data-and-licensing) · [Limitations](#known-limitations) · [Roadmap](#research-roadmap) · [AI-assisted](#ai-assisted-development) · [Docs](#documentation)
 
@@ -56,7 +85,7 @@ too young to rate any model. See [Findings](#selected-empirical-findings) and [d
 
 ```mermaid
 flowchart LR
-    SRC["Public data sources<br/>nflverse, sportsdataverse, Retrosheet,<br/>tennis match data, ESPN, Open-Meteo"] --> F["apex.data.fetch<br/>cache, SHA-256 manifest, licence"]
+    SRC["Public data sources<br/>nflverse, sportsdataverse, Retrosheet,<br/>tennis match data, NBA injury reports, Open-Meteo<br/>(ESPN paused)"] --> F["apex.data.fetch<br/>cache, SHA-256 manifest, licence"]
     F --> LABS["labs/ research code<br/>basketball, football, baseball,<br/>tennis, intelligence, mathematics"]
     LABS --> E["apex.experiment.save<br/>predictions + metadata"]
     E --> S["apex.scoring<br/>proper scores, clustered bootstrap"]
@@ -123,32 +152,35 @@ this block is typed by hand. The 11 "Validated" in Phase I are retrospective lab
 
 <!-- STATS:BEGIN -->
 <!-- stats:experiments:begin -->
-**Experiments: 191** (each is one pre-registered comparison against a baseline; audit status is the independent auditor's verdict, set only after the auditor re-scores the saved predictions).
+**Experiments: 217** (each is one pre-registered comparison against a baseline; audit status is the independent auditor's verdict, set only after the auditor re-scores the saved predictions).
 
 | Phase | Experiments | Validated | Replicated | Inconclusive | Rejected | Awaiting audit |
 |---|--:|--:|--:|--:|--:|--:|
 | I | 62 | 11 | 15 | 11 | 25 | 0 |
 | II | 58 | 0 | 22 | 28 | 8 | 0 |
 | III | 71 | 0 | 10 | 38 | 23 | 0 |
-| **All** | **191** | **11** | **47** | **77** | **56** | **0** |
+| 4 | 26 | 0 | 5 | 8 | 7 | 6 |
+| **All** | **217** | **11** | **52** | **85** | **63** | **6** |
+
+Awaiting audit means the author's status stands and no independent audit file exists yet: Phase 4: 2 Inconclusive, 4 Rejected.
 
 Phase III by workstream (BB basketball, NFL, MLB, TEN tennis, MATH mathematics, INT intelligence): BB 21 Inconclusive, 2 Replicated; MATH 3 Inconclusive, 8 Rejected, 4 Replicated; MLB 3 Inconclusive, 3 Replicated; NFL 8 Inconclusive, 9 Rejected; TEN 3 Inconclusive, 6 Rejected, 1 Replicated.
 <!-- stats:experiments:end -->
 
 <!-- stats:crosscheck:begin -->
-Cross-check against `artifacts/export/leaderboard.json` (191 entries): consistent.
+Cross-check against `artifacts/export/leaderboard.json` (217 entries): consistent.
 <!-- stats:crosscheck:end -->
 
 <!-- stats:ledger:begin -->
-**Forecast ledger** (counts only; last record written 2026-12-15 UTC; hash chain verified over 1178 records; 9 anchors):
+**Forecast ledger** (counts only; last record written 2026-12-16 UTC; hash chain verified over 1885 records; 13 anchors):
 
-- 1178 forecast **records** = 922 **distinct events** on 9 **distinct event dates**, from 8 model versions. Records are not independent: one game produces many player and horizon records.
-- 198 outcome records; 198 forecast events have a recorded outcome (219 forecast records, on 2 event dates).
+- 1885 forecast **records** = 975 **distinct events** on 9 **distinct event dates**, from 10 model versions. Records are not independent: one game produces many player and horizon records.
+- 214 outcome records; 214 forecast events have a recorded outcome (281 forecast records, on 3 event dates).
 
 | Sport | Records | Distinct events | Distinct event dates |
 |---|--:|--:|--:|
-| nba | 643 | 516 | 4 |
-| ncaam | 202 | 89 | 4 |
+| nba | 1184 | 539 | 5 |
+| ncaam | 368 | 119 | 5 |
 | nfl | 332 | 316 | 6 |
 | tennis | 1 | 1 | 1 |
 <!-- stats:ledger:end -->
@@ -159,23 +191,25 @@ Cross-check against `artifacts/export/leaderboard.json` (191 entries): consisten
 | Model version | Sport | Forecast records | Scored games | Event dates | Win log loss (games) | Reading |
 |---|---|--:|--:|--:|---|---|
 | `basketball-nba-logit+ridge-v1` | nba | 13 | 11 | 1 | 0.620 (11) | too few to judge |
-| `basketball-ncaam-logit+ridge-v1` | ncaam | 46 | 11 | 1 | 0.614 (11) | too few to judge |
+| `basketball-ncaam-logit+ridge-v1` | ncaam | 46 | 27 | 2 | 0.393 (27) | too few to judge |
 | `nba-v2.0` | nba | 273 | 11 | 1 | 0.612 (11) | too few to judge |
-| `nba-v2.1` | nba | 357 | 0 | 0 | n/a | too few to judge |
-| `ncaam-v2.0` | ncaam | 156 | 10 | 1 | 0.623 (10) | too few to judge |
+| `nba-v2.1` | nba | 574 | 0 | 0 | n/a | too few to judge |
+| `nba-v3.0-pplay-shadow` | nba | 324 | 0 | 0 | n/a | too few to judge |
+| `ncaam-v2.0` | ncaam | 212 | 26 | 2 | 0.300 (26) | too few to judge |
+| `ncaam-v3.0-kf` | ncaam | 110 | 0 | 0 | n/a | too few to judge |
 | `nfl-gamemodel-v1.0` | nfl | 17 | 1 | 1 | 0.356 (1) | too few to judge |
 | `nfl-v2.0` | nfl | 315 | 0 | 0 | n/a | too few to judge |
 | `tennis-v2.0` | tennis | 1 | 0 | 0 | n/a | too few to judge |
 
-No model has enough scored events for a prospective performance claim: the largest scored sample is 11 independent games, below the 100-game minimum, and no sample spans more than 1 event date(s).
+No model has enough scored events for a prospective performance claim: the largest scored sample is 27 independent games, below the 100-game minimum, and no sample spans more than 2 event date(s).
 <!-- stats:prospective:end -->
 
 <!-- stats:tests_python:begin -->
-**Tests:** 103 Python tests collected (`uv run pytest`).
+**Tests:** 136 Python tests collected (`uv run pytest`).
 <!-- stats:tests_python:end -->
 
 <!-- stats:tests_web:begin -->
-**Web tests:** 25 test cases (`cd web && npm test`).
+**Web tests:** 32 test cases (`cd web && npm test`).
 <!-- stats:tests_web:end -->
 <!-- STATS:END -->
 
@@ -193,6 +227,20 @@ Not betting advice; none is prospectively validated. Full detail: [docs/FINDINGS
 - **A conference-hierarchical NCAAM filter** beats a tuned Elo by 0.0075 (BB-E50, Inconclusive overall; BB-E57 Replicated on a 2008-10 out-of-era holdout for the tuned-Elo comparison only) but not detectably the stronger Phase I logistic model (-0.0011, interval includes 0). It is a shadow candidate only.
 - **Cheap baselines are competitive**: a penalised additive quantile regression is non-inferior (within 1%) to the Phase II boosted and Monte Carlo player-yardage models.
 
+**Phase IV (2026-12-16; independent audit of the NFL and NBA player work; all seen seasons, nothing Validated).** Of the 20 audited Phase IV experiments
+(NFL-E40 and E42 to E53, BB-E59 to E65; counted from `research/audits/*.json`): 0 Validated, 5 Replicated, 8 Inconclusive, 7 Rejected.
+- **NBA: own report status is the dominant information source for participation.** Dropping a player's own injury-report status costs +0.143 log loss (BB-E59, Replicated, player-clustered interval 0.135 to 0.151);
+  role history +0.0049 and teammate vacated minutes +0.0028 are small by comparison (these are unique incremental values; a shuffle ablation shows the model relies on role history more than removal suggests).
+- **NBA minutes** depend on role history (+0.125 CRPS) and teammate vacated minutes (+0.100); own status adds nothing once the player plays (BB-E60, Replicated).
+- **NBA horizon curve** (BB-E65, Replicated retrospectively): log loss rises from 0.2035 at one hour before tip to +0.021 (3 h), +0.043 (6 h), +0.078 (12 h), +0.087 (24 h) and +0.151 with no report. Report timing is the largest controllable information variable; there is no prospective evidence yet.
+- **NBA player stat distributions.** An additive quantile regression improves points CRPS by about 1.4% (BB-E63, Inconclusive); the claimed 3PM gain was an artefact of a handicapped baseline and reverses against a fair one.
+  Opponent adjustment (BB-E62) is Rejected (best -0.06% against a 0.5% minimum). The structural form points = pts3 + 3 x 3PM improves the joint energy score by about 0.7% (BB-E64, Inconclusive); the gain comes from the structure, not from a copula.
+- **NFL: a Gaussian copula for within-game dependence** is Replicated, scoped to four of five pair types on 2008-11 data (targets x receptions did not replicate) (NFL-E52).
+  **A key-number reweight of the margin distribution** is Replicated on 2000-02 data (-0.167 log score) as a *recalibration* of a lattice-blind Gaussian, not a better game model (NFL-E53).
+- **NFL structural simulator versus an equal-information baseline: the simulator loses** on six of seven targets (Rejected) and is Inconclusive on pass attempts. Caveat from the audit: the baseline received about 1,180 tuning evaluations and the simulator 2, so this is a conservative test of the simulator, not proof the class is inferior.
+- **MLB event-level simulator** (MLB-E26 to E29): no better than the Phase II logistic with starter (+0.0020 log loss); author statuses Rejected or Inconclusive. **Tennis filter ablations** (TEN-E27, E28): time evolution and hierarchy carry the filter; full filter versus the strongest Elo -0.0035 to -0.0039, Inconclusive after Holm.
+  These MLB and tennis results are **author statuses and have not yet been independently audited**.
+
 ## Negative and inconclusive findings
 
 These are as important as the positives and are kept in the record.
@@ -208,6 +256,7 @@ These are as important as the positives and are kept in the record.
 - **Reproduced literature effects that add nothing to forecasts**: hot hand, NFL bye week, eastward jet lag, weighted Elo.
 - **Apparent wins that did not survive scrutiny**: a $-0.99\%$ pooled conformal gain was an artefact of pooling (85% from one file; experiment-level mean $-0.14\%$, interval includes 0; Inconclusive); a $-0.127$ NFL log-score gain (NFL-E36) was real and out of sample but exploratory, and only shows that a Gaussian cannot represent the score lattice, not a better game model.
 - **Win-probability gains of 0.002 to 0.01 log loss cannot be confirmed prospectively within a season** in any sport (thousands of games are needed).
+- **Phase IV**: the NFL structural simulator lost to a strong equal-information baseline (with a tuning-budget caveat); NBA opponent adjustment and the claimed 3PM quantile gain did not survive; a baseline-handicap defect was found by the auditor in BB-E63 and several statuses were changed (BB-E62 to Rejected, NFL-E47 to Inconclusive).
 
 ## Historical versus prospective evaluation
 
@@ -235,11 +284,11 @@ and many baseline-strength problems. See [docs/AUDITING.md](docs/AUDITING.md).
 
 ## Automated forecasting workflow
 
-Six cycles per day (07:00, 11:00, 15:00, 17:30, 19:00, 22:00 local) run `python -m apex.daily`: each lab's plugin proposes forecasts for events that
+Six cycles per day (07:00, 11:00, 15:00, 17:30, 19:00, 22:00 local) run `python -m apex.daily`: each active lab's plugin (labs paused in `ops/focus.json` are skipped) proposes forecasts for events that
 have not started; the runner tags the horizon (`T-6h`, `T-24h`, `T-7d`, `early`), records them in the ledger (refusing started
 events, first record wins), reconciles final scores and player outcomes from public sources, writes an **anchor** (head hash and
 count), then rescores everything and exports the results for the terminal. The scheduler is a macOS LaunchAgent (`ops/schedule.py`); it runs only while the
-user is logged in, and a missed slot is lost, not invented. Heavy research jobs share the machine through `apex.resources`.
+user is logged in, and a missed slot is lost, not invented. Heavy research jobs share the machine through `apex.resources` (at most two at once, lowered priority). A separate 3-hourly job archives Open-Meteo weather forecasts for upcoming NFL games (`ops/weather_archive.py`), and `ops/daily_report.py` writes the daily NBA research report (see the strategy section).
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PROSPECTIVE.md](docs/PROSPECTIVE.md).
 
 ## Install and usage
@@ -287,7 +336,7 @@ Generated indexes: `EXPERIMENT_REGISTRY.md`, `MODEL_REGISTRY.md`, `HYPOTHESIS_RE
 
 Raw data is **not** redistributed here and keeps the terms of its source: some sources are permissive (nflverse and
 sportsdataverse CC BY 4.0), some are non-commercial or share-alike (tennis match and charting data, CC BY-NC-SA 4.0; Open-Meteo free tier),
-some are "facts only, do not redistribute" (ESPN public JSON, NBA.com, whose terms also bar gambling use), and Retrosheet requires its notice.
+some are "facts only, do not redistribute" (ESPN public JSON, now paused; NBA.com, whose terms also restrict gambling-related use), and Retrosheet requires its notice.
 Read [DATA_SOURCES.md](DATA_SOURCES.md) before using or republishing anything derived from them. The repository's own licence has
 not been chosen yet; see [docs/LICENSE_DECISION.md](docs/LICENSE_DECISION.md). Until a licence file is added, all rights are reserved.
 
@@ -303,16 +352,17 @@ not been chosen yet; see [docs/LICENSE_DECISION.md](docs/LICENSE_DECISION.md). U
 - **Auditor independence is of process and code, not of model family.** The auditor is also an AI agent; humans set direction and reviewed outcomes but did not re-derive the statistics.
 - **Platform**: scheduler and file protection target macOS; the ledger needs POSIX locks; Windows is unsupported. The scheduler runs only while a machine is awake and logged in.
 - **Data terms** limit redistribution and commercial use; some upstream sources are undocumented APIs that can change.
-- **Not done**: NBA player-stat quantile/GAM comparison, copula dependence for joint scores, an MLB prospective plugin, NCAAM player research.
+- **Not done**: independent audit of the Phase IV MLB and tennis work, an MLB prospective plugin, NCAAM player research (paused). Done in Phase IV and audited: the NBA additive quantile/GAM comparison and NFL copula dependence.
+- **Data dependency**: NBA forecasting needs a results source that is not yet cleared and authorised (the data gate above); until then forecasts are made on stale features and flagged as such.
 - **Repository state**: some documents (for example `LAB_STATE.md`) are working notes and may lag the generated statistics; trust the statistics block and the audit JSON files.
 
 ## Research roadmap
 
 1. **Let the ledger accumulate; judge only at pre-specified sample sizes.** No model is rated before it has the independent events its power calculation requires.
-2. **Run audited candidates in shadow mode** (NBA participation, NCAAM hierarchical filter) beside their incumbents, with fallback and horizon-matched pairing; add an MLB plugin before opening day.
-3. **Pre-register and test the unclaimed leads on new data**: the tennis total-games distribution from the serve-uncertainty chain and the NFL score-lattice recalibration.
+2. **Close the NBA data gate by 2027-01-15** (a cleared, authorised source of final scores and player box scores) or move the primary focus to the NFL; keep running the NBA participation shadow model beside its incumbent, with fallback and horizon-matched pairing.
+3. **NBA research queue** ([docs/NBA_ARCHITECTURE.md](docs/NBA_ARCHITECTURE.md)): horizon-conditioned participation, minutes given teammate absences, unlisted-player participation, calibration monitoring; gates are prospective game counts, and no claim is made before them.
 4. **Build future models against absence-aware, equal-effort baselines** and favour targets with larger effect-to-noise ratios (participation, minutes, workload, quantiles).
-5. **Close the audit defect list and the data-terms review**, then extend to NCAAM player research and the unrun mathematics studies (opponent-adjusted unbalanced schedules, copulas for joint scores).
+5. **Close the audit defect list and the data-terms review.** Expansion to another sport only after the NBA has reliable pipelines and enough prospective evidence; paused work (tennis, NCAAM) is preserved, not abandoned.
 
 ## AI-assisted development
 
@@ -330,6 +380,6 @@ mostly of unproven value out of sample. Use at your own risk.
 
 ## Documentation
 
-[ARCHITECTURE](docs/ARCHITECTURE.md) · [MODELS](docs/MODELS.md) · [EVALUATION](docs/EVALUATION.md) · [PROSPECTIVE](docs/PROSPECTIVE.md) ·
+[STRATEGY](docs/STRATEGY.md) · [NBA_ARCHITECTURE](docs/NBA_ARCHITECTURE.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [MODELS](docs/MODELS.md) · [EVALUATION](docs/EVALUATION.md) · [PROSPECTIVE](docs/PROSPECTIVE.md) ·
 [AUDITING](docs/AUDITING.md) · [FINDINGS](docs/FINDINGS.md) · [REPRODUCIBILITY](docs/REPRODUCIBILITY.md) · [LICENSE_DECISION](docs/LICENSE_DECISION.md) ·
 [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [Research charter](RESEARCH_CHARTER.md) · [Protocol](research/PROTOCOL.md)

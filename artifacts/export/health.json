@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-15T23:57:24.481000+00:00",
+ "as_of": "2026-12-16T17:31:21.532702+00:00",
  "scheduler": {
   "label": "local.apex.daily",
   "loaded": true,
   "plist_exists": true,
   "state": "loaded, idle until next slot",
-  "runs": 0,
-  "last_exit_code": "(never exited)",
+  "runs": 4,
+  "last_exit_code": "0",
   "slots_local": [
    "07:00",
    "11:00",
@@ -18,16 +18,17 @@
  },
  "daily_log": {
   "exists": true,
-  "last_modified": "2026-12-15T23:05:47.687823+00:00",
-  "n_lines": 6,
-  "n_cycles_logged": 3,
+  "last_modified": "2026-12-16T16:01:09.758994+00:00",
+  "n_lines": 12,
+  "n_cycles_logged": 7,
   "last_cycle_summary": {
    "basketball": {
-    "new": 60,
-    "refused": 2,
-    "offered": 296,
+    "new": 0,
+    "refused": 0,
+    "offered": 0,
     "outcomes": 0,
-    "errors": 0
+    "errors": 0,
+    "paused": "apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md)."
    },
    "football": {
     "new": 0,
@@ -48,89 +49,118 @@
     "refused": 0,
     "offered": 0,
     "outcomes": 0,
-    "errors": 0
+    "errors": 0,
+    "paused": "apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md)."
+   },
+   "reconcile": {
+    "errors": 0,
+    "paused": "SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md)."
    }
   },
   "errors": [
    "{\"basketball\": {\"new\": 148, \"refused\": 0, \"offered\": 296, \"outcomes\": 17, \"errors\": 0}, \"football\": {\"new\": 3, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": ",
    "{\"basketball\": {\"new\": 113, \"refused\": 0, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0",
-   "{\"basketball\": {\"new\": 60, \"refused\": 2, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0,"
+   "{\"basketball\": {\"new\": 60, \"refused\": 2, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0,",
+   "{\"basketball\": {\"new\": 387, \"refused\": 0, \"offered\": 568, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0",
+   "{\"basketball\": {\"new\": 320, \"refused\": 0, \"offered\": 557, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0",
+   "{\"basketball\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0, \"paused\": \"apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/report",
+   "{\"basketball\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0, \"paused\": \"apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/report"
   ],
   "tail": [
-   "{\"basketball\": {\"new\": 148, \"refused\": 0, \"offered\": 296, \"outcomes\": 17, \"errors\": 0}, \"football\": {\"new\": 3, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}}",
-   "recorded 0 outcomes; 0 elapsed forecasts still without a final score",
-   "{\"basketball\": {\"new\": 113, \"refused\": 0, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}}",
-   "recorded 0 outcomes; 1 elapsed forecasts still without a final score",
-   "{\"basketball\": {\"new\": 60, \"refused\": 2, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}}"
+   "{\"basketball\": {\"new\": 387, \"refused\": 0, \"offered\": 568, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}}",
+   "recorded 16 outcomes; 1 elapsed forecasts still without a final score",
+   "{\"basketball\": {\"new\": 320, \"refused\": 0, \"offered\": 557, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}}",
+   "{\"basketball\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0, \"paused\": \"apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).\"}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0, \"paused\": \"apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).\"}, \"reconcile\": {\"errors\": 0, \"paused\": \"SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).\"}}",
+   "{\"basketball\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0, \"paused\": \"apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).\"}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0, \"paused\": \"apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).\"}, \"reconcile\": {\"errors\": 0, \"paused\": \"SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).\"}}"
   ]
  },
  "last_cycle": {
-  "started": "2026-12-15T20:01:14.130962+00:00",
-  "finished": "2026-12-15T23:05:47.478956+00:00",
-  "ledger_records": 1178,
+  "started": "2026-12-16T16:00:06.509535+00:00",
+  "finished": "2026-12-16T16:01:09.672910+00:00",
+  "ledger_records": 1885,
   "ok": true
  },
  "last_successful_cycle": {
-  "started": "2026-12-15T20:01:14.130962+00:00",
-  "finished": "2026-12-15T23:05:47.478956+00:00",
-  "ledger_records": 1178
+  "started": "2026-12-16T16:00:06.509535+00:00",
+  "finished": "2026-12-16T16:01:09.672910+00:00",
+  "ledger_records": 1885
  },
  "plugins": {
   "basketball": {
-   "last_run_finished": "2026-12-15T23:05:47.478956+00:00",
-   "outcome": "ok",
-   "new_records": 60,
-   "offered": 296,
+   "last_run_finished": "2026-12-16T16:01:09.672910+00:00",
+   "outcome": "paused",
+   "paused": "apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).",
+   "new_records": 0,
+   "offered": 0,
    "outcomes_recorded": 0,
    "errors": []
   },
   "football": {
-   "last_run_finished": "2026-12-15T23:05:47.478956+00:00",
+   "last_run_finished": "2026-12-16T16:01:09.672910+00:00",
    "outcome": "ok",
+   "paused": null,
    "new_records": 0,
    "offered": 312,
    "outcomes_recorded": 0,
    "errors": []
   },
   "intelligence": {
-   "last_run_finished": "2026-12-15T23:05:47.478956+00:00",
+   "last_run_finished": "2026-12-16T16:01:09.672910+00:00",
    "outcome": "ok",
+   "paused": null,
    "new_records": 0,
    "offered": 0,
    "outcomes_recorded": 0,
    "errors": []
   },
   "tennis": {
-   "last_run_finished": "2026-12-15T23:05:47.478956+00:00",
-   "outcome": "ok",
+   "last_run_finished": "2026-12-16T16:01:09.672910+00:00",
+   "outcome": "paused",
+   "paused": "apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).",
    "new_records": 0,
    "offered": 0,
    "outcomes_recorded": 0,
+   "errors": []
+  },
+  "reconcile": {
+   "last_run_finished": "2026-12-16T16:01:09.672910+00:00",
+   "outcome": "paused",
+   "paused": "SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/reports/phase4_data_sources.md).",
+   "new_records": null,
+   "offered": null,
+   "outcomes_recorded": null,
    "errors": []
   }
  },
  "errors": [
   "{\"basketball\": {\"new\": 148, \"refused\": 0, \"offered\": 296, \"outcomes\": 17, \"errors\": 0}, \"football\": {\"new\": 3, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": ",
   "{\"basketball\": {\"new\": 113, \"refused\": 0, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0",
-  "{\"basketball\": {\"new\": 60, \"refused\": 2, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0,"
+  "{\"basketball\": {\"new\": 60, \"refused\": 2, \"offered\": 296, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0,",
+  "{\"basketball\": {\"new\": 387, \"refused\": 0, \"offered\": 568, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0",
+  "{\"basketball\": {\"new\": 320, \"refused\": 0, \"offered\": 557, \"outcomes\": 0, \"errors\": 0}, \"football\": {\"new\": 0, \"refused\": 0, \"offered\": 312, \"outcomes\": 0, \"errors\": 0}, \"intelligence\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0}, \"tennis\": {\"new\": 0, \"refused\": 0, \"offered\": 0",
+  "{\"basketball\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0, \"paused\": \"apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/report",
+  "{\"basketball\": {\"new\": 0, \"refused\": 0, \"offered\": 0, \"outcomes\": 0, \"errors\": 0, \"paused\": \"apex.data.SourcePaused: SourcePaused: site.api.espn.com - Paused 2026-12-16 by founder directive: ESPN terms read as prohibiting automated extraction. Replacement sources under investigation (research/report"
  ],
  "last_data_refresh": {
-  "nba: NBA official injury report (public PDF)": "2026-12-15T23:29:49.286582+00:00",
-  "nba: sportsdataverse-data (official NBA injury reports)": "2026-12-15T23:29:49.142128+00:00",
-  "ncaam: ESPN public scoreboard": "2026-12-15T23:29:47.196623+00:00",
-  "nba: ESPN public scoreboard": "2026-12-15T23:29:42.233721+00:00",
-  "tennis: ESPN public scoreboard": "2026-12-15T23:05:45.680831+00:00",
-  "tennis: stats.tennismylife.org (refresh)": "2026-12-15T23:05:37.203080+00:00",
-  "nfl: open-meteo": "2026-12-15T23:03:18.855028+00:00",
-  "nfl: espn": "2026-12-15T23:03:10.902932+00:00",
-  "nba: espn": "2026-12-15T23:03:10.075708+00:00",
-  "nfl: nflverse": "2026-12-15T23:03:08.829168+00:00",
-  "nba: nba.com": "2026-12-15T23:03:03.993669+00:00",
-  "nfl: nflverse-data snap_counts (refresh)": "2026-12-15T22:49:13.929357+00:00",
-  "nfl: nflverse-data injuries (refresh)": "2026-12-15T22:49:13.230585+00:00",
-  "nfl: nflverse-data stats_player (refresh)": "2026-12-15T22:49:06.180304+00:00",
-  "nfl: nflverse-data pbp (refresh)": "2026-12-15T22:49:05.458320+00:00",
-  "nfl: nflverse-data schedules (refresh)": "2026-12-15T22:49:04.128948+00:00",
+  "nba: NBA official injury report (public PDF)": "2026-12-16T16:49:44.882726+00:00",
+  "nba: sportsdataverse-data (official NBA injury reports)": "2026-12-16T16:49:44.383051+00:00",
+  "nba: TheSportsDB eventsday": "2026-12-16T16:40:07.208495+00:00",
+  "nfl: Open-Meteo forecast API": "2026-12-16T16:05:05.119604+00:00",
+  "nfl: nflverse-data": "2026-12-16T16:05:03.663129+00:00",
+  "nfl: open-meteo": "2026-12-16T16:01:03.575359+00:00",
+  "nfl: nflverse": "2026-12-16T16:00:55.575872+00:00",
+  "nba: nba.com": "2026-12-16T16:00:53.682824+00:00",
+  "nfl: nflverse-data snap_counts (refresh)": "2026-12-16T16:00:20.585700+00:00",
+  "nfl: nflverse-data injuries (refresh)": "2026-12-16T16:00:16.707889+00:00",
+  "nfl: nflverse-data stats_player (refresh)": "2026-12-16T16:00:14.511588+00:00",
+  "nfl: nflverse-data pbp (refresh)": "2026-12-16T16:00:14.038951+00:00",
+  "nfl: nflverse-data schedules (refresh)": "2026-12-16T16:00:12.778815+00:00",
+  "tennis: ESPN public scoreboard": "2026-12-16T03:05:43.458660+00:00",
+  "ncaam: ESPN public scoreboard": "2026-12-16T03:05:40.833155+00:00",
+  "tennis: stats.tennismylife.org (refresh)": "2026-12-16T03:05:39.335111+00:00",
+  "nfl: espn": "2026-12-16T03:05:26.693328+00:00",
+  "nba: espn": "2026-12-16T03:05:25.936430+00:00",
+  "nba: ESPN public scoreboard": "2026-12-16T03:00:12.942859+00:00",
   "mlb: Retrosheet game logs": "2026-12-15T07:36:52.489019+00:00",
   "tennis: Aneeshers/tennis-sackmann-archive mirror of Sackmann tennis_wta": "2026-12-15T07:35:41.728124+00:00",
   "tennis: Aneeshers/tennis-sackmann-archive mirror of Sackmann tennis_atp": "2026-12-15T07:35:40.659699+00:00",
@@ -168,12 +198,14 @@
   "nfl: nflverse/nfldata": "2026-12-14T03:52:32.491199+00:00"
  },
  "ledger": {
-  "records": 1178,
-  "last_generated_at": "2026-12-15T22:48:58.930563+00:00",
-  "outcomes": 198
+  "records": 1885,
+  "last_generated_at": "2026-12-16T03:04:35.444471+00:00",
+  "outcomes": 214
  },
- "next_expected_slot_local": "2026-12-15T19:00:00-05:00",
+ "next_expected_slot_local": "2026-12-16T15:00:00-05:00",
  "warnings": [
-  "LaunchAgent loaded but has never run (runs = 0); normal until its first slot"
+  "Source paused by policy: basketball",
+  "Source paused by policy: tennis",
+  "Source paused by policy: reconcile"
  ]
 }

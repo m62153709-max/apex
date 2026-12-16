@@ -1,0 +1,21 @@
+{
+ "id": "NFL-E52",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions (artifacts/predictions) with width-weighted quantile CRPS (reproduces the lab's means to 4 decimals), bootstrap clustered by day, ISO week, game and player (widest kept), 2000 draws; code labs/audit/phase4/. Pre-registration/freeze order checked from file times and re-hashed against FROZEN_*.md (all hashes match the files on disk). Not rerun: ctx tuning (696 + 486 evaluations), the 203 variant CRPS caches (preds/*.npz), the Phase III structural simulation, the validation ablations, and the pass-yds/rush-yds/receptions shuffle ablations.",
+ "checks": [
+  "Own rescoring of the 16-cell log score n=79702: Gaussian copula minus independence -0.3064 [-0.3122,-0.3006]; mixture minus copula -0.00110 (immaterial).",
+  "By pair (L0): carries|rush_yds -0.3149 [-0.3288,-0.3001]; pass_att|pass_yds -0.2157 [-0.2388,-0.1917]; qb_att_rb_car -0.0085 [-0.0152,-0.0017]; qb_recyds -0.0873 [-0.1017,-0.0733]; rec|rec_yds -0.3843 [-0.3941,-0.3745]; targets|rec -0.3949 [-0.4057,-0.3838]; targets|rec_yds -0.2551 [-0.2637,-0.2467]; wr1_wr2_recyds +0.0004 [-0.0002,+0.0010].",
+  "Randomised PIT: saved test PIT marginals are near uniform (KS 0.010-0.052; worst carries/QB x RB), the 16-cell score is a proper score for the cell distribution but is blind to marginal miscalibration and to within-cell structure; the energy score of the standardised bivariate (computed by the lab) has the same sign for every pair with non-trivial dependence (WR1 x WR2 is 0.0000). Fixed seeds (PIT seed 7 for all L0 pairs, 5 for L1, energy 100+season/9) mean one randomisation draw; its sampling noise is not in the CIs but is tiny against effects of 0.2-0.4 nats.",
+  "L1 2008-2011 (one look, guard file present, rho frozen on 2012-17 before the look, FROZEN_dep hash at 00:09:09 precedes the look at 00:09:22): Gaussian copula minus independence receptions x yards -0.332, carries x yards -0.384, pass att x yards -0.259, QB x top receiver -0.070, Holm 0.00125 each (lab values, read from dep_l1_results.json; frozen rho equal or near in-window rho 0.70/0.70, 0.82/0.82, 0.42/0.40, 0.82/0.76). Targets x receptions does NOT replicate (+0.036 [-0.126,+0.228]; frozen rho 0.84 vs in-window 0.54)."
+ ],
+ "issues": [
+  "Replicated applies to the four pair types that replicated out of era (same-player receptions x yards, carries x yards, pass attempts x yards, and QB x top receiver); targets x receptions is not replicated, and the L1 marginals (EW-mean empirical bins) differ from the L0 simulator marginals, so L1 replicates the dependence parameter, not the simulator.",
+  "Mild L1 contamination: the 2012-2017 PITs used to fit rho have marginal bins trained on seasons < s from 2006, i.e. including 2008-2011 outcomes. Only the marginal quantile bins, not the dependence parameters, touch the look window; effect on rho judged negligible but the 'frozen on 2012-17 only' wording is slightly too strong.",
+  "Same-player pairs (receptions x yards, targets x receptions, carries x yards, attempts x yards) are mechanically dependent; independence is not an informative comparator, the copula is the right floor. The Gaussian copula cannot represent the support constraint receptions <= targets.",
+  "Pair types are pooled in one record (79,702 rows, but only about 1,350 games); targets x receptions and targets x yards use data from 2009 on in L1 only (targets were recorded from 2009).",
+  "Level L1 is seen-era-independent but the L0 results remain seen seasons: no Validated."
+ ],
+ "note": "Replicated (L1, scoped). The finding is real but modest in scientific content: the dependence is largely a counting identity.",
+ "audited_at": "2026-12-16"
+}

@@ -1,0 +1,66 @@
+{
+ "id": "NFL-E50",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 4,
+ "title": "Opponent-defence-vs-position adjustment on top of the context-aware baseline (pooled, standardised)",
+ "hypothesis_ids": [
+  "NFL-H41"
+ ],
+ "task": "quantile",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "snap_counts",
+   "injuries",
+   "pbp",
+   "schedules"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 83841,
+  "train_period": "2013-(s-1) walk-forward",
+  "val_period": "2018-2021 (selection only)",
+  "test_period": "2022-2026 (previously examined seasons, L0)",
+  "selection_data": "validation 2018-2021"
+ },
+ "models": {
+  "ctx": {
+   "description": "ctx",
+   "params": {},
+   "complexity": "medium"
+  },
+  "opp_raw": {
+   "description": "opp_raw",
+   "params": {},
+   "complexity": "medium"
+  },
+  "opp_shrunk": {
+   "description": "opp_shrunk",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "ctx",
+ "primary": "opp_shrunk",
+ "status": "Inconclusive",
+ "interpretation": "Pooled standardised CRPS, n=83841: ctx 0.3687, opp_raw 0.3683, opp_shrunk 0.3684. opp_shrunk minus ctx: -0.0003 [-0.0004,-0.0001] (minimum -0.0018); mean relative change across the 7 stats -0.07%. Per stat (raw CRPS difference, Holm over 7): targets -0.0004 (Holm 1.000); rec -0.0009 (Holm 0.648); rec_yds -0.0089 (Holm 0.273); carries -0.0015 (Holm 0.648); rush_yds -0.0105 (Holm 1.000); pass_att -0.0025 (Holm 1.000); pass_yds -0.0319 (Holm 1.000). Shrinkage value (opp_shrunk minus opp_raw) per stat: targets +0.0003; rec +0.0003; rec_yds -0.0017; carries +0.0008; rush_yds +0.0019; pass_att +0.0005; pass_yds -0.0107. Position-interaction variant minus shrunk: targets -0.0000; rec +0.0003; rec_yds +0.0061; carries +0.0004; rush_yds +0.0003; pass_att +0.0013; pass_yds -0.0508.",
+ "weaknesses": "Test seasons 2022-2026 are previously examined (L0): no Validated status possible. Selection on 2018-2021 only; n_variants_tried counts all validation tuning evaluations and all variants scored (ablations and oracle variants on validation and test). Context volume and corrector are fitted walk-forward; bins fit on in-sample corrected means (about 40 coefficients, negligible optimism). Weather is observed (not forecast); forecast-like noise is simulated, not archived forecasts. The realised-inactive and realised-script oracles use information unavailable before kickoff and are upper bounds. Status information is the final pre-game report; snapshots at other times are not stored. 2026 week 14 excluded (as Phase III). Stacked across stats after standardisation; group__pos holds the stat name.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.football.phase4.player.report_info",
+ "n_variants_tried": 1011,
+ "selection_data": "validation 2018-2021",
+ "minimum_effect": "0.5% of baseline CRPS",
+ "saved_at": "2026-12-16T06:19:56.042513+00:00"
+}

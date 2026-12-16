@@ -1,0 +1,71 @@
+{
+ "id": "BB-E63",
+ "title": "NBA points given minutes: additive quantile regression / GAM / boosted QR vs NB simple baseline (MATH-E37)",
+ "hypothesis_ids": [
+  "BB-P4-H1"
+ ],
+ "task": "quantile",
+ "dataset": {
+  "sources": [
+   "Phase II/III research frames (sportsdataverse box scores, official NBA injury reports)"
+  ],
+  "n_train": null,
+  "n_val": null,
+  "n_test": 63641,
+  "train_period": "walk-forward",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027 seen seasons, one frozen evaluation",
+  "population": "played rows, one per player-game"
+ },
+ "models": {
+  "nb_baseline": {
+   "description": "nb_baseline",
+   "params": {},
+   "complexity": 3
+  },
+  "additive_qr": {
+   "description": "additive_qr",
+   "params": {},
+   "complexity": 3
+  },
+  "boosted_qr": {
+   "description": "boosted_qr",
+   "params": {},
+   "complexity": 3
+  },
+  "nb_gam": {
+   "description": "nb_gam",
+   "params": {},
+   "complexity": 3
+  },
+  "phase2_boost": {
+   "description": "phase2_boost",
+   "params": {},
+   "complexity": 3
+  }
+ },
+ "baseline": "nb_baseline",
+ "primary": "additive_qr",
+ "status": "Preliminary",
+ "interpretation": "Quantile CRPS vs NB baseline, test: additive QR pts -1.36% [-1.48,-1.25], 3PM -1.11%, reb +0.07%, ast -0.15%; NB-GAM pts -0.64%; boosted QR +1.5% (reb) worse. Meets the 1% minimum for pts and 3PM only (CIs from 40-row blocks, approximate).",
+ "weaknesses": "Seen seasons; continuity-corrected NB quantiles for the baseline; conditional on minutes.",
+ "next_action": "Independent audit.",
+ "n_variants_tried": 140,
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 4,
+ "selection_data": "validation seasons 2023-2024 walk-forward; test 2025-27 seen (burned) seasons, evaluated once with the frozen spec",
+ "run_command": "uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "saved_at": "2026-12-16T16:59:17.180136+00:00"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "BB-E62",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions/intermediates with own metric code (labs/audit/phase4_nba_player/), bootstrap by date, game and player (widest kept), 2000 draws. Own discrete CRPS from saved pmfs (pts) and from the lab's per-row CRPS arrays (all five stats). Freeze order from file mtimes: FROZEN_HASHES.json 02:01:16 (local; = 07:01Z) re-hashed, all 7 code files + common.py match; first test outputs 02:01:37 (part), 08:05 (minutes), 10:11 (horizon), 10:53 (perf). Second freeze FROZEN_HASHES_2.json 11:44:11, first gamqr test file 11:45:35, first copula test file 11:46:35; gamqr.py now hashes 6024..43bb vs frozen cb1cb6..e4 (disclosed post-freeze edit, mtime 11:46:19, after the first gamqr test output and equal to the prereg mtime). The prereg is not hashed; its mtime (11:46:19) is after all test runs, so 'written before test' cannot be verified for the original table, only for the frozen json/code files. Not rerun: validation selection passes (88 + 144 + 140 fits), the minutes refits (BB-E60), the boosted/GAM refits other than pts 2025, the Phase II/III upstream frames (rebuilt only inside the leakage pipeline test), prospective data (none exist for this workstream).",
+ "checks": [
+  "pts: adjT1 minus base_new -0.0004 [-0.0007,-0.0001] (-0.015%); adjPR1500 +0.0008 [-0.0003,+0.0019] (+0.031%); ctxPR1500 +0.0011 [-0.0000,+0.0021] (+0.041%).",
+  "All five stats, relative to base_new (%): adjT1 pts -0.015, reb +0.004, ast -0.008, fg3a -0.061, fg3m -0.012; adjPR1500 pts +0.031, reb +0.086, ast +0.092, fg3a +0.049, fg3m +0.133; ctxPR1500 pts +0.041, reb +0.091, ast +0.111, fg3a +0.098, fg3m +0.024. Largest gain 0.061% (3PA, adjT1), 8 times below the 0.5% minimum; position x role variants are worse on every stat.",
+  "Leakage: scrambling the outcomes (minutes, stats, played) of all rows after 2025-01-01 leaves the position and position x role allowance ratios and the EW history sums of earlier rows unchanged (max abs diff pos1500 0.0e+00, pr1500 0.0e+00, EW pts 0.0e+00, 3PM 0.0e+00); later rows change, so the test has power."
+ ],
+ "issues": [
+  "Author status Inconclusive; I record Rejected because the pre-registered minimum (0.5% relative, Holm m=15) is missed by every one of 15 tests and the position/role variants are significantly worse. The hypothesis record already says Rejected for H2.",
+  "Saved record contains pts only; the other stats are in intermediates.",
+  "All test seasons 2025-27 were already scored in Phases II-III and no untouched player-level seasons exist, so nothing here can be Validated; Replicated is the ceiling."
+ ],
+ "note": "Opponent adjustment is statistically visible for team allowance (adjT1) but 8x below any practical minimum; position/role opponent defence is not supported.",
+ "audited_at": "2026-12-16"
+}

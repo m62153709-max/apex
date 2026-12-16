@@ -1,0 +1,14 @@
+{
+ "_comment": "Strategic focus (founder pivot 2026-12-16). Primary sport gets the research and collection budget; paused labs are skipped by apex.daily and keep their code, data and documentation. Change only on founder direction.",
+ "primary_sport": "nba",
+ "fallback_sport": "nfl",
+ "data_gate": {"deadline": "2027-01-15", "condition": "a cleared, authorised source for NBA final scores and player box scores exists and is feeding outcome reconciliation; otherwise NFL becomes primary"},
+ "paused_labs": {
+  "tennis": "Paused by strategic focus 2026-12-16; also ESPN-dependent. Code and research preserved.",
+  "ncaam": "Paused by strategic focus 2026-12-16 (NCAAM plugin part, incl. shadow ncaam-v3.0-kf). Code and research preserved."
+ },
+ "passive_labs": {
+  "football": "Cheap passive archiving and the nfl-v2.0 forecasts continue as the fallback; no active research agents.",
+  "intelligence": "Archival collectors only."
+ }
+}

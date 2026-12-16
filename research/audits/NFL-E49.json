@@ -1,0 +1,20 @@
+{
+ "id": "NFL-E49",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions (artifacts/predictions) with width-weighted quantile CRPS (reproduces the lab's means to 4 decimals), bootstrap clustered by day, ISO week, game and player (widest kept), 2000 draws; code labs/audit/phase4/. Pre-registration/freeze order checked from file times and re-hashed against FROZEN_*.md (all hashes match the files on disk). Not rerun: ctx tuning (696 + 486 evaluations), the 203 variant CRPS caches (preds/*.npz), the Phase III structural simulation, the validation ablations, and the pass-yds/rush-yds/receptions shuffle ablations.",
+ "checks": [
+  "Own rescoring of the pooled standardised stack n=83841: ctx minus tuned -0.00218 -0.00290..-0.00142 (all four clusters exclude 0; about -0.39%), minimum 1% not met.",
+  "Structural minus ctx pooled +0.00233 [-0.00052,+0.00553] (game/player clusters exclude 0 on the adverse side; day/week include it).",
+  "Real but small information value of the context features given to a simple baseline."
+ ],
+ "issues": [
+  "Tuning budget is lopsided: the ctx baseline received 696 validation evaluations (+486 in the superseded first run, 1,182 in total) while the structural simulator received 2 validation configurations (Phase III n_variants 428 = 421 baseline + 2 structural + 5 ablations). The simulator was never tuned in the information-matched setting, so 'structural minus ctx' is a conservative test of the simulator, not an equal-budget contest.",
+  "n_variants_tried = 1011 omits the superseded first tuning run (486 evaluations in ctx_config_run1_superseded.json); the author text says both runs were counted, the sum 696+112+182+21 shows they were not. True count >= 1,497.",
+  "FROZEN_info.md was written at 00:00:46, 24 s after the test job started (first test cache 00:00:22). Judged harmless: every hashed file (ctxbase, variants, run_info, common4, oppadj, oppstate, configs) has an mtime before 23:58:30, re-hashes to the recorded value today, and the prereg (23:58:22) precedes every test cache. It is a procedural violation of 'freeze, then test' only.",
+  "Test seasons 2022-2026 are L0 (seen in Phases I-III): nothing here can be Validated.",
+  "Pooled over seven stats after dividing by the 2013-2017 std of each stat; the stack mixes target types with very different n (19,983 receiving vs 2,609 QB)."
+ ],
+ "note": "Author status confirmed.",
+ "audited_at": "2026-12-16"
+}

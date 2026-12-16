@@ -1,0 +1,21 @@
+{
+ "frozen_at_utc": "2026-12-16T05:11:21.423670+00:00",
+ "files": {
+  "labs/football/config.json": "43aefc0bf12f2fa603b39e4e3d4a4906c5950f326448d7d69104e13fa76fa030",
+  "labs/football/discrete_margin.json": "812b9ac503967e577acbd0bd933bd21698fb4e1f8a2a8445c213099d67141ed6",
+  "labs/football/features.py": "6f507b77529a80bf5e8f1dc5ddd05ce773e3988c929c0f1e43db37021428bb16",
+  "labs/football/forecast.py": "1517115013292b6a456a9cda3121fea991e23979fe241a8421d2b779d8eeb498",
+  "labs/football/games.py": "81c51c1004a38736cbc0c95ff172a9a76675369c224ba65d2562f8a9a50beeb5",
+  "labs/football/phase2/common.py": "bc0e5f62e42323cc374e5a92ec114eb09668df32001edfddcb474a11d5874cff",
+  "labs/football/phase2/forecast_players.py": "b5b4ff03f11fc4ddb41ad4390dc1f5f9d7905254f465b3b698e1d67e3f4febfa",
+  "labs/football/phase2/games.py": "2a69cfd7485325ddd424c9224971f3b26228c521d896ebc32e3c31c633985be0",
+  "labs/football/phase2/games_config.json": "b575085035851abf87f66b0a91723c8955b23c407a8ed8b3b51fc174a20694e1",
+  "labs/football/phase2/players.py": "91f698b72e33e84125f0599508c96d23019636897f697f1ab791f876c62e88ae",
+  "labs/football/phase2/players_config.json": "136208bf925de704ee693cba7e10de82445ba8ae7557dd042969d4c7c658428f",
+  "labs/football/phase2/table.py": "5fcfa41784f899f15261d569d43a60ed652c959f920962a07ed7388febfaf49a",
+  "labs/football/phase4/player/frozen/prod/manifest_lines.jsonl": "22ae4ce4d3aab70f5d4aaa0263472d8006229393d991eb5e5468287e32707030",
+  "labs/football/players.py": "925016d48f4b8fc3bf0eae4a429b096da2cde6cf554d0af47f242037e05151d3",
+  "labs/football/prospective.py": "3109af1224fd7feedb07f4e4b6ec449dcec777667af23e1353328a0655883415"
+ },
+ "spec_hash": "495102f378e41e7e0e80ee61d3f87e05fb991c5ef130412ca64d8bea628c9a22"
+}

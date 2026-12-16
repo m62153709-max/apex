@@ -412,8 +412,10 @@ def ops_files(out: Path, led):
     fin, start = t - timedelta(minutes=35), t - timedelta(minutes=48)
     labs = {k: {"new": n, "refused": 0, "offered": o, "outcomes": 0, "errors": []} for k, n, o in
             [("basketball", 6, 40), ("football", 0, 18), ("intelligence", 0, 0), ("tennis", 4, 8)]}
+    PAUSE = "SYNTHETIC DEMO: fictional source paused by policy (no real source is affected)"
+    labs["tennis"] = {"new": 0, "refused": 0, "offered": 0, "outcomes": 0, "errors": [], "paused": PAUSE}
     write(out / "artifacts" / "export" / "ops.json", {"started": iso(start), "finished": iso(fin), "ledger_records": len(led), "labs": labs, "synthetic": True})
-    plugins = {k: {"last_run_finished": iso(fin), "outcome": "ok", "new_records": v["new"], "offered": v["offered"], "outcomes_recorded": 0, "errors": []} for k, v in labs.items()}
+    plugins = {k: {"last_run_finished": iso(fin), "outcome": "paused" if v.get("paused") else "ok", "paused": v.get("paused"), "new_records": v["new"], "offered": v["offered"], "outcomes_recorded": 0, "errors": []} for k, v in labs.items()}
     refresh = {"basketball: synthetic scoreboard": iso(t - timedelta(minutes=50)), "football: synthetic schedule": iso(t - timedelta(minutes=52)),
                "tennis: synthetic draw": iso(t - timedelta(minutes=55)), "intelligence: synthetic injury feed": iso(t - timedelta(minutes=45))}
     write(out / "artifacts" / "export" / "health.json", {
@@ -422,7 +424,7 @@ def ops_files(out: Path, led):
         "daily_log": {"exists": True, "n_cycles_logged": 3}, "last_cycle": {"started": iso(start), "finished": iso(fin), "ledger_records": len(led), "ok": True},
         "last_successful_cycle": {"started": iso(start), "finished": iso(fin), "ledger_records": len(led)}, "plugins": plugins, "errors": [],
         "last_data_refresh": refresh, "ledger": {"records": len(led), "last_generated_at": max(f["generated_at"] for f in led), "outcomes": 0},
-        "next_expected_slot_local": "2026-12-15T11:00:00-05:00", "warnings": [], "synthetic": True})
+        "next_expected_slot_local": "2026-12-15T11:00:00-05:00", "warnings": ["Source paused by policy: tennis"], "synthetic": True})
 
 
 def intel(out: Path, nba_future):
@@ -436,6 +438,49 @@ def intel(out: Path, nba_future):
         "as_of": iso(REFERENCE_TIME - timedelta(minutes=45)), "archive": {"snapshots": 0, "note": SYN}, "monid": {"available": False, "note": "Not used in the demonstration."},
         "signal_validation": [{"signal": "synthetic injury items", "status": "no experiment; not a validated signal"}],
         "validated_signal_meaning": "true only after the independent auditor marks the supporting experiment Validated; none of the items here is such a signal", "items": items})
+
+
+def daily(out: Path, nba_future):
+    """Synthetic NBA daily report in the real schema (ops/daily_report.py). Fictional players and teams; labelled throughout."""
+    rng = np.random.default_rng(SEED + 7)
+    t = REFERENCE_TIME
+    items = []
+    for k, (eid, home, away, start, _) in enumerate(nba_future[:2]):
+        p30 = float(rng.uniform(0.55, 0.9)); p21 = p30 + float(rng.normal(0, 0.02)); pb = p30 + float(rng.normal(0, 0.03))
+        ps = [p30, p21, pb]; band = 0.0047
+        h = -(p30 * math.log2(p30) + (1 - p30) * math.log2(1 - p30))
+        spread = max(ps) - min(ps)
+        name = PLAYERS[k]
+        mu = float(rng.uniform(22, 32))
+        q = lambda m, sd: {"mean": r(m, 1), "q05": r(max(0, m - 1.64 * sd), 1), "q25": r(max(0, m - .67 * sd), 1), "q50": r(m, 1), "q75": r(m + .67 * sd, 1), "q95": r(m + 1.64 * sd, 1)}
+        syn_lim = [f"{SYN}", "Not Validated; synthetic example of the report layout"]
+        items.append({
+            "kind": "player", "event_id": f"{eid}:p{k}", "description": f"{name} ({home}) vs {away} [{SYN}]", "event_start": iso(start),
+            "hours_to_tip": r((start - t).total_seconds() / 3600, 2), "expected_outcome": f"Likely to play; median minutes {r(mu, 1)} if he plays (synthetic).",
+            "probability": {"target": "plays (participation)", "primary_model": "demo-nba-v3.0-pplay-shadow", "value": r(p30, 4),
+                            "interval95_approx": [r(max(0, min(ps) - band), 3), r(min(1, max(ps) + band), 3)], "interval_basis": "synthetic: model spread widened by the audited ECE"},
+            "distributions_if_plays": {"min": q(mu, 5), "pts": q(mu * .55, 6), "pra": q(mu * .9, 8)}, "distribution_model": "demo-nba-v2.1", "information_bits": r(h, 4),
+            "model_agreement": {"nba-v2.1": r(p21, 4), "nba-v3.0-shadow": r(p30, 4), "benchmark": r(pb, 4), "benchmark_source": "synthetic benchmark",
+                                "status": "agree" if spread <= .05 else "mild disagreement", "spread": r(spread, 4)},
+            "evidence": {"summary": "SYNTHETIC: DEMO-E04 Replicated; effect -0.013 [-0.014, -0.012] log loss (fictional)."},
+            "context": {"injury_status": "Questionable (synthetic)", "report_retrieved_at": iso(start - timedelta(hours=1)), "report_hours_before_tip": 1.0,
+                        "teammates_out_new_vacated_minutes": -4.0, "projected_minutes": r(mu, 1), "team_report_submitted": True},
+            "freshness": {"report_age_hours_now": r((t - (start - timedelta(hours=1))).total_seconds() / 3600, 2), "model_frame_results_through": iso(t - timedelta(hours=9)),
+                          "model_frame_age_hours": 9.0, "forecast_generated_at": iso(t - timedelta(minutes=47)), "forecast_age_hours": 0.78,
+                          "data_completeness": f"{SYN}: results through the previous evening; synthetic report."},
+            "calibration": {"source": "synthetic audit text (retrospective)", "ece": 0.0047, "ece_phase2": 0.0069, "note": "Not prospective calibration."},
+            "prospective": [{"model_version": "demo-nba-v2.1", "target": "p_play", "n_scored": 0, "log_loss": None, "language": "No scored prospective p_play forecasts for demo-nba-v2.1 yet; nothing to judge."},
+                            {"model_version": "demo-nba-v3.0-pplay-shadow", "target": "p_play", "n_scored": 12, "log_loss": 0.41, "language": "12 scored prospective p_play records for demo-nba-v3.0-pplay-shadow; too few to judge."}],
+            "limitations": syn_lim})
+    items.sort(key=lambda x: -x["information_bits"])
+    write(out / "artifacts" / "export" / "daily_report.json", {
+        "schema_version": 1, "sport": "nba", "synthetic": True, "generated_at": iso(t - timedelta(minutes=40)), "report_date": t.date().isoformat(), "status": "ok", "status_reasons": [SYN],
+        "disclaimer": SYN + ". Research only; no odds, no wagering.",
+        "selection_rule": {"max_items": 8, "report_within_hours_of_tip": 2.0, "too_few_to_judge_below": 50, "text": [SYN, "Number shown is whatever passes the gates; at most 8.", "Ranked by information content, not by edge."]},
+        "data_status": {"ledger_chain_ok": True, "n_nba_forecast_records": 0, "newest_nba_forecast_generated_at": iso(t - timedelta(minutes=47)), "newest_nba_forecast_age_hours": 0.8,
+                        "model_frame_results_through": iso(t - timedelta(hours=9)), "model_frame_age_hours": 9.0, "source_paused": None},
+        "candidates_considered": 6, "excluded_by_reason": {"synthetic: no injury report within 2 h of tip": 4}, "forecasts": items,
+        "limitations": [SYN, "Intervals are approximate."]})
 
 
 def main():
@@ -457,6 +502,7 @@ def main():
     sports_exports(out)
     ops_files(out, led)
     intel(out, nba_future)
+    daily(out, nba_future)
     write(out / "DEMO_MANIFEST.json", {
         "synthetic": True, "banner": "SYNTHETIC DEMONSTRATION DATA - not real forecasts", "reference_time": iso(REFERENCE_TIME), "seed": SEED,
         "generator": "ops/release/make_demo_data.py",

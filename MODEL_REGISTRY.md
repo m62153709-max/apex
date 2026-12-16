@@ -22,6 +22,9 @@ Primary models whose experiment the auditor marked Validated or Replicated. A ve
 | BB-E18 | Replicated | full_plus_roster_wowy_injury | full | baseline + expected-minutes x impact (_box: learned box-rate weights; _wowy: ridge with-or-without impact; _H6/_H24: earlier cutoff) |
 | BB-E19 | Replicated | hb_xgb | logit_absence | boosted on hierarchical EB features + workload + Kalman state |
 | BB-E57 | Replicated | kf_G0 | elo_tuned_G0 | kf_G0 |
+| BB-E59 | Replicated | full | drop_EB | boosted participation, information set full (STATUS, EBC, EB, VAC, REST, WORK, ROLE, START, OPP, SCRIPT, CTX) |
+| BB-E60 | Replicated | full_gbm | full_ridge | minutes quantiles (unconditional with BB-E19 participation), information set full_gbm |
+| BB-E65 | Replicated | h1 | h24 | boosted, report as of 1h |
 | INT-E03 | Replicated | inj_fresh_plus_points | elo | linear model on elo, b2b, d_min_fresh, d_pts_fresh, d_min_all |
 | INT-E04 | Replicated | inj_fresh_plus_points | elo | linear model on elo, b2b, d_min_fresh, d_pts_fresh, d_min_all |
 | MATH-E22 | Replicated | markov_uncertain | markov_point | gap uncertainty delta~N(0,tau^2), tau on val |
@@ -57,6 +60,8 @@ Primary models whose experiment the auditor marked Validated or Replicated. A ve
 | NFL-E19 | Replicated | qgb | baseline | quantile xgboost |
 | NFL-E20 | Replicated | xgb_full | baseline | xgboost on roles, depth, report and practice status |
 | NFL-E21 | Replicated | copula | independent | Gaussian copula, correlation from earlier seasons |
+| NFL-E52 | Replicated | gaussian_copula | independent | Gaussian copula, rho per pair type, walk-forward ML |
+| NFL-E53 | Replicated | key | gauss | empirical per-margin reweight fitted 2008-2017, frozen |
 | REP-E01 | Replicated | rest | decay | decay + Entine rest dummies (0/1/2 days) |
 | REP-E05 | Replicated | market | homerate | de-vigged closing moneyline (BENCHMARK, not an APEX model) |
 | REP-E20 | Replicated | james_stein | naive | positive-part James-Stein |

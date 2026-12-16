@@ -1,0 +1,66 @@
+{
+ "id": "NFL-E49",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 4,
+ "title": "Value of game-context information in a tuned baseline (pooled, standardised): ctx vs Phase III tuned",
+ "hypothesis_ids": [
+  "NFL-H40"
+ ],
+ "task": "quantile",
+ "quantile_levels": [
+  0.025,
+  0.05,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  0.9,
+  0.95,
+  0.975
+ ],
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "snap_counts",
+   "injuries",
+   "pbp",
+   "schedules"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 83841,
+  "train_period": "2013-(s-1) walk-forward",
+  "val_period": "2018-2021 (selection only)",
+  "test_period": "2022-2026 (previously examined seasons, L0)",
+  "selection_data": "validation 2018-2021"
+ },
+ "models": {
+  "tuned": {
+   "description": "tuned",
+   "params": {},
+   "complexity": "medium"
+  },
+  "ctx": {
+   "description": "ctx",
+   "params": {},
+   "complexity": "medium"
+  },
+  "structural": {
+   "description": "structural",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "tuned",
+ "primary": "ctx",
+ "status": "Inconclusive",
+ "interpretation": "Pooled standardised CRPS, n=83841: tuned 0.3708, ctx 0.3687, structural 0.3710. ctx minus tuned: -0.0022 [-0.0029,-0.0015] (minimum -0.0037); mean relative change across the 7 stats -0.39%. Per stat (raw CRPS difference, Holm over 7): targets -0.0083 (Holm 0.002); rec -0.0076 (Holm 0.002); rec_yds -0.0915 (Holm 0.002); carries -0.0086 (Holm 0.348); rush_yds -0.0310 (Holm 0.578); pass_att +0.0181 (Holm 0.747); pass_yds -0.0923 (Holm 0.747). Pooled marginal value of information groups on test (ctx without group minus ctx, standardised): drop_script +0.0002 [-0.0001,+0.0004] (+0.07%); drop_weather -0.0000 [-0.0002,+0.0002] (-0.03%); drop_qb +0.0000 [-0.0001,+0.0001] (-0.03%); drop_status +0.0001 [-0.0001,+0.0003] (-0.00%); drop_role +0.0011 [+0.0006,+0.0017] (+0.20%); drop_absence +0.0001 [-0.0001,+0.0002] (+0.03%); drop_rest -0.0001 [-0.0002,+0.0001] (-0.02%); drop_ctxvol +0.0001 [-0.0000,+0.0003] (+0.13%); oracle_absence -0.0004 [-0.0007,-0.0001] (-0.13%); oracle_script -0.0048 [-0.0054,-0.0042] (-1.59%); noisy_weather +0.0000 [-0.0001,+0.0001] (+0.01%).",
+ "weaknesses": "Test seasons 2022-2026 are previously examined (L0): no Validated status possible. Selection on 2018-2021 only; n_variants_tried counts all validation tuning evaluations and all variants scored (ablations and oracle variants on validation and test). Context volume and corrector are fitted walk-forward; bins fit on in-sample corrected means (about 40 coefficients, negligible optimism). Weather is observed (not forecast); forecast-like noise is simulated, not archived forecasts. The realised-inactive and realised-script oracles use information unavailable before kickoff and are upper bounds. Status information is the final pre-game report; snapshots at other times are not stored. 2026 week 14 excluded (as Phase III). Stacked across stats after standardisation; group__pos holds the stat name.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m labs.football.phase4.player.report_info",
+ "n_variants_tried": 1011,
+ "selection_data": "validation 2018-2021",
+ "minimum_effect": "1.0% of baseline CRPS",
+ "saved_at": "2026-12-16T06:19:54.932180+00:00"
+}

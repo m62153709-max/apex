@@ -1,0 +1,22 @@
+{
+ "id": "BB-E64",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions/intermediates with own metric code (labs/audit/phase4_nba_player/), bootstrap by date, game and player (widest kept), 2000 draws. Own re-aggregation of the saved per-row energy scores and PRA CRPS; own PRA quantile CRPS from the saved quantiles; independent all-pairs energy-score implementation (new seed) on a 1-in-4 subsample of 2025. Freeze order from file mtimes: FROZEN_HASHES.json 02:01:16 (local; = 07:01Z) re-hashed, all 7 code files + common.py match; first test outputs 02:01:37 (part), 08:05 (minutes), 10:11 (horizon), 10:53 (perf). Second freeze FROZEN_HASHES_2.json 11:44:11, first gamqr test file 11:45:35, first copula test file 11:46:35; gamqr.py now hashes 6024..43bb vs frozen cb1cb6..e4 (disclosed post-freeze edit, mtime 11:46:19, after the first gamqr test output and equal to the prereg mtime). The prereg is not hashed; its mtime (11:46:19) is after all test runs, so 'written before test' cannot be verified for the original table, only for the frozen json/code files. Not rerun: validation selection passes (88 + 144 + 140 fits), the minutes refits (BB-E60), the boosted/GAM refits other than pts 2025, the Phase II/III upstream frames (rebuilt only inside the leakage pipeline test), prospective data (none exist for this workstream).",
+ "checks": [
+  "Pooled scaled energy score (n=63641): independence 0.8149, Gaussian 0.8106, t8 0.8108, empirical 0.8104, structural indep 0.8090, structural Gaussian 0.8092. The report's 0.8135/0.8093/0.8077 are unweighted means of the three season means (2027 is partial, 7,909 rows); pooled values differ by 0.0014 and relative gains are -0.52% (Gaussian) and -0.69% (structural Gaussian) vs -0.71% in the report.",
+  "Structural Gaussian minus independence ES -0.69% [-0.76,-0.63] (game cluster; date and player clusters identical to 4 decimals); minimum 0.5% met. Gaussian copula -0.52% (just above the minimum), empirical -0.55%, t8 -0.50%.",
+  "Independent ES implementation (2025 subsample, all-pairs U-statistic, seed 987): indep 0.8122, Gaussian 0.8077 (-0.55%), structural independent 0.8054 (-0.84%), structural Gaussian 0.8057 (-0.80%). Energy score is correctly scaled (fixed training SD scale shared by all variants) and the estimator is unbiased (pairs from independent draws; the antithetic pairing bug is not present: independent standard-normal draws, rng shared per season).",
+  "The structural gain comes from the structure, not from a copula: structural with INDEPENDENT pts3 and 3PM beats structural Gaussian (s_indep minus indep -0.0059, s_gauss minus gauss -0.0014); the correlation recovery is by construction (pts-3PM correlation per season: observed 0.673, 0.649, 0.667; structural independent 0.674, 0.668, 0.658; independence 0.377, 0.356, 0.372).",
+  "PRA CRPS (sample-based): independence 3.0640, Gaussian 3.0609, structural Gaussian 3.0545 (structural minus independence -0.0095 [-0.0133,-0.0059]); own quantile-CRPS of the saved PRA quantiles gives -0.0123. Far below the 0.03 minimum. PRA log score unchanged (3.040 vs 3.042)."
+ ],
+ "issues": [
+  "Report states ES means as unweighted means of season means; pooled numbers are 0.0014 higher with slightly smaller relative gains (-0.69%).",
+  "Only 6 of the 11 candidate variants were frozen; s_indep (not primary) is as good as the primary, which the report does not say; the PRA CRPS uses 200 draws with different random streams per variant (no common random numbers) - harmless at n=63,641.",
+  "Dependence estimated from in-sample randomised PITs of the two prior seasons (rates re-fit includes them): mild optimism for copulas, none for the structural form.",
+  "n_variants_tried in the record 140; copula family tried 11 variants x 2 validation seasons.",
+  "All test seasons 2025-27 were already scored in Phases II-III and no untouched player-level seasons exist, so nothing here can be Validated; Replicated is the ceiling."
+ ],
+ "note": "Inconclusive confirmed: ES gain real but small and attributable to the pts=pts3+3x3PM structure; PRA CRPS gain 0.012 < 0.03.",
+ "audited_at": "2026-12-16"
+}

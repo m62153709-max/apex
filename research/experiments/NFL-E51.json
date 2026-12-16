@@ -1,0 +1,52 @@
+{
+ "id": "NFL-E51",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 4,
+ "title": "Within-game joint exceedance: structural simulator vs Gaussian copula vs independence",
+ "hypothesis_ids": [
+  "NFL-H42"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "pbp",
+   "schedules"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 31644,
+  "train_period": "copula rho: 2020-(s-1) pair tables",
+  "val_period": "2020-2021 (rho warm start)",
+  "test_period": "2022-2026 (previously examined seasons, L0)"
+ },
+ "models": {
+  "independent": {
+   "description": "product of simulated marginal exceedance probabilities",
+   "params": {},
+   "complexity": "low"
+  },
+  "gaussian_copula": {
+   "description": "Gaussian copula on the same marginal exceedance probabilities, rho per pair type fitted walk-forward",
+   "params": {},
+   "complexity": "low"
+  },
+  "simulation": {
+   "description": "Phase III simulated joint exceedance",
+   "params": {},
+   "complexity": "high"
+  }
+ },
+ "baseline": "gaussian_copula",
+ "primary": "simulation",
+ "status": "Inconclusive",
+ "interpretation": "Joint exceedance (both above own simulated medians), conditional on both playing, test n=31644. Binary log loss: simulation minus independence -0.0678 [-0.0736,-0.0613] (reproduces NFL-E31); Gaussian copula (one correlation per pair type, walk-forward ML on earlier 4-cell tables) minus independence -0.0666 [-0.0726,-0.0600]; simulation minus copula -0.0012 [-0.0019,-0.0005]. 4-cell categorical log score simulation minus copula by type: rec_recyds -0.0140 [-0.0157,-0.0124]; car_rushyds -0.0057 [-0.0076,-0.0038]; qb_rec +0.0143 [+0.0079,+0.0205]; pooled -0.0095. Rho by type (2026 fit): rec_recyds 0.86, car_rushyds 0.82, qb_rec 0.46. Reading: NFL-E31's -0.068 vs independence is almost entirely mechanical dependence that one correlation parameter captures; the simulator adds about 0.001 log loss beyond the copula.",
+ "weaknesses": "L0 seen seasons. Only three pair types have simulator joints saved. Pair cells use each pair's own simulated medians; 1200-sim Monte Carlo noise in the simulator probability (sd about 0.014) is not removed. Copula rho fitted on 2020-21 first (two seasons).",
+ "next_action": "Treat dependence as copula-on-marginals; simulator joint not needed for it.",
+ "run_command": "uv run python -m labs.football.phase4.player.save_dep_key",
+ "n_variants_tried": 21,
+ "selection_data": "2020-2021 pairs (rho)",
+ "minimum_effect": "0.003 log loss",
+ "saved_at": "2026-12-16T05:10:25.689161+00:00"
+}

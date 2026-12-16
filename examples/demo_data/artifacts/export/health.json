@@ -35,7 +35,8 @@
    "new_records": 6,
    "offered": 40,
    "outcome": "ok",
-   "outcomes_recorded": 0
+   "outcomes_recorded": 0,
+   "paused": null
   },
   "football": {
    "errors": [],
@@ -43,7 +44,8 @@
    "new_records": 0,
    "offered": 18,
    "outcome": "ok",
-   "outcomes_recorded": 0
+   "outcomes_recorded": 0,
+   "paused": null
   },
   "intelligence": {
    "errors": [],
@@ -51,15 +53,17 @@
    "new_records": 0,
    "offered": 0,
    "outcome": "ok",
-   "outcomes_recorded": 0
+   "outcomes_recorded": 0,
+   "paused": null
   },
   "tennis": {
    "errors": [],
    "last_run_finished": "2026-12-15T11:25:00+00:00",
-   "new_records": 4,
-   "offered": 8,
-   "outcome": "ok",
-   "outcomes_recorded": 0
+   "new_records": 0,
+   "offered": 0,
+   "outcome": "paused",
+   "outcomes_recorded": 0,
+   "paused": "SYNTHETIC DEMO: fictional source paused by policy (no real source is affected)"
   }
  },
  "scheduler": {
@@ -77,5 +81,7 @@
   "state": "synthetic"
  },
  "synthetic": true,
- "warnings": []
+ "warnings": [
+  "Source paused by policy: tennis"
+ ]
 }

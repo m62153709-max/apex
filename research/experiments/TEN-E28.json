@@ -1,0 +1,299 @@
+{
+ "id": "TEN-E28",
+ "phase": 4,
+ "agent": "apex-tennis",
+ "sport": "tennis",
+ "title": "WTA dynamic-filter component ablations and stronger Elo baselines (same tuning budget)",
+ "hypothesis_ids": [
+  "TEN-H17"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "TennisMyLife match CSVs 2000-2026 (non-commercial research)"
+  ],
+  "n_train": 25803,
+  "n_val": 7925,
+  "n_test": 7814,
+  "train_period": "tuning window 2014-2023",
+  "val_period": "2021-2023",
+  "test_period": "2024-2026 (SEEN in Phase III)"
+ },
+ "models": {
+  "dyn_full": {
+   "description": "Phase III dynamic filter (frozen tuned optimum)",
+   "params": {
+    "q": 0.0006660886400000001,
+    "qs": 3.4731200000000004e-05,
+    "v_entry": 1.7494239999999996,
+    "vs_h": 0.11190080000000002,
+    "vs_c": 0.3037632,
+    "vs_g": 0.13300800000000002,
+    "kappa5": 0.5,
+    "lam": 0.9744,
+    "eta": -0.11488000000000037,
+    "a_young": 0.258,
+    "a_old": 0.24776,
+    "rust_var": 0,
+    "rust_mean": -0.06200000000000002,
+    "ret_var": 0.029472000000000005,
+    "beta_r": 0.47088,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "elo_blend": {
+   "description": "Phase III tuned Elo with overall+surface blend (frozen)",
+   "params": {
+    "c": 245.66079999999997,
+    "mov": 1.5764799999999999,
+    "idle": 0.7796000000000001,
+    "smult": 0.9592800000000001,
+    "spow": 0.360444,
+    "w_s": 0.28612499999999996,
+    "kappa5": 0.5,
+    "beta_r": 74.3968,
+    "e0": -168.736
+   },
+   "complexity": "medium"
+  },
+  "elo_nosurf": {
+   "description": "ablation/baseline elo_nosurf",
+   "params": {
+    "c": 223.06864,
+    "mov": 1.6048959999999997,
+    "idle": 0.87334,
+    "smult": 1.0,
+    "spow": 0.35960719999999996,
+    "w_s": 0.0,
+    "kappa5": 0.5,
+    "beta_r": 67.02399999999999,
+    "e0": -183.072
+   },
+   "complexity": "medium"
+  },
+  "elo_plain": {
+   "description": "ablation/baseline elo_plain",
+   "params": {
+    "c": 44.41792,
+    "mov": 0.0,
+    "idle": 1.0,
+    "smult": 1.0,
+    "spow": 0.0,
+    "w_s": 0.0,
+    "kappa5": 0.5,
+    "beta_r": 33.44253439999999,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "unc__cold": {
+   "description": "ablation/baseline unc__cold",
+   "params": {
+    "q": 0.0006660886400000001,
+    "qs": 2.3672e-05,
+    "v_entry": 1.0552,
+    "vs_h": 0.1169184,
+    "vs_c": 0.14729599999999998,
+    "vs_g": 0.15120960000000003,
+    "kappa5": 0.5,
+    "lam": 0.9488,
+    "eta": -0.4425600000000005,
+    "a_young": 0.2068,
+    "a_old": 0.194,
+    "rust_var": 0.012576000000000004,
+    "rust_mean": -0.04900000000000001,
+    "ret_var": 0,
+    "beta_r": 0.29239999999999994,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "unc__warm": {
+   "description": "ablation/baseline unc__warm",
+   "params": {
+    "q": 0.0006045286400000001,
+    "qs": 2.0331200000000003e-05,
+    "v_entry": 0.9694239999999996,
+    "vs_h": 0.1315808,
+    "vs_c": 0.15141119999999997,
+    "vs_g": 0.13300800000000002,
+    "kappa5": 0.5,
+    "lam": 0.9619000000000001,
+    "eta": -0.3948800000000004,
+    "a_young": 0.21450000000000002,
+    "a_old": 0.18575999999999998,
+    "rust_var": 0,
+    "rust_mean": -0.049500000000000016,
+    "ret_var": 0.0064,
+    "beta_r": 0.27487999999999996,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "surface__cold": {
+   "description": "ablation/baseline surface__cold",
+   "params": {
+    "q": 0.0010284765056000002,
+    "qs": 2e-05,
+    "v_entry": 2.0530239999999997,
+    "vs_h": 0.03,
+    "vs_c": 0.04,
+    "vs_g": 0.06,
+    "kappa5": 0.5,
+    "lam": 0.967232,
+    "eta": -0.29510400000000053,
+    "a_young": 0.26568,
+    "a_old": 0.22574400000000003,
+    "rust_var": 0,
+    "rust_mean": -0.05880000000000002,
+    "ret_var": 0.0032575999999999994,
+    "beta_r": 0.41784000000000004,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "surface__warm": {
+   "description": "ablation/baseline surface__warm",
+   "params": {
+    "q": 0.0010605190400000003,
+    "qs": 3.4731200000000004e-05,
+    "v_entry": 2.0230239999999995,
+    "vs_h": 0.11190080000000002,
+    "vs_c": 0.3037632,
+    "vs_g": 0.13300800000000002,
+    "kappa5": 0.5,
+    "lam": 0.9681500000000001,
+    "eta": -0.2745600000000004,
+    "a_young": 0.2711,
+    "a_old": 0.21936000000000003,
+    "rust_var": 0,
+    "rust_mean": -0.06387500000000002,
+    "ret_var": 0,
+    "beta_r": 0.42288000000000003,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "decay__cold": {
+   "description": "ablation/baseline decay__cold",
+   "params": {
+    "q": 0.0,
+    "qs": 0.0,
+    "v_entry": 3.8701887999999998,
+    "vs_h": 0.6699922688000001,
+    "vs_c": 0.5910730240000001,
+    "vs_g": 0.5342880000000001,
+    "kappa5": 0.5,
+    "lam": 0.9326400000000001,
+    "eta": 0.0,
+    "a_young": 0.0,
+    "a_old": 0.0,
+    "rust_var": 0.0,
+    "rust_mean": 0.0,
+    "ret_var": 0.0,
+    "beta_r": 1.1182560000000001,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "decay__warm": {
+   "description": "ablation/baseline decay__warm",
+   "params": {
+    "q": 0.0,
+    "qs": 0.0,
+    "v_entry": 3.843011199999999,
+    "vs_h": 0.6797510400000002,
+    "vs_c": 0.5937408000000002,
+    "vs_g": 0.5325849600000002,
+    "kappa5": 0.5,
+    "lam": 0.9352000000000001,
+    "eta": 0.0,
+    "a_young": 0.0,
+    "a_old": 0.0,
+    "rust_var": 0.0,
+    "rust_mean": 0.0,
+    "ret_var": 0.0,
+    "beta_r": 1.1097600000000003,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "hier__cold": {
+   "description": "ablation/baseline hier__cold",
+   "params": {
+    "q": 9.592544e-05,
+    "qs": 2e-05,
+    "v_entry": 1.50136,
+    "vs_h": 0.03,
+    "vs_c": 0.04,
+    "vs_g": 0.06,
+    "kappa5": 0.5,
+    "lam": 1,
+    "eta": 1.0745984,
+    "a_young": 0.256464,
+    "a_old": 0.226768,
+    "rust_var": 0.17528960000000002,
+    "rust_mean": -0.021040000000000017,
+    "ret_var": 0.15300735999999998,
+    "beta_r": 0.6452400000000001,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  },
+  "hier__warm": {
+   "description": "ablation/baseline hier__warm",
+   "params": {
+    "q": 0.00046570611200000007,
+    "qs": 3.4731200000000004e-05,
+    "v_entry": 1.3150239999999997,
+    "vs_h": 0.11190080000000002,
+    "vs_c": 0.3037632,
+    "vs_g": 0.13300800000000002,
+    "kappa5": 0.5,
+    "lam": 1,
+    "eta": 0.2504959999999997,
+    "a_young": 0.27152000000000004,
+    "a_old": 0.22175999999999998,
+    "rust_var": 0.0816192,
+    "rust_mean": -0.02760000000000002,
+    "ret_var": 0.142912,
+    "beta_r": 0.632,
+    "e0": 0.0
+   },
+   "complexity": "medium"
+  }
+ },
+ "baseline": "elo_blend",
+ "primary": "dyn_full",
+ "ablations": [
+  {
+   "removed": "unc",
+   "model": "unc__cold",
+   "note": "cold start, 220 evals"
+  },
+  {
+   "removed": "surface",
+   "model": "surface__cold",
+   "note": "cold start, 220 evals"
+  },
+  {
+   "removed": "decay",
+   "model": "decay__cold",
+   "note": "cold start, 220 evals"
+  },
+  {
+   "removed": "hier",
+   "model": "hier__cold",
+   "note": "cold start, 220 evals"
+  }
+ ],
+ "status": "Inconclusive",
+ "n_variants_tried": 2556,
+ "selection_data": "2014-2023 stand-alone calibrated log loss only",
+ "interpretation": "See research/reports/mlb_tennis_phase4.md; status set by the report from the pre-registered rule.",
+ "weaknesses": "Test seasons seen in Phase III. Stand-alone calibrated log loss only. Cold/warm 220-evaluation coordinate searches may sit in local optima.",
+ "next_action": "Independent audit.",
+ "run_command": "uv run python -m apex.resources run --name ten_p4 -- uv run python -m labs.tennis.phase4.ablate4 search --tour atp; ... eval",
+ "saved_at": "2026-12-16T06:33:02.302964+00:00"
+}

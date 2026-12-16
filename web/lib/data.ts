@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseJson } from "./json";
+import { pausedLabs } from "./compare";
 import { auditBadge, experimentIds, type Badge } from "./status";
 import { readLedger, type ChainStatus, type LedgerRecord } from "./ledger";
 
@@ -180,6 +181,7 @@ export function sportsIndex(): string[] {
   return [...keys].sort();
 }
 
+export const dailyReport = (problems: Problem[] = []) => json<Record<string, any>>("artifacts/export/daily_report.json", problems);
 export const prospectiveModels = (problems: Problem[] = []) => json<Record<string, any>>("artifacts/export/prospective_models.json", problems);
 export const health = (problems: Problem[] = []) => json<Record<string, any>>("artifacts/export/health.json", problems);
 
@@ -191,5 +193,6 @@ export function freshness() {
   const exports = ["prospective", "prospective_models", "health", "intelligence"]
     .map((n) => json<any>(`artifacts/export/${n}.json`)?.as_of).filter((x): x is string => typeof x === "string").sort();
   const lb = mtime("artifacts/export/leaderboard.json")?.toISOString();
-  return { newestForecast, lastCycle, newestExport: exports.at(-1) ?? lb ?? null };
+  const paused = pausedLabs((ops() as any)?.labs);
+  return { paused, newestForecast, lastCycle, newestExport: exports.at(-1) ?? lb ?? null };
 }

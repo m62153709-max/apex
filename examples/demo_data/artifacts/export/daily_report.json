@@ -1,0 +1,239 @@
+{
+ "candidates_considered": 6,
+ "data_status": {
+  "ledger_chain_ok": true,
+  "model_frame_age_hours": 9.0,
+  "model_frame_results_through": "2026-12-15T03:00:00+00:00",
+  "n_nba_forecast_records": 0,
+  "newest_nba_forecast_age_hours": 0.8,
+  "newest_nba_forecast_generated_at": "2026-12-15T11:13:00+00:00",
+  "source_paused": null
+ },
+ "disclaimer": "SYNTHETIC DEMONSTRATION DATA - not real forecasts. Research only; no odds, no wagering.",
+ "excluded_by_reason": {
+  "synthetic: no injury report within 2 h of tip": 4
+ },
+ "forecasts": [
+  {
+   "calibration": {
+    "ece": 0.0047,
+    "ece_phase2": 0.0069,
+    "note": "Not prospective calibration.",
+    "source": "synthetic audit text (retrospective)"
+   },
+   "context": {
+    "injury_status": "Questionable (synthetic)",
+    "projected_minutes": 30.8,
+    "report_hours_before_tip": 1.0,
+    "report_retrieved_at": "2026-12-15T20:00:00+00:00",
+    "team_report_submitted": true,
+    "teammates_out_new_vacated_minutes": -4.0
+   },
+   "description": "Dax Melrose (Tidewater Pikes) vs Ridgeview Foxes [SYNTHETIC DEMONSTRATION DATA - not real forecasts]",
+   "distribution_model": "demo-nba-v2.1",
+   "distributions_if_plays": {
+    "min": {
+     "mean": 30.8,
+     "q05": 22.6,
+     "q25": 27.5,
+     "q50": 30.8,
+     "q75": 34.2,
+     "q95": 39.0
+    },
+    "pra": {
+     "mean": 27.7,
+     "q05": 14.6,
+     "q25": 22.4,
+     "q50": 27.7,
+     "q75": 33.1,
+     "q95": 40.9
+    },
+    "pts": {
+     "mean": 16.9,
+     "q05": 7.1,
+     "q25": 12.9,
+     "q50": 16.9,
+     "q75": 21.0,
+     "q95": 26.8
+    }
+   },
+   "event_id": "demo-nba-035:p1",
+   "event_start": "2026-12-15T21:00:00+00:00",
+   "evidence": {
+    "summary": "SYNTHETIC: DEMO-E04 Replicated; effect -0.013 [-0.014, -0.012] log loss (fictional)."
+   },
+   "expected_outcome": "Likely to play; median minutes 30.8 if he plays (synthetic).",
+   "freshness": {
+    "data_completeness": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: results through the previous evening; synthetic report.",
+    "forecast_age_hours": 0.78,
+    "forecast_generated_at": "2026-12-15T11:13:00+00:00",
+    "model_frame_age_hours": 9.0,
+    "model_frame_results_through": "2026-12-15T03:00:00+00:00",
+    "report_age_hours_now": -8.0
+   },
+   "hours_to_tip": 9.0,
+   "information_bits": 0.865,
+   "kind": "player",
+   "limitations": [
+    "SYNTHETIC DEMONSTRATION DATA - not real forecasts",
+    "Not Validated; synthetic example of the report layout"
+   ],
+   "model_agreement": {
+    "benchmark": 0.7548,
+    "benchmark_source": "synthetic benchmark",
+    "nba-v2.1": 0.6914,
+    "nba-v3.0-shadow": 0.7129,
+    "spread": 0.0635,
+    "status": "mild disagreement"
+   },
+   "probability": {
+    "interval95_approx": [
+     0.687,
+     0.76
+    ],
+    "interval_basis": "synthetic: model spread widened by the audited ECE",
+    "primary_model": "demo-nba-v3.0-pplay-shadow",
+    "target": "plays (participation)",
+    "value": 0.7129
+   },
+   "prospective": [
+    {
+     "language": "No scored prospective p_play forecasts for demo-nba-v2.1 yet; nothing to judge.",
+     "log_loss": null,
+     "model_version": "demo-nba-v2.1",
+     "n_scored": 0,
+     "target": "p_play"
+    },
+    {
+     "language": "12 scored prospective p_play records for demo-nba-v3.0-pplay-shadow; too few to judge.",
+     "log_loss": 0.41,
+     "model_version": "demo-nba-v3.0-pplay-shadow",
+     "n_scored": 12,
+     "target": "p_play"
+    }
+   ]
+  },
+  {
+   "calibration": {
+    "ece": 0.0047,
+    "ece_phase2": 0.0069,
+    "note": "Not prospective calibration.",
+    "source": "synthetic audit text (retrospective)"
+   },
+   "context": {
+    "injury_status": "Questionable (synthetic)",
+    "projected_minutes": 30.3,
+    "report_hours_before_tip": 1.0,
+    "report_retrieved_at": "2026-12-15T14:00:00+00:00",
+    "team_report_submitted": true,
+    "teammates_out_new_vacated_minutes": -4.0
+   },
+   "description": "Orin Valtek (Marlow Heights Owls) vs Saltmarsh Kites [SYNTHETIC DEMONSTRATION DATA - not real forecasts]",
+   "distribution_model": "demo-nba-v2.1",
+   "distributions_if_plays": {
+    "min": {
+     "mean": 30.3,
+     "q05": 22.1,
+     "q25": 26.9,
+     "q50": 30.3,
+     "q75": 33.6,
+     "q95": 38.5
+    },
+    "pra": {
+     "mean": 27.3,
+     "q05": 14.1,
+     "q25": 21.9,
+     "q50": 27.3,
+     "q75": 32.6,
+     "q95": 40.4
+    },
+    "pts": {
+     "mean": 16.7,
+     "q05": 6.8,
+     "q25": 12.6,
+     "q50": 16.7,
+     "q75": 20.7,
+     "q95": 26.5
+    }
+   },
+   "event_id": "demo-nba-034:p0",
+   "event_start": "2026-12-15T15:00:00+00:00",
+   "evidence": {
+    "summary": "SYNTHETIC: DEMO-E04 Replicated; effect -0.013 [-0.014, -0.012] log loss (fictional)."
+   },
+   "expected_outcome": "Likely to play; median minutes 30.3 if he plays (synthetic).",
+   "freshness": {
+    "data_completeness": "SYNTHETIC DEMONSTRATION DATA - not real forecasts: results through the previous evening; synthetic report.",
+    "forecast_age_hours": 0.78,
+    "forecast_generated_at": "2026-12-15T11:13:00+00:00",
+    "model_frame_age_hours": 9.0,
+    "model_frame_results_through": "2026-12-15T03:00:00+00:00",
+    "report_age_hours_now": -2.0
+   },
+   "hours_to_tip": 3.0,
+   "information_bits": 0.8527,
+   "kind": "player",
+   "limitations": [
+    "SYNTHETIC DEMONSTRATION DATA - not real forecasts",
+    "Not Validated; synthetic example of the report layout"
+   ],
+   "model_agreement": {
+    "benchmark": 0.71,
+    "benchmark_source": "synthetic benchmark",
+    "nba-v2.1": 0.702,
+    "nba-v3.0-shadow": 0.722,
+    "spread": 0.0201,
+    "status": "agree"
+   },
+   "probability": {
+    "interval95_approx": [
+     0.697,
+     0.727
+    ],
+    "interval_basis": "synthetic: model spread widened by the audited ECE",
+    "primary_model": "demo-nba-v3.0-pplay-shadow",
+    "target": "plays (participation)",
+    "value": 0.722
+   },
+   "prospective": [
+    {
+     "language": "No scored prospective p_play forecasts for demo-nba-v2.1 yet; nothing to judge.",
+     "log_loss": null,
+     "model_version": "demo-nba-v2.1",
+     "n_scored": 0,
+     "target": "p_play"
+    },
+    {
+     "language": "12 scored prospective p_play records for demo-nba-v3.0-pplay-shadow; too few to judge.",
+     "log_loss": 0.41,
+     "model_version": "demo-nba-v3.0-pplay-shadow",
+     "n_scored": 12,
+     "target": "p_play"
+    }
+   ]
+  }
+ ],
+ "generated_at": "2026-12-15T11:20:00+00:00",
+ "limitations": [
+  "SYNTHETIC DEMONSTRATION DATA - not real forecasts",
+  "Intervals are approximate."
+ ],
+ "report_date": "2026-12-15",
+ "schema_version": 1,
+ "selection_rule": {
+  "max_items": 8,
+  "report_within_hours_of_tip": 2.0,
+  "text": [
+   "SYNTHETIC DEMONSTRATION DATA - not real forecasts",
+   "Number shown is whatever passes the gates; at most 8.",
+   "Ranked by information content, not by edge."
+  ],
+  "too_few_to_judge_below": 50
+ },
+ "sport": "nba",
+ "status": "ok",
+ "status_reasons": [
+  "SYNTHETIC DEMONSTRATION DATA - not real forecasts"
+ ],
+ "synthetic": true
+}

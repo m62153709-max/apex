@@ -24,9 +24,10 @@
   },
   "tennis": {
    "errors": [],
-   "new": 4,
-   "offered": 8,
+   "new": 0,
+   "offered": 0,
    "outcomes": 0,
+   "paused": "SYNTHETIC DEMO: fictional source paused by policy (no real source is affected)",
    "refused": 0
   }
  },

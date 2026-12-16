@@ -136,3 +136,21 @@ far below the 100-game descriptive minimum and the thousands needed for comparat
 to 0.62 on such samples are compatible with many models and say nothing about which is better. The player-level coverage
 numbers pool several records per game and come from very few games. The right conclusion today is "too few to judge", and
 the README says so.
+
+## 10. Strategic focus, paused labs and stale features (from 2026-12-16)
+
+**Focus configuration.** `ops/focus.json` names the primary sport (NBA), the fallback (NFL), the data gate (deadline 2027-01-15; condition: a cleared, authorised source of NBA final scores and player box scores is feeding outcome reconciliation, otherwise the NFL becomes primary), the **paused labs** and the **passive labs**.
+`apex.daily` reads it: a paused lab (currently tennis, and the NCAAM part of the basketball plugin including the shadow `ncaam-v3.0-kf`) is skipped by the cycle; passive labs (football, intelligence) keep cheap archiving, and football keeps recording the `nfl-v2.0` forecasts as the fallback. The configuration is changed only on the maintainer's direction. See [STRATEGY.md](STRATEGY.md).
+
+**The ledger keeps its history.** Pausing a lab stops new records, nothing more. Existing forecasts and outcomes of paused labs (NCAAM and tennis records, ESPN-era NBA records) stay in the chain, still verify, and still appear in the counts and in scoring. Nothing in `artifacts/ledger/` is edited or removed.
+
+**Source pauses.** When a source is paused by policy (`ops/source_policy.json`; currently ESPN hosts) the affected plugin or reconciler is reported as `paused`, not as an error, and outcomes that cannot be fetched stay pending. Pending is not "did not happen": unmatched player records are never scored as "did not play".
+
+**Staleness semantics.** Without a results source the NBA live layer (`labs/basketball/prospective_live.py`) still forecasts upcoming games from the schedule, the official injury report and the archived lineups, but the model frame (ratings, form, rolling player statistics) contains completed results only up to the last cached game. Therefore:
+- every forecast it writes carries the limitation that completed results run only through a stated date and that features for later games are stale, plus `factors.data_staleness` (counts of teams and games with results missing);
+- scoring must stratify by that field, and any headline metric computed over stale-era records must say so;
+- once results are more than 10 days old the layer raises `LiveLayerTooStale` and stops forecasting rather than decaying silently (a policy state, not an error);
+- first record wins, so a stale forecast that is recorded first at a horizon occupies that slot for the event; this is accepted and annotated.
+- Game outcomes from the free partial source (about 40% of games, source-chosen) may only be reported as a partial subset, never as league-wide performance, and player outcomes need box scores that no cleared free source provides. Until a results source exists, new NBA records resolve slowly or not at all, and no model can be rated.
+
+**The daily NBA research report** (`ops/daily_report.py`, written to `research/daily/` and shown on the dashboard page `/daily`) is a read-only digest of the ledger. A forecast appears only if it passes every gate (event upcoming, non-fallback shadow participation record, injury report retrieved within two hours of tip, projected minutes above a floor, model frame fresh); items are ranked by information content (entropy of the probability), never by any market quantity. A broken ledger hash chain voids the report. **Today's report may legitimately say "insufficient evidence"**, and the first one (2026-12-16) did. It is not a model validation and carries no recommendation.

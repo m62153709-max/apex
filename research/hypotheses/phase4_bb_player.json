@@ -1,0 +1,66 @@
+[
+ {
+  "id": "BB-P4-H1",
+  "title": "Information-source value for NBA participation and minutes: own report dominates; teammate vacancy drives minutes; hierarchy and opponent effects are small",
+  "sport": "nba",
+  "mechanism": "final-hour report fixes availability; teammate absences redistribute minutes",
+  "literature": "",
+  "data": "Phase II/III frames, official injury reports",
+  "method": "drop-one/add-one boosted ablation, equal tuning, date-cluster bootstrap, Holm",
+  "null": "group removal changes loss by 0",
+  "metrics": "log loss; quantile CRPS",
+  "min_effect": "0.001 log loss; 0.02 CRPS",
+  "status": "Preliminary",
+  "experiments": [
+   "BB-E59",
+   "BB-E60",
+   "BB-E65"
+  ],
+  "finding": "own status +0.143; role +0.0049; vacancy +0.0028; EB +0.0018; rest +0.0016; others 0. Minutes: role +0.125, vacancy +0.100 CRPS, own status ~0. Horizon 24h to 1h worth 0.087.",
+  "confounders": "seen seasons; overlapping groups",
+  "replication": "Independent audit",
+  "phase": 4
+ },
+ {
+  "id": "BB-P4-H2",
+  "title": "Opponent adjustment and extended decay grid improve player rate baselines",
+  "sport": "nba",
+  "mechanism": "schedule strength confounds history",
+  "literature": "",
+  "data": "frames",
+  "method": "adjusted EW rates",
+  "null": "no gain",
+  "metrics": "NB CRPS",
+  "min_effect": "0.5% relative",
+  "status": "Rejected",
+  "experiments": [
+   "BB-E61",
+   "BB-E62"
+  ],
+  "finding": "extended grid ties; team adjustment -0.01%; position x role adjustment worse (+0.03-0.13%)",
+  "confounders": "seen seasons",
+  "replication": "Independent audit",
+  "phase": 4
+ },
+ {
+  "id": "BB-P4-H3",
+  "title": "Additive QR / structural copula improve stat distributions given minutes",
+  "sport": "nba",
+  "mechanism": "smooth minutes/rest/opponent effects; pts=pts3+3x3PM",
+  "literature": "",
+  "data": "frames",
+  "method": "P-spline QR; copulas",
+  "null": "no gain vs NB baseline / independence",
+  "metrics": "quantile CRPS; energy score",
+  "min_effect": "1% relative; 0.5% ES",
+  "status": "Preliminary",
+  "experiments": [
+   "BB-E63",
+   "BB-E64"
+  ],
+  "finding": "AQR -1.36% pts, -1.11% 3PM, nothing for reb/ast; structural energy score -0.71% vs independence, PRA CRPS gain 0.012 < 0.03",
+  "confounders": "seen seasons",
+  "replication": "Independent audit",
+  "phase": 4
+ }
+]

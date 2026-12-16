@@ -1,0 +1,20 @@
+{
+ "id": "NFL-E44",
+ "status": "Rejected",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions (artifacts/predictions) with width-weighted quantile CRPS (reproduces the lab's means to 4 decimals), bootstrap clustered by day, ISO week, game and player (widest kept), 2000 draws; code labs/audit/phase4/. Pre-registration/freeze order checked from file times and re-hashed against FROZEN_*.md (all hashes match the files on disk). Not rerun: ctx tuning (696 + 486 evaluations), the 203 variant CRPS caches (preds/*.npz), the Phase III structural simulation, the validation ablations, and the pass-yds/rush-yds/receptions shuffle ablations.",
+ "checks": [
+  "Own rescoring n=19983 (rec_yds): CRPS ctx 12.3367, tuned 12.4282, structural 12.4449, Phase II primary 12.3142.",
+  "P1 structural minus ctx +0.1082 [+0.0158,+0.2142] (day +0.0158..+0.2119; game +0.0548..+0.1585; player +0.0527..+0.1617); minimum 1% = 0.1234; Holm over 7 with widest-cluster p: 0.102.",
+  "P2 ctx minus tuned -0.0915 [-0.1219,-0.0612] (Holm 0.004); structural minus Phase II primary +0.1307 [+0.0392,+0.2320]; ctx minus Phase II primary +0.0225.",
+  "By season (structural minus ctx): 2022 +0.0784, 2023 +0.1227, 2024 +0.0895, 2025 +0.0967, 2026 +0.1784."
+ ],
+ "issues": [
+  "Tuning budget is lopsided: the ctx baseline received 696 validation evaluations (+486 in the superseded first run, 1,182 in total) while the structural simulator received 2 validation configurations (Phase III n_variants 428 = 421 baseline + 2 structural + 5 ablations). The simulator was never tuned in the information-matched setting, so 'structural minus ctx' is a conservative test of the simulator, not an equal-budget contest.",
+  "n_variants_tried = 1011 omits the superseded first tuning run (486 evaluations in ctx_config_run1_superseded.json); the author text says both runs were counted, the sum 696+112+182+21 shows they were not. True count >= 1,497.",
+  "FROZEN_info.md was written at 00:00:46, 24 s after the test job started (first test cache 00:00:22). Judged harmless: every hashed file (ctxbase, variants, run_info, common4, oppadj, oppstate, configs) has an mtime before 23:58:30, re-hashes to the recorded value today, and the prereg (23:58:22) precedes every test cache. It is a procedural violation of 'freeze, then test' only.",
+  "Test seasons 2022-2026 are L0 (seen in Phases I-III): nothing here can be Validated."
+ ],
+ "note": "Author status confirmed: the pre-registered claim (structural at least 1% better than the information-matched baseline) is excluded by the widest CI.",
+ "audited_at": "2026-12-16"
+}

@@ -4,13 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export const SECTIONS = [
-  ["/", "Command Center"], ["/upcoming", "Upcoming"], ["/players", "Player Distributions"], ["/sports", "Sports Intelligence"],
+  ["/", "Command Center"], ["/daily", "Daily NBA Report"], ["/upcoming", "Upcoming"], ["/players", "Player Distributions"], ["/sports", "Sports Intelligence"],
   ["/models", "Model Laboratory"], ["/compare", "Model Comparison"], ["/prospective", "Prospective Models"], ["/forecasts", "Forecast Performance"],
   ["/simulate", "Simulation Studio"], ["/intelligence", "Intelligence Feed"], ["/archive", "Research Archive"], ["/operations", "Operations"],
 ] as const;
 
-/** Section hotkeys in rail order: 1-9, 0, then - and = for the eleventh and twelfth. */
-export const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="];
+/** Section hotkeys in rail order: 1-9, 0, then -, = and backslash. */
+export const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "\\"];
 
 export default function Nav() {
   const path = usePathname();

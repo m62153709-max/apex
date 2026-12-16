@@ -1,0 +1,24 @@
+{
+ "id": "NFL-E47",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions (artifacts/predictions) with width-weighted quantile CRPS (reproduces the lab's means to 4 decimals), bootstrap clustered by day, ISO week, game and player (widest kept), 2000 draws; code labs/audit/phase4/. Pre-registration/freeze order checked from file times and re-hashed against FROZEN_*.md (all hashes match the files on disk). Not rerun: ctx tuning (696 + 486 evaluations), the 203 variant CRPS caches (preds/*.npz), the Phase III structural simulation, the validation ablations, and the pass-yds/rush-yds/receptions shuffle ablations.",
+ "checks": [
+  "Own rescoring n=2609 (pass_att): CRPS ctx 4.8223, tuned 4.8042, structural 4.7388, Phase II primary 4.7160.",
+  "P1 structural minus ctx -0.0835 [-0.1438,-0.0279] (day -0.1305..-0.0380; game -0.1289..-0.0394; player -0.1438..-0.0279); minimum 1% = 0.0482; Holm over 7 with widest-cluster p: 0.021.",
+  "P2 ctx minus tuned +0.0181 [-0.0255,+0.0664] (Holm 0.843); structural minus Phase II primary +0.0228 [-0.0109,+0.0580]; ctx minus Phase II primary +0.1063.",
+  "By season (structural minus ctx): 2022 -0.0511, 2023 -0.0282, 2024 -0.1423, 2025 -0.0739, 2026 -0.1461.",
+  "Structural minus Phase III tuned -0.0654 [-0.1123,-0.0173], all five seasons negative; ctx is 0.4% WORSE than tuned on test (ctx minus tuned +0.0181 [-0.0255,+0.0664]), so ctx is not the strongest baseline here (it was chosen by 0.02% validation margin, M2 4.8856 vs M0 4.8865).",
+  "Holm over the full pre-registered set of 21 primaries (P1+P2+P3) with widest-cluster p 0.003: 0.054. Same comparison in Phase III (NFL-E28) failed Holm at 0.07 on player clusters.",
+  "Phase II primary (qgb/mc blend) 4.7160 still beats the structural simulator 4.7388: structural minus Phase II +0.0228 [-0.0109,+0.0580]."
+ ],
+ "issues": [
+  "Tuning budget is lopsided: the ctx baseline received 696 validation evaluations (+486 in the superseded first run, 1,182 in total) while the structural simulator received 2 validation configurations (Phase III n_variants 428 = 421 baseline + 2 structural + 5 ablations). The simulator was never tuned in the information-matched setting, so 'structural minus ctx' is a conservative test of the simulator, not an equal-budget contest.",
+  "n_variants_tried = 1011 omits the superseded first tuning run (486 evaluations in ctx_config_run1_superseded.json); the author text says both runs were counted, the sum 696+112+182+21 shows they were not. True count >= 1,497.",
+  "FROZEN_info.md was written at 00:00:46, 24 s after the test job started (first test cache 00:00:22). Judged harmless: every hashed file (ctxbase, variants, run_info, common4, oppadj, oppstate, configs) has an mtime before 23:58:30, re-hashes to the recorded value today, and the prereg (23:58:22) precedes every test cache. It is a procedural violation of 'freeze, then test' only.",
+  "Test seasons 2022-2026 are L0 (seen in Phases I-III): nothing here can be Validated.",
+  "Author status Preliminary downgraded to Inconclusive: numbers reproduce and the effect passes the 1% minimum with the lab's clusters (Holm 0.002) but the widest-cluster (player) Holm is 0.021 within P1 and 0.054 over all 21 primaries, the simulator is beaten by the Phase II primary, the ctx baseline is weaker than the tuned baseline on test, and the structural simulator keeps game-script information that ctx (as tuned) did not exploit on this stat. The same effect was already examined in Phase III (E28); no new data."
+ ],
+ "note": "Largest and most consistent simulator advantage (pass attempts, 5/5 seasons) but not sufficient for Replicated.",
+ "audited_at": "2026-12-16"
+}

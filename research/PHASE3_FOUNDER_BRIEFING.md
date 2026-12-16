@@ -108,7 +108,17 @@ Seen test seasons everywhere; no model has a prospective result worth reporting.
 
 ## 12. GitHub
 
-(filled at release time)
+- Authenticated account (verified with `gh auth status`): **m62153709-max**. No other repository touched; no `apex` repo existed beforehand.
+- **https://github.com/m62153709-max/apex** — **public**, release **v0.1.0** (https://github.com/m62153709-max/apex/releases/tag/v0.1.0), 12 topics set.
+- Built as a sanitized copy with a fresh two-commit history (author is the GitHub no-reply address). The private research history stays local only:
+  it contains your personal email on every commit and home paths, so it must never be pushed.
+- Security audit (`research/release/SECURITY_AUDIT.md`, private): 0 credentials/tokens in tree or history; personal email and 3 home-path files handled by the builder
+  (rewrites or blocks; scan clean); logs, plist, lock files, raw data (8.3 GB), predictions (3.2 GB), ledger, Monid outputs and X material excluded.
+- Data licensing (`DATA_SOURCES.md`, public): code, protocols, reports, audit/experiment JSON metrics, aggregate leaderboards, demo data published; raw data, live ledger,
+  per-event player forecasts excluded. Unread terms: Sackmann, x.com, monid.ai, Baseball Savant, ESPN robots. football-data.co.uk (bots/data-training forbidden) excluded.
+- CI (GitHub Actions): Python job and web job both green on the final commit; a clean clone ran `uv sync`, 90 tests passed (13 skipped for absent private data) and the synthetic example.
+- README, docs/ (8 technical documents), CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, issue/PR templates present. **No LICENSE applied** (decision for you; recommendation Apache-2.0 for code).
+- Remaining blockers: none for code publication. Open: licence choice; whether ESPN-derived collection should continue privately.
 
 ## 13. Next steps (five)
 

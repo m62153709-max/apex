@@ -1,0 +1,68 @@
+{
+ "phase": 4,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "dataset": {
+  "sources": [
+   "Retrosheet",
+   "Statcast",
+   "Chadwick register",
+   "MLB park dimensions"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 7280,
+  "train_period": "2016-2021 (PA model, transitions, exit hazards)",
+  "val_period": "2022-2023 (choice of u, sigma_g; recalibration)",
+  "test_period": "2024-2026 (SEEN)"
+ },
+ "ablations": [],
+ "selection_data": "validation 2022-2023 only; sim settings grid + recalibration",
+ "n_variants_tried": 34,
+ "weaknesses": "Test seasons seen. Actual starter (not announced probable) and actual lineup used for known cells. Simulator ignores substitutions, individual bullpen usage, weather change during game. MC noise 1/(2N) in win log loss. Team baselines have no lineup information.",
+ "next_action": "Independent audit; prospective evaluation 2027 only if audited.",
+ "run_command": "uv run python -m labs.baseball.phase4.run_sims test; uv run python -m labs.baseball.phase4.evaluate test",
+ "id": "MLB-E28",
+ "title": "Home-minus-away run margin distribution: simulator vs independent NegBin convolution",
+ "hypothesis_ids": [
+  "MLB-H26"
+ ],
+ "task": "count",
+ "models": {
+  "sim_full": {
+   "description": "pmf__sim_full",
+   "params": {},
+   "complexity": "medium"
+  },
+  "sim_S_only": {
+   "description": "pmf__sim_S_only",
+   "params": {},
+   "complexity": "medium"
+  },
+  "sim_L_only": {
+   "description": "pmf__sim_L_only",
+   "params": {},
+   "complexity": "medium"
+  },
+  "sim_none": {
+   "description": "pmf__sim_none",
+   "params": {},
+   "complexity": "medium"
+  },
+  "negbin_no_announcement": {
+   "description": "pmf__negbin_no_announcement",
+   "params": {},
+   "complexity": "medium"
+  },
+  "negbin_with_starter": {
+   "description": "pmf__negbin_with_starter",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "negbin_with_starter",
+ "primary": "sim_S_only",
+ "status": "Rejected",
+ "interpretation": "y = margin + 19 (support 0..38); CRPS is translation invariant.",
+ "saved_at": "2026-12-16T12:47:48.428112+00:00"
+}

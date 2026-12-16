@@ -46,6 +46,13 @@ Scores: `research/LEADERBOARD.md`. Configs: `research/experiments/`.
 | BB-E56 | ncaam | Inconclusive | yes | `uv run python -m labs.basketball.phase3.ncaam.run_test` | NCAAM margin distribution: possession model and continuity variants |
 | BB-E57 | ncaam | Replicated | yes | `uv run python -m labs.basketball.phase3.ncaam.run_holdout` | NCAAM out-of-era holdout 2008-2010 (single look): frozen filter vs tuned Elo vs Phase I logit |
 | BB-E58 | ncaam | Inconclusive | yes | `uv run python -m labs.basketball.phase3.ncaam.run_test` | NCAAM win: Phase I features + filter margin (does the filter add to the Phase I feature set?) |
+| BB-E59 | nba | Replicated | yes | `uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test` | NBA participation: information-source ablation with equally tuned boosted learners (own report, EB, teammate vacancy, rest, workload, role, opponent, blowout) |
+| BB-E60 | nba | Replicated | yes | `uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test` | NBA minutes: information-source ablation, boosted vs ridge with identical information |
+| BB-E61 | nba | Inconclusive | yes | `uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test` | 3PA baseline regrid (extended decay grid) vs Phase II grid |
+| BB-E62 | nba | Rejected | yes | `uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test` | Opponent-adjusted player rates (team allowance history adjustment; position x role) vs unadjusted |
+| BB-E63 | nba | Inconclusive | yes | `uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test` | NBA points given minutes: additive quantile regression / GAM / boosted QR vs NB simple baseline (MATH-E37) |
+| BB-E64 | nba | Inconclusive | yes | `uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test` | NBA PRA given minutes: independence vs Gaussian/t/empirical copulas and structural pts=pts3+3x3PM |
+| BB-E65 | nba | Replicated | yes | `uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test` | NBA participation by report horizon (1,3,6,12,24,36 h before tip) |
 | INT-E01 | NFL | Inconclusive | yes | `uv run python -m labs.intelligence.nfl test` | Timestamped injury reports over Elo (home win) |
 | INT-E02 | NFL | Inconclusive | yes | `uv run python -m labs.intelligence.nfl test` | Timestamped injury reports over Elo (home margin) |
 | INT-E03 | NBA | Replicated | yes | `uv run python -m labs.intelligence.nba test` | Timestamped injury reports over Elo (home win) |
@@ -119,6 +126,10 @@ Scores: `research/LEADERBOARD.md`. Configs: `research/experiments/`.
 | MLB-E23 | mlb | Inconclusive | yes | `uv run python -m labs.baseball.phase3.rerun_corrected players` | Team hits: correlated game simulation vs independent player distributions (actual lineup) |
 | MLB-E24 | mlb | Replicated | yes | `uv run python -m labs.baseball.phase3.rerun_corrected team` | Team runs: value of the opposing announced starter over a rotation-aware baseline |
 | MLB-E25 | mlb | Inconclusive | yes | `uv run python -m labs.baseball.phase3.run_e25 tune; ... fit; python -m labs.baseball.phase3.eval_e25` | PA outcomes: dynamic hierarchical multinomial (state space, opponent-adjusted, physics) vs Phase II |
+| MLB-E26 | mlb | Rejected | no | `uv run python -m labs.baseball.phase4.run_sims test; uv run python -m labs.baseball.phase4.evaluate test` | Home win: event-level simulator vs tuned log5/Pythagorean/Elo and Phase II models; information value of lineup and starter |
+| MLB-E27 | mlb | Rejected | no | `uv run python -m labs.baseball.phase4.run_sims test; uv run python -m labs.baseball.phase4.evaluate test` | Game total runs distribution: simulator vs independent NegBin convolution |
+| MLB-E28 | mlb | Rejected | no | `uv run python -m labs.baseball.phase4.run_sims test; uv run python -m labs.baseball.phase4.evaluate test` | Home-minus-away run margin distribution: simulator vs independent NegBin convolution |
+| MLB-E29 | mlb | Rejected | no | `uv run python -m labs.baseball.phase4.run_sims test; uv run python -m labs.baseball.phase4.evaluate test` | Game goes to extra innings: simulator vs tie probability of independent NegBin scores (recalibrated on validation) |
 | NFL-E01 | nfl | Validated | yes | `uv run python -m labs.football.games` | Home win probability: home rate, record, Elo, EPA ladder |
 | NFL-E02 | nfl | Replicated | yes | `uv run python -m labs.football.games` | Home win probability: full logistic model and feature-group ablations |
 | NFL-E03 | nfl | Rejected | yes | `uv run python -m labs.football.games` | Home win probability: gradient boosting vs logistic |
@@ -157,6 +168,19 @@ Scores: `research/LEADERBOARD.md`. Configs: `research/experiments/`.
 | NFL-E36 | nfl | Rejected | yes | `uv run python -m labs.football.phase3.team.final` | Compound-score discrete margin distribution vs Gaussian and key-number reweighting |
 | NFL-E37 | nfl | Inconclusive | yes | `uv run python -m labs.football.phase3.team.final` | Total-points distribution: game-environment residual stage |
 | NFL-E39 | nfl | Inconclusive | yes | `uv run python -m labs.football.phase3.team.final` | Opponent-adjusted EPA as extra observations of the latent state |
+| NFL-E40 | nfl | Inconclusive | yes | `uv run python -m labs.football.phase4.player.e40_season` | Team season-win distributions from game probabilities: calibration (E40 gap, cheap version) |
+| NFL-E42 | nfl | Rejected | yes | `uv run python -m labs.football.phase4.player.report_info` | Information-matched baseline vs structural simulator: targets |
+| NFL-E43 | nfl | Rejected | yes | `uv run python -m labs.football.phase4.player.report_info` | Information-matched baseline vs structural simulator: rec |
+| NFL-E44 | nfl | Rejected | yes | `uv run python -m labs.football.phase4.player.report_info` | Information-matched baseline vs structural simulator: rec_yds |
+| NFL-E45 | nfl | Rejected | yes | `uv run python -m labs.football.phase4.player.report_info` | Information-matched baseline vs structural simulator: carries |
+| NFL-E46 | nfl | Rejected | yes | `uv run python -m labs.football.phase4.player.report_info` | Information-matched baseline vs structural simulator: rush_yds |
+| NFL-E47 | nfl | Inconclusive | yes | `uv run python -m labs.football.phase4.player.report_info` | Information-matched baseline vs structural simulator: pass_att |
+| NFL-E48 | nfl | Rejected | yes | `uv run python -m labs.football.phase4.player.report_info` | Information-matched baseline vs structural simulator: pass_yds |
+| NFL-E49 | nfl | Inconclusive | yes | `uv run python -m labs.football.phase4.player.report_info` | Value of game-context information in a tuned baseline (pooled, standardised): ctx vs Phase III tuned |
+| NFL-E50 | nfl | Inconclusive | yes | `uv run python -m labs.football.phase4.player.report_info` | Opponent-defence-vs-position adjustment on top of the context-aware baseline (pooled, standardised) |
+| NFL-E51 | nfl | Inconclusive | yes | `uv run python -m labs.football.phase4.player.save_dep_key` | Within-game joint exceedance: structural simulator vs Gaussian copula vs independence |
+| NFL-E52 | nfl | Replicated | yes | `uv run python -m labs.football.phase4.player.save_dep_key` | Within-game dependence: Gaussian copula and mixture vs independence (L0 2022-26 and L1 2008-11) |
+| NFL-E53 | nfl | Replicated | yes | `uv run python -m labs.football.phase4.player.save_dep_key` | Key-number margin pmf: out-of-era replication on 2000-2002 vs Gaussian, Skellam and five-key baselines |
 | REP-E01 | nba | Replicated | yes | `uv run python -m labs.replication.a.sched` | NBA rest dummies as a margin-forecast increment (Entine & Small) |
 | REP-E02 | nba | Inconclusive | yes | `uv run python -m labs.replication.a.sched` | NBA east/west jet lag beyond rest (Leota et al.) |
 | REP-E03 | nba | Inconclusive | yes | `uv run python -m labs.replication.a.manner` | Manner: heteroscedasticity and dynamics vs static NBA margin model |
@@ -196,3 +220,5 @@ Scores: `research/LEADERBOARD.md`. Configs: `research/experiments/`.
 | TEN-E24 | tennis | Rejected | yes | `uv run python -m labs.tennis.phase3.tune_ratings --tour {atp,wta}; uv run python -m labs.tennis.phase3.experiments --stage val; ... --stage test` | WTA set-score distribution (category index; use log score only): dynamic-anchored chain vs best baseline |
 | TEN-E25 | tennis | Replicated | yes | `uv run python -m labs.tennis.phase3.old` | ATP older-era holdout 1996-1999: dynamic filter vs tuned Elo (frozen) |
 | TEN-E26 | tennis | Inconclusive | yes | `uv run python -m labs.tennis.phase3.old` | WTA older-era holdout 1996-1999: dynamic filter vs tuned Elo (frozen) |
+| TEN-E27 | tennis | Inconclusive | no | `uv run python -m apex.resources run --name ten_p4 -- uv run python -m labs.tennis.phase4.ablate4 search --tour atp; ... eval` | ATP dynamic-filter component ablations and stronger Elo baselines (same tuning budget) |
+| TEN-E28 | tennis | Inconclusive | no | `uv run python -m apex.resources run --name ten_p4 -- uv run python -m labs.tennis.phase4.ablate4 search --tour atp; ... eval` | WTA dynamic-filter component ablations and stronger Elo baselines (same tuning budget) |

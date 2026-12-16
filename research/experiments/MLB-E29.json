@@ -1,0 +1,78 @@
+{
+ "phase": 4,
+ "agent": "apex-baseball",
+ "sport": "mlb",
+ "dataset": {
+  "sources": [
+   "Retrosheet",
+   "Statcast",
+   "Chadwick register",
+   "MLB park dimensions"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 7280,
+  "train_period": "2016-2021 (PA model, transitions, exit hazards)",
+  "val_period": "2022-2023 (choice of u, sigma_g; recalibration)",
+  "test_period": "2024-2026 (SEEN)"
+ },
+ "ablations": [],
+ "selection_data": "validation 2022-2023 only; sim settings grid + recalibration",
+ "n_variants_tried": 34,
+ "weaknesses": "Test seasons seen. Actual starter (not announced probable) and actual lineup used for known cells. Simulator ignores substitutions, individual bullpen usage, weather change during game. MC noise 1/(2N) in win log loss. Team baselines have no lineup information.",
+ "next_action": "Independent audit; prospective evaluation 2027 only if audited.",
+ "run_command": "uv run python -m labs.baseball.phase4.run_sims test; uv run python -m labs.baseball.phase4.evaluate test",
+ "id": "MLB-E29",
+ "title": "Game goes to extra innings: simulator vs tie probability of independent NegBin scores (recalibrated on validation)",
+ "hypothesis_ids": [
+  "MLB-H26"
+ ],
+ "task": "binary",
+ "models": {
+  "sim_S_only": {
+   "description": "sim_S_only",
+   "params": {},
+   "complexity": "medium"
+  },
+  "sim_S_only_raw": {
+   "description": "sim_S_only_raw",
+   "params": {},
+   "complexity": "medium"
+  },
+  "nb_tie": {
+   "description": "nb_tie",
+   "params": {},
+   "complexity": "medium"
+  },
+  "nb_tie_raw": {
+   "description": "nb_tie_raw",
+   "params": {},
+   "complexity": "medium"
+  },
+  "sim_none": {
+   "description": "sim_none",
+   "params": {},
+   "complexity": "medium"
+  },
+  "sim_none_raw": {
+   "description": "sim_none_raw",
+   "params": {},
+   "complexity": "medium"
+  },
+  "sim_full": {
+   "description": "sim_full",
+   "params": {},
+   "complexity": "medium"
+  },
+  "sim_full_raw": {
+   "description": "sim_full_raw",
+   "params": {},
+   "complexity": "medium"
+  }
+ },
+ "baseline": "nb_tie",
+ "primary": "sim_S_only",
+ "status": "Rejected",
+ "interpretation": "Recalibration: 2-parameter logistic fitted on validation 2022-23.",
+ "saved_at": "2026-12-16T12:47:48.435793+00:00"
+}

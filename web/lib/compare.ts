@@ -143,11 +143,17 @@ export function prospectiveRows(pm: Rec | null | undefined): ProspectiveRow[] {
 export const repeatNote = (r: { nRecords: number; nGames: number; nDates: number }): string =>
   r.nRecords > r.nGames ? `${r.nRecords} records are only ${r.nGames} games` : r.nGames > r.nDates ? `${r.nGames} games on ${r.nDates} date(s); games on one date are not independent` : "";
 
+/** Labs the last cycle reported as paused by policy (a string reason in ops.json labs[lab].paused). Not an error. */
+export function pausedLabs(labs: unknown): { lab: string; reason: string }[] {
+  if (!labs || typeof labs !== "object") return [];
+  return Object.entries(labs as Rec).filter(([, v]) => typeof v?.paused === "string" && v.paused).map(([lab, v]) => ({ lab, reason: String(v.paused) }));
+}
+
 export interface HealthView {
   present: boolean; fileAgeHours: number | null; fileStale: boolean;
   lastSuccess: { finished: string | null; ageHours: number | null; stale: boolean; records: number | null };
   lastCycleOk: boolean | null; state: string | null; runs: number | null; lastExit: string | null; slots: string[]; nextSlot: string | null; nextSlotPassed: boolean;
-  plugins: { name: string; outcome: string; finished: string | null; ageHours: number | null; stale: boolean; newRecords: number | null; offered: number | null; errors: number }[];
+  plugins: { name: string; outcome: string; finished: string | null; ageHours: number | null; stale: boolean; paused: string | null; newRecords: number | null; offered: number | null; errors: number }[];
   sources: { name: string; sport: string; at: string; ageHours: number | null; stale: boolean }[];
   warnings: string[]; mostRecentRefresh: { name: string; at: string } | null;
 }
@@ -171,8 +177,8 @@ export function healthView(h: Rec | null | undefined, now: number): HealthView {
     state: sched.state ?? null, runs: num(sched.runs) ? sched.runs : null, lastExit: sched.last_exit_code ?? null,
     slots: Array.isArray(sched.slots_local) ? sched.slots_local : [], nextSlot, nextSlotPassed: nextSlot !== null && Date.parse(nextSlot) < now,
     plugins: Object.entries<Rec>(ok && obj(h.plugins) ? h.plugins : {}).map(([name, p]) => ({
-      name, outcome: String(p?.outcome ?? "unknown"), finished: p?.last_run_finished ?? null, ageHours: age(p?.last_run_finished), stale: stale(p?.last_run_finished),
-      newRecords: num(p?.new_records) ? p.new_records : null, offered: num(p?.offered) ? p.offered : null, errors: Array.isArray(p?.errors) ? p.errors.length : 0,
+      name, outcome: typeof p?.paused === "string" && p.paused && !(Array.isArray(p?.errors) && p.errors.length) ? "paused" : String(p?.outcome ?? "unknown"), finished: p?.last_run_finished ?? null, ageHours: age(p?.last_run_finished), stale: stale(p?.last_run_finished),
+      paused: typeof p?.paused === "string" && p.paused ? p.paused : null, newRecords: num(p?.new_records) ? p.new_records : null, offered: num(p?.offered) ? p.offered : null, errors: Array.isArray(p?.errors) ? p.errors.length : 0,
     })),
     sources, warnings: ok && Array.isArray(h.warnings) ? h.warnings.map(String) : [], mostRecentRefresh: sources[0] ? { name: sources[0].sport ? `${sources[0].sport}: ${sources[0].name}` : sources[0].name, at: sources[0].at } : null,
   };

@@ -1,0 +1,17 @@
+{
+ "frozen_at_utc": "2026-12-16T07:01:16.281540+00:00",
+ "files": {
+  "data/processed/basketball_p4/player/frozen_min.json": "b2360ec7517b2e28951b33c5f89b4f70bbadbd92f15675b9c8875b8672d86b41",
+  "data/processed/basketball_p4/player/frozen_part.json": "e180e4d8884879b8a09b2e43d71e88e3c7984ed2afb3edadfb398dfb7d4785a2",
+  "data/processed/basketball_p4/player/frozen_perf.json": "c0b1f6aba20476abd04536ebe8176d841d8d4d9701d89c8415b536c40fb11b67",
+  "labs/basketball/phase4/player/build_horizons.py": "a9950243555e39764157c68f077d7187eeb34ce6505886de0a32cc153de6b837",
+  "labs/basketball/phase4/player/common.py": "787aa4f3c62b17e0d2c6c809584d513f0223ad0023ea018ac6faa961888605a5",
+  "labs/basketball/phase4/player/min_ablate.py": "fdf2fa78dc17718dc565c250630b8b6255a88e9a55a5f9e99ebbd961d0f05b1c",
+  "labs/basketball/phase4/player/part_ablate.py": "8449808f8ff1a44f7025036843e6d57c0137f2edda9852f0490ab4b5ad83bd8b",
+  "labs/basketball/phase4/player/part_horizon.py": "a0e92d0489b1ca3ca38fad904afdf2e5d2a65862037e5c79d9539faab90763be",
+  "labs/basketball/phase4/player/perf_engine.py": "ed4e60cb630a728f5aab8d49c38bd10f5ad796f67eef90cefd36c2375ec27171",
+  "labs/basketball/phase4/player/perf_run.py": "82dff6b3ca63be16d4964aecc9eefb1d61ddb3e95ef9085b5d632b5b34c0303e",
+  "labs/basketball/phase4/player/rates_base.py": "1f07964c2a306a9a06ba54d6e1f103eb2a1512613cc3d9440093afa1bce5c531"
+ },
+ "spec_hash": "ab7ade9b5363bb88fdcf580135e15e36b739a974bef9a42d9ffec7ed63a3b3ff"
+}

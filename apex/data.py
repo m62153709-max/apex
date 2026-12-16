@@ -6,6 +6,21 @@ import requests
 from . import RAW, MANIFESTS, ROOT
 
 UA = {"User-Agent": "apex-research/0.1"}
+POLICY = ROOT / "ops" / "source_policy.json"
+
+
+class SourcePaused(RuntimeError):
+    """The host is listed in ops/source_policy.json; no automated request is made."""
+
+
+def check_policy(url: str) -> None:
+    from urllib.parse import urlparse
+    if not POLICY.exists():
+        return
+    host = (urlparse(url).hostname or "").lower()
+    for h, why in json.loads(POLICY.read_text()).get("paused_hosts", {}).items():
+        if host == h or host.endswith("." + h):
+            raise SourcePaused(f"SourcePaused: {host} - {why}")
 
 def protect(path: Path, append_only: bool = False) -> None:
     """macOS user flags: uchg = cannot be modified, renamed or deleted; uappnd = append only."""
@@ -34,6 +49,7 @@ def fetch(url: str, rel: str, sport: str, source: str, license: str, pause: floa
             _record(sport, url, dest, source, license, dest.read_bytes(), adopted="cached file without manifest line")
             protect(dest)
         return dest
+    check_policy(url)
     dest.parent.mkdir(parents=True, exist_ok=True)
     r = requests.get(url, headers=UA, timeout=180)
     r.raise_for_status()

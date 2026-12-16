@@ -1,0 +1,45 @@
+{
+ "id": "BB-E61",
+ "title": "3PA baseline regrid (extended decay grid) vs Phase II grid",
+ "hypothesis_ids": [
+  "BB-P4-H1"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "Phase II/III research frames (sportsdataverse box scores, official NBA injury reports)"
+  ],
+  "n_train": null,
+  "n_val": null,
+  "n_test": 63641,
+  "train_period": "walk-forward",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027 seen seasons, one frozen evaluation",
+  "population": "played rows, one per player-game"
+ },
+ "models": {
+  "base_old": {
+   "description": "NB rate model variant base_old",
+   "params": {},
+   "complexity": 3
+  },
+  "base_new": {
+   "description": "NB rate model variant base_new",
+   "params": {},
+   "complexity": 3
+  }
+ },
+ "baseline": "base_old",
+ "primary": "base_new",
+ "status": "Inconclusive",
+ "interpretation": "Extended grid selects the same decay and shrinkage; identical forecasts (tie).",
+ "weaknesses": "Seen seasons; conditional on actual minutes.",
+ "next_action": "Independent audit.",
+ "n_variants_tried": 140,
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 4,
+ "selection_data": "validation seasons 2023-2024 walk-forward; test 2025-27 seen (burned) seasons, evaluated once with the frozen spec",
+ "run_command": "uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test",
+ "saved_at": "2026-12-16T16:54:37.458575+00:00"
+}

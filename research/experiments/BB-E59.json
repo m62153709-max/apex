@@ -1,0 +1,248 @@
+{
+ "id": "BB-E59",
+ "title": "NBA participation: information-source ablation with equally tuned boosted learners (own report, EB, teammate vacancy, rest, workload, role, opponent, blowout)",
+ "hypothesis_ids": [
+  "BB-P4-H1"
+ ],
+ "task": "binary",
+ "dataset": {
+  "sources": [
+   "Phase II/III research frames (sportsdataverse box scores, official NBA injury reports)"
+  ],
+  "n_train": null,
+  "n_val": null,
+  "n_test": 104086,
+  "train_period": "walk-forward from 2019",
+  "val_period": "2023-2024",
+  "test_period": "2025-2027 seen seasons, one frozen evaluation",
+  "population": "all candidate player-games"
+ },
+ "models": {
+  "full": {
+   "description": "boosted participation, information set full (STATUS, EBC, EB, VAC, REST, WORK, ROLE, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 700,
+    "max_depth": 7,
+    "learning_rate": 0.03
+   },
+   "complexity": 5
+  },
+  "drop_STATUS": {
+   "description": "boosted participation, information set drop_STATUS (EB, VAC, REST, WORK, ROLE, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_EB": {
+   "description": "boosted participation, information set drop_EB (STATUS, VAC, REST, WORK, ROLE, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_VAC": {
+   "description": "boosted participation, information set drop_VAC (STATUS, EBC, EB, REST, WORK, ROLE, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_REST": {
+   "description": "boosted participation, information set drop_REST (STATUS, EBC, EB, VAC, WORK, ROLE, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_WORK": {
+   "description": "boosted participation, information set drop_WORK (STATUS, EBC, EB, VAC, REST, ROLE, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_ROLE": {
+   "description": "boosted participation, information set drop_ROLE (STATUS, EBC, EB, VAC, REST, WORK, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_START": {
+   "description": "boosted participation, information set drop_START (STATUS, EBC, EB, VAC, REST, WORK, ROLE, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_OPP": {
+   "description": "boosted participation, information set drop_OPP (STATUS, EBC, EB, VAC, REST, WORK, ROLE, START, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_SCRIPT": {
+   "description": "boosted participation, information set drop_SCRIPT (STATUS, EBC, EB, VAC, REST, WORK, ROLE, START, OPP, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "drop_STATUS+EB": {
+   "description": "boosted participation, information set drop_STATUS+EB (VAC, REST, WORK, ROLE, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "noreport": {
+   "description": "boosted participation, information set noreport (EB, REST, WORK, ROLE, START, OPP, SCRIPT, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "base": {
+   "description": "boosted participation, information set base (ROLE, START, CTX)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_STATUS": {
+   "description": "boosted participation, information set add_STATUS (ROLE, START, CTX, STATUS, EBC)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_VAC": {
+   "description": "boosted participation, information set add_VAC (ROLE, START, CTX, VAC)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_REST": {
+   "description": "boosted participation, information set add_REST (ROLE, START, CTX, REST)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_WORK": {
+   "description": "boosted participation, information set add_WORK (ROLE, START, CTX, WORK)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_OPP": {
+   "description": "boosted participation, information set add_OPP (ROLE, START, CTX, OPP)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_SCRIPT": {
+   "description": "boosted participation, information set add_SCRIPT (ROLE, START, CTX, SCRIPT)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_STATUS+EB": {
+   "description": "boosted participation, information set add_STATUS+EB (ROLE, START, CTX, STATUS, EBC, EB)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_STATUS+VAC": {
+   "description": "boosted participation, information set add_STATUS+VAC (ROLE, START, CTX, STATUS, EBC, VAC)",
+   "params": {
+    "n_estimators": 900,
+    "max_depth": 7,
+    "learning_rate": 0.02
+   },
+   "complexity": 5
+  },
+  "add_STATUS+VAC+EB": {
+   "description": "boosted participation, information set add_STATUS+VAC+EB (ROLE, START, CTX, STATUS, EBC, VAC, EB)",
+   "params": {
+    "n_estimators": 700,
+    "max_depth": 7,
+    "learning_rate": 0.03
+   },
+   "complexity": 5
+  },
+  "phase3_hb_xgb": {
+   "description": "Phase III BB-E19 hb_xgb (reference)",
+   "params": {},
+   "complexity": 5
+  },
+  "phase2_xgb": {
+   "description": "Phase II xgb (reference)",
+   "params": {},
+   "complexity": 5
+  },
+  "logit_absence": {
+   "description": "Phase III logistic with teammate absences (reference)",
+   "params": {},
+   "complexity": 3
+  }
+ },
+ "baseline": "drop_EB",
+ "primary": "full",
+ "status": "Preliminary",
+ "interpretation": "Own report status dominates (drop_STATUS +0.143 log loss); role history +0.0049, teammate vacancy +0.0028, EB hierarchy +0.0018, rest +0.0016; workload, starter share, opponent, blowout risk not distinguishable from zero. See research/reports/bb_player_phase4.md.",
+ "weaknesses": "Seen seasons; groups overlap (information is redundant across groups); statuses are final-hour reports (horizon 1h).",
+ "next_action": "Independent audit; horizon and minutes families pending test run.",
+ "n_variants_tried": 352,
+ "agent": "basketball",
+ "sport": "nba",
+ "phase": 4,
+ "selection_data": "validation seasons 2023-2024 walk-forward; test 2025-27 seen (burned) seasons, evaluated once with the frozen spec",
+ "run_command": "uv run python -m apex.resources run --name bb_p4 -- uv run python -m labs.basketball.phase4.player.<module> val|test",
+ "saved_at": "2026-12-16T12:10:42.685082+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "NFL-E53",
+ "status": "Replicated",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions (artifacts/predictions) with width-weighted quantile CRPS (reproduces the lab's means to 4 decimals), bootstrap clustered by day, ISO week, game and player (widest kept), 2000 draws; code labs/audit/phase4/. Pre-registration/freeze order checked from file times and re-hashed against FROZEN_*.md (all hashes match the files on disk). Not rerun: ctx tuning (696 + 486 evaluations), the 203 variant CRPS caches (preds/*.npz), the Phase III structural simulation, the validation ablations, and the pass-yds/rush-yds/receptions shuffle ablations.",
+ "checks": [
+  "Own rescoring of the saved pmfs n=785: key-reweight minus discretised Gaussian -0.1667; widest CI [-0.2044,-0.1286] (week, game, season clusters). By season 2000 -0.131, 2001 -0.183, 2002 -0.185. vs Skellam -0.1666; vs five-key -0.0606 (widest [-0.0826,-0.0374]). Holm over 3 comparisons < 0.001.",
+  "Leakage by perturbation: I scrambled the scores of every game from 2003 on and re-ran the frozen-theta QB-less filter: all 1,044 predictions of 1999-2002 are identical (max abs difference 0.0 in mean and variance; later games changed by up to 7.4 points, so the test has power). Prediction precedes update.",
+  "Fit/look separation: ratios fitted on 2008-2017 predictions only; keynum.py and keynum_ratio.json hashes match FROZEN_keynum.md (frozen 00:00:48, look 00:00:56, guard file present); 2003-2005 not scored anywhere in Phase IV. Phase III used 1999-2005 only as filter burn-in (outcomes updated states, never scored).",
+  "Fairness of the Gaussian: its margin sd (s_m = 12.697) is already the optimum on 2008-2017 (a grid of 0.6-1.6 x s_m has its minimum at 1.0, train log score 4.0366); mean bias in 2000-02 is -0.07 points (fit window -0.05) and residual sd 13.38 vs 13.70; so the gain is not a dispersion or bias correction. Fitting the reweight on the scale-tuned Gaussian is identical."
+ ],
+ "issues": [
+  "Interpretation: 'recalibration of lattice-blind Gaussians' is correct and it should stay that modest. Skellam is not an independent comparator (a moment-matched Skellam on +-90 points is the Gaussian to 1e-4; -0.00006), so the 'identical vs Skellam' line adds nothing; a scoring-event (3/7-point compound) model is the lattice-aware alternative, which Phase III's discrete mixture (E35/E36) did not beat.",
+  "Win probability is unchanged (+0.0002), CRPS gain 0.0137 of 7.50 (0.18%): the lattice texture matters for exact-margin log scores and key-number pmfs, not for winners.",
+  "Rule drift: 2000-02 has |margin|=3 in 16.7% of games vs 14.1% (2008-17) and 15.5% (2022-26); I find 12.1% (2000-02) vs 10.1% (2008-11), 9.1% (2012-14) outside overtime, so it is not an overtime artifact, but sudden-death overtime (changed 2012) puts 74-80% of OT games on exactly 3 in 2000-02 and 2008-11 vs 56-58% from 2015; XP rule changed 2015; the fit window straddles both. The ratio underrepresents the 2000-02 cliff at 3 (14.2% vs 16.7%).",
+  "Three seasons, 63 week-clusters: the MDE is 0.055 and the effect is 3 times that, but only 3 independent era draws. Backward in time, so the result says the texture exists across 25 years, not that it is stable going forward.",
+  "Uses the Phase III QB-less filter with the filter's own burn-in 1999: 2000 predictions are less certain; per-season effect smallest in 2000 (-0.131) but still negative."
+ ],
+ "note": "Replicated (L1 out of era, one look, clean).",
+ "audited_at": "2026-12-16"
+}

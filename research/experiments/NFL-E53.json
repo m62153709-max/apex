@@ -1,0 +1,57 @@
+{
+ "id": "NFL-E53",
+ "agent": "football",
+ "sport": "nfl",
+ "phase": 4,
+ "title": "Key-number margin pmf: out-of-era replication on 2000-2002 vs Gaussian, Skellam and five-key baselines",
+ "hypothesis_ids": [
+  "NFL-H43"
+ ],
+ "task": "count",
+ "dataset": {
+  "sources": [
+   "nflverse stats_player",
+   "pbp",
+   "schedules"
+  ],
+  "n_train": 0,
+  "n_val": 0,
+  "n_test": 785,
+  "train_period": "reweight fit 2008-2017 (filter parameters 2006-2017)",
+  "val_period": "none",
+  "test_period": "2000-2002 (out-of-era L1, one look; backward in time)"
+ },
+ "models": {
+  "gauss": {
+   "description": "discretised Gaussian from the QB-less state-space filter",
+   "params": {},
+   "complexity": "low"
+  },
+  "key": {
+   "description": "empirical per-margin reweight fitted 2008-2017, frozen",
+   "params": {},
+   "complexity": "medium"
+  },
+  "key5": {
+   "description": "five key-number multipliers (3,6,7,10,14)",
+   "params": {},
+   "complexity": "low"
+  },
+  "skellam": {
+   "description": "moment-matched Skellam",
+   "params": {},
+   "complexity": "low"
+  }
+ },
+ "baseline": "gauss",
+ "primary": "key",
+ "status": "Preliminary",
+ "interpretation": "ONE look, seasons 2000-2002 (untouched, n=785 games incl. playoffs; 1999 filter warm-up; 2003-2005 excluded and left untouched). Base = Phase III QB-less state-space filter (parameters frozen 2006-2017); reweight ratios fitted ONLY on 2008-2017 predictions and frozen (hash in FROZEN_keynum.md). Margin log score: key-number reweight minus discretised Gaussian -0.1667 [-0.2038,-0.1286] (pre-registered minimum -0.02; NFL-E36 on 2022-26 was -0.127); minus moment-matched Skellam -0.1666 [-0.2038,-0.1285] (Holm 0.0008); minus five-key parametric model -0.0606 [-0.0830,-0.0376] (Holm 0.0008). Skellam minus Gaussian -0.00006 (smooth discrete families add nothing). Five-key model minus Gaussian -0.1060. Levels: Gaussian 4.0128, reweight 3.8462, Skellam 4.0127, five-key 3.9068. CRPS reweight minus Gaussian -0.0137 [-0.0264,-0.0008]; win log loss change +0.00016 (none). Frequency of |margin|=3 / 7: 2000-02 0.167/0.097, fit window 2008-17 0.141/0.091, 2022-26 0.155/0.080; Gaussian expects 0.053/0.048, reweight 0.142/0.091. Interpretation: the lattice structure of NFL margins is stable across 20+ years; the gain is a recalibration of a lattice-blind Gaussian and is not a better game model (win probability unchanged).",
+ "weaknesses": "Out-of-era is backward in time, not prospective: rules (extra point 2015, kickoffs), scoring and style drift. Filter warm-up used 1999 data and the 2000-2002 games before each prediction (predict-then-update). Only 3 seasons (785 games). QB-less base; no market data. Status cannot exceed Preliminary (author) and nothing is Validated.",
+ "next_action": "Independent audit of the frozen replication; candidate recalibration layer for an exact-margin product (not in nfl-v2.0).",
+ "run_command": "uv run python -m labs.football.phase4.player.save_dep_key",
+ "n_variants_tried": 5,
+ "selection_data": "2008-2017 fit; 2018-2021 code check only",
+ "minimum_effect": "-0.02 log score",
+ "saved_at": "2026-12-16T05:10:28.960189+00:00"
+}

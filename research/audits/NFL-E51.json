@@ -1,0 +1,18 @@
+{
+ "id": "NFL-E51",
+ "status": "Inconclusive",
+ "replicated": true,
+ "method": "Own rescoring from saved predictions (artifacts/predictions) with width-weighted quantile CRPS (reproduces the lab's means to 4 decimals), bootstrap clustered by day, ISO week, game and player (widest kept), 2000 draws; code labs/audit/phase4/. Pre-registration/freeze order checked from file times and re-hashed against FROZEN_*.md (all hashes match the files on disk). Not rerun: ctx tuning (696 + 486 evaluations), the 203 variant CRPS caches (preds/*.npz), the Phase III structural simulation, the validation ablations, and the pass-yds/rush-yds/receptions shuffle ablations.",
+ "checks": [
+  "Own rescoring n=31644: simulator minus independence -0.0677 [-0.0734,-0.0615] (reproduces E31 -0.0677); Gaussian copula minus independence -0.0666; simulator minus Gaussian copula -0.0012 [-0.0019,-0.0005] (below the 0.003 minimum).",
+  "Copula rho is fitted walk-forward on earlier seasons of the same pair type (2020-2021 sf0 + prior test seasons); marginals are the simulator's, so the comparison isolates dependence.",
+  "4-cell log score (both/either above own simulated median) is a proper score for the categorical cell outcome; the simulator is worse than the copula for QB x receiver (+0.0143 in the lab's 4-cell table)."
+ ],
+ "issues": [
+  "Pair types are three; Phase III E31's 'positive dependence' headline was a strawman and is now correctly replaced by a copula comparator.",
+  "The simulator's joint is only 0.0012 nats better than a one-parameter copula in the binary metric: not a modelling advantage worth carrying.",
+  "Pairs selected conditionally on both players playing (same in simulation and data). Test seasons are L0."
+ ],
+ "note": "Author status confirmed.",
+ "audited_at": "2026-12-16"
+}
